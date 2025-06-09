@@ -1,5 +1,19 @@
 ---
+import { getAllUsers, getAllPosts } from '../lib/queries';
+import type { User, Post } from '../lib/schema';
 
+let users: User[] = [];
+let posts: Post[] = [];
+let error = '';
+
+try {
+  // Try to fetch data from the database
+  users = await getAllUsers();
+  posts = await getAllPosts();
+} catch (e) {
+  error = 'Database not connected. Please set up your Turso database and environment variables.';
+  console.error('Database error:', e);
+}
 ---
 
 <html lang="en">
@@ -11,6 +25,88 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>Astro + Turso Database</h1>
+
+		{error && (
+			<div style="background: #fee; border: 1px solid #fcc; padding: 1rem; margin: 1rem 0; border-radius: 4px;">
+				<strong>Database Error:</strong> {error}
+				<p>To set up your database:</p>
+				<ol>
+					<li>Create a Turso database at <a href="https://app.turso.tech/" target="_blank">app.turso.tech</a></li>
+					<li>Copy <code>.env.example</code> to <code>.env</code></li>
+					<li>Add your database URL and auth token to <code>.env</code></li>
+					<li>Run <code>npm run db:push</code> to create tables</li>
+				</ol>
+			</div>
+		)}
+
+		{!error && (
+			<div>
+				<h2>Database Connected Successfully! 🎉</h2>
+
+				<section>
+					<h3>Users ({users.length})</h3>
+					{users.length === 0 ? (
+						<p>No users found. The database is connected but empty.</p>
+					) : (
+						<ul>
+							{users.map((user) => (
+								<li>
+									{user.name} ({user.email}) - Created: {user.createdAt}
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+
+				<section>
+					<h3>Posts ({posts.length})</h3>
+					{posts.length === 0 ? (
+						<p>No posts found. The database is connected but empty.</p>
+					) : (
+						<ul>
+							{posts.map((post) => (
+								<li>
+									<strong>{post.title}</strong> - {post.content} (Author ID: {post.authorId})
+								</li>
+							))}
+						</ul>
+					)}
+				</section>
+			</div>
+		)}
+
+		<style>
+			body {
+				font-family: system-ui, sans-serif;
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 2rem;
+				line-height: 1.6;
+			}
+
+			section {
+				margin: 2rem 0;
+				padding: 1rem;
+				border: 1px solid #ddd;
+				border-radius: 8px;
+			}
+
+			code {
+				background: #f5f5f5;
+				padding: 0.2rem 0.4rem;
+				border-radius: 3px;
+				font-family: monospace;
+			}
+
+			ul {
+				list-style-type: disc;
+				padding-left: 1.5rem;
+			}
+
+			li {
+				margin: 0.5rem 0;
+			}
+		</style>
 	</body>
 </html>
