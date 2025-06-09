@@ -23,9 +23,8 @@ export async function executeQuery(query: string, params?: any[]) {
 // Helper function to get products
 export async function getProducts(limit = 50, offset = 0) {
   const query = `
-    SELECT * FROM products 
-    WHERE publish = 'published' 
-    ORDER BY pos, id 
+    SELECT * FROM products
+    ORDER BY pos, id
     LIMIT ? OFFSET ?
   `;
   return executeQuery(query, [limit, offset]);
@@ -33,12 +32,33 @@ export async function getProducts(limit = 50, offset = 0) {
 
 // Helper function to get product by ID
 export async function getProductById(id: number) {
-  const query = 'SELECT * FROM products WHERE id = ? AND publish = "published"';
+  const query = 'SELECT * FROM products WHERE id = ?';
   return executeQuery(query, [id]);
 }
 
 // Helper function to get total product count
 export async function getProductCount() {
-  const query = 'SELECT COUNT(*) as total FROM products WHERE publish = "published"';
+  const query = 'SELECT COUNT(*) as total FROM products';
   return executeQuery(query);
+}
+
+// Helper function to get all products (including drafts)
+export async function getAllProducts(limit = 100, offset = 0) {
+  const query = `
+    SELECT * FROM products
+    ORDER BY createdat DESC, id DESC
+    LIMIT ? OFFSET ?
+  `;
+  return executeQuery(query, [limit, offset]);
+}
+
+// Helper function to get published products only
+export async function getPublishedProducts(limit = 50, offset = 0) {
+  const query = `
+    SELECT * FROM products
+    WHERE publish != 'draft'
+    ORDER BY pos, id
+    LIMIT ? OFFSET ?
+  `;
+  return executeQuery(query, [limit, offset]);
 }

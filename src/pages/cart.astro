@@ -1,0 +1,439 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from '../components/Button.astro';
+---
+
+<Layout 
+  title="Shopping Cart | Entice Chocolates"
+  description="Review your selected premium chocolates and proceed to checkout."
+>
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/" class="breadcrumb-link">Home</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Cart</span>
+      </div>
+      
+      <div class="header-content">
+        <h1 class="page-title">Shopping Cart</h1>
+        <p class="page-description">
+          Review your selected items and proceed to checkout when ready.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Content -->
+  <section class="cart-page-section">
+    <div class="container">
+      <div class="cart-page-layout">
+        <!-- Cart Items -->
+        <div class="cart-page-items">
+          <!-- Empty Cart State -->
+          <div class="cart-page-empty" id="cartPageEmpty">
+            <div class="empty-icon">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z"></path>
+                <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z"></path>
+                <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6"></path>
+              </svg>
+            </div>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added any chocolates to your cart yet.</p>
+            <Button href="/products" variant="primary" size="lg">
+              Start Shopping
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </Button>
+          </div>
+
+          <!-- Cart Items List -->
+          <div class="cart-page-list" id="cartPageList">
+            <div class="cart-page-header">
+              <h2>Your Items</h2>
+              <button class="clear-cart-btn" onclick="clearCartPage()" id="clearCartBtn">
+                Clear Cart
+              </button>
+            </div>
+            <div class="cart-page-items-container" id="cartPageItemsContainer">
+              <!-- Items will be populated by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-page-summary" id="cartPageSummary">
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+            
+            <div class="summary-details">
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cartPageSubtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping:</span>
+                <span>Free</span>
+              </div>
+              <div class="summary-row">
+                <span>Tax:</span>
+                <span>Calculated at checkout</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span id="cartPageTotal">$0.00</span>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <Button variant="primary" size="lg" fullWidth onclick="checkout()">
+                Proceed to Checkout
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </Button>
+              <Button href="/products" variant="outline" size="lg" fullWidth>
+                Continue Shopping
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Page Header */
+  .page-header {
+    padding: var(--space-12) 0 var(--space-8);
+    background: var(--color-gray-50);
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+  
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    font-size: var(--text-sm);
+  }
+  
+  .breadcrumb-link {
+    color: var(--color-gray-600);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  
+  .breadcrumb-link:hover {
+    color: var(--color-black);
+  }
+  
+  .breadcrumb-separator {
+    color: var(--color-gray-400);
+  }
+  
+  .breadcrumb-current {
+    color: var(--color-black);
+    font-weight: 500;
+  }
+  
+  .header-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .page-title {
+    font-size: var(--text-5xl);
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: var(--space-4);
+  }
+  
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-gray-600);
+    line-height: 1.6;
+  }
+
+  /* Cart Page Section */
+  .cart-page-section {
+    padding: var(--space-12) 0;
+  }
+  
+  .cart-page-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  /* Empty Cart State */
+  .cart-page-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-16);
+    background: var(--color-gray-50);
+    border-radius: var(--radius-2xl);
+    border: 2px dashed var(--color-gray-300);
+    grid-column: 1 / -1;
+  }
+  
+  .empty-icon {
+    color: var(--color-gray-400);
+    margin-bottom: var(--space-6);
+  }
+  
+  .cart-page-empty h3 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: var(--space-4);
+  }
+  
+  .cart-page-empty p {
+    color: var(--color-gray-600);
+    margin-bottom: var(--space-8);
+  }
+
+  /* Cart Items List */
+  .cart-page-list {
+    display: none;
+  }
+  
+  .cart-page-list.has-items {
+    display: block;
+  }
+  
+  .cart-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+  
+  .cart-page-header h2 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    color: var(--color-black);
+    margin: 0;
+  }
+  
+  .clear-cart-btn {
+    padding: var(--space-2) var(--space-4);
+    background: none;
+    border: 1px solid var(--color-error);
+    color: var(--color-error);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+  }
+  
+  .clear-cart-btn:hover {
+    background: var(--color-error);
+    color: var(--color-white);
+  }
+  
+  .cart-page-items-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* Cart Summary */
+  .cart-page-summary {
+    display: none;
+  }
+  
+  .cart-page-summary.has-items {
+    display: block;
+  }
+  
+  .summary-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
+  }
+  
+  .summary-card h3 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: var(--space-6);
+  }
+  
+  .summary-details {
+    margin-bottom: var(--space-6);
+  }
+  
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) 0;
+    font-size: var(--text-base);
+  }
+  
+  .summary-row.total {
+    border-top: 1px solid var(--color-gray-200);
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    font-weight: 700;
+    font-size: var(--text-lg);
+  }
+  
+  .summary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .cart-page-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+    
+    .summary-card {
+      position: static;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .page-title {
+      font-size: var(--text-4xl);
+    }
+    
+    .cart-page-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+    
+    .summary-actions .btn {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .page-header {
+      padding: var(--space-8) 0 var(--space-6);
+    }
+    
+    .page-title {
+      font-size: var(--text-3xl);
+    }
+    
+    .cart-page-empty {
+      padding: var(--space-12);
+    }
+  }
+</style>
+
+<script>
+  // Cart page specific functionality
+  function updateCartPage() {
+    if (!window.cart) return;
+    
+    const cartPageEmpty = document.getElementById('cartPageEmpty');
+    const cartPageList = document.getElementById('cartPageList');
+    const cartPageSummary = document.getElementById('cartPageSummary');
+    const cartPageItemsContainer = document.getElementById('cartPageItemsContainer');
+    const cartPageSubtotal = document.getElementById('cartPageSubtotal');
+    const cartPageTotal = document.getElementById('cartPageTotal');
+    
+    if (window.cart.items.length === 0) {
+      cartPageEmpty?.style.setProperty('display', 'flex');
+      cartPageList?.classList.remove('has-items');
+      cartPageSummary?.classList.remove('has-items');
+    } else {
+      cartPageEmpty?.style.setProperty('display', 'none');
+      cartPageList?.classList.add('has-items');
+      cartPageSummary?.classList.add('has-items');
+      
+      // Render cart items for full page
+      if (cartPageItemsContainer) {
+        cartPageItemsContainer.innerHTML = window.cart.items.map(item => `
+          <div class="cart-item" data-product-id="${item.id}">
+            <div class="cart-item-image">
+              ${item.image ? 
+                `<img src="${item.image}" alt="${item.title}" />` : 
+                `<div class="cart-item-placeholder">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>`
+              }
+            </div>
+            <div class="cart-item-details">
+              <h4 class="cart-item-title">${item.title}</h4>
+              <div class="cart-item-price">$${item.price.toFixed(2)} each</div>
+              <div class="cart-item-controls">
+                <div class="cart-quantity-controls">
+                  <button class="cart-quantity-btn" onclick="cart.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                  <span class="cart-quantity">${item.quantity}</span>
+                  <button class="cart-quantity-btn" onclick="cart.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                </div>
+                <div class="cart-item-total">$${(item.price * item.quantity).toFixed(2)}</div>
+                <button class="cart-item-remove" onclick="cart.removeItem(${item.id})" aria-label="Remove item">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3,6 5,6 21,6"></polyline>
+                    <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      // Update totals
+      const total = window.cart.getTotal();
+      if (cartPageSubtotal) cartPageSubtotal.textContent = `$${total.toFixed(2)}`;
+      if (cartPageTotal) cartPageTotal.textContent = `$${total.toFixed(2)}`;
+    }
+  }
+  
+  function clearCartPage() {
+    if (window.cart && confirm('Are you sure you want to clear your cart?')) {
+      window.cart.clearCart();
+      updateCartPage();
+    }
+  }
+  
+  // Update page when cart changes
+  document.addEventListener('DOMContentLoaded', () => {
+    // Wait for cart to be initialized
+    setTimeout(() => {
+      updateCartPage();
+      
+      // Listen for cart updates
+      const originalUpdateCartUI = window.cart?.updateCartUI;
+      if (originalUpdateCartUI) {
+        window.cart.updateCartUI = function() {
+          originalUpdateCartUI.call(this);
+          updateCartPage();
+        };
+      }
+    }, 100);
+  });
+  
+  // Make function globally available
+  window.clearCartPage = clearCartPage;
+</script>

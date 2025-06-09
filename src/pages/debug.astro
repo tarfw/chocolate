@@ -1,0 +1,327 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { executeQuery, getAllProducts } from '../lib/turso';
+
+let products: any[] = [];
+let error = '';
+let debugInfo: any = {};
+let tableSchema: any[] = [];
+
+try {
+  console.log('🔍 Debug: Checking Turso database connection...');
+  
+  // Test basic connection
+  const testResult = await executeQuery("SELECT 1 as test");
+  debugInfo.connectionTest = 'SUCCESS';
+  console.log('✅ Connection test passed');
+
+  // Get table schema
+  try {
+    const schemaResult = await executeQuery("PRAGMA table_info(products)");
+    tableSchema = schemaResult.rows;
+    debugInfo.tableExists = true;
+    console.log('✅ Products table found');
+  } catch (e) {
+    debugInfo.tableExists = false;
+    console.log('❌ Products table not found');
+  }
+
+  // Get all products
+  if (debugInfo.tableExists) {
+    const productsResult = await getAllProducts(20, 0);
+    products = productsResult.rows;
+    debugInfo.totalProducts = products.length;
+    console.log(`✅ Found ${products.length} products`);
+  }
+
+} catch (e) {
+  error = `Database error: ${e instanceof Error ? e.message : 'Unknown error'}`;
+  console.error('❌ Database error:', e);
+  debugInfo.error = e instanceof Error ? e.message : 'Unknown error';
+}
+---
+
+<Layout 
+  title="Database Debug | Entice Chocolates"
+  description="Debug page to check database connection and products"
+  noIndex={true}
+>
+  <section class="section">
+    <div class="container">
+      <div class="debug-header">
+        <h1 class="text-4xl font-bold mb-4">🔍 Database Debug</h1>
+        <p class="text-lg text-gray-600 mb-8">
+          This page helps debug the Turso database connection and shows all products.
+        </p>
+        
+        <div class="debug-nav">
+          <a href="/" class="debug-link">← Back to Home</a>
+          <a href="/products" class="debug-link">View Products Page</a>
+        </div>
+      </div>
+
+      {error && (
+        <div class="error-card">
+          <h3>❌ Database Error</h3>
+          <p><strong>Error:</strong> {error}</p>
+          <details class="debug-details">
+            <summary>Debug Information</summary>
+            <pre>{JSON.stringify(debugInfo, null, 2)}</pre>
+          </details>
+        </div>
+      )}
+
+      {!error && (
+        <>
+          <!-- Connection Status -->
+          <div class="status-card success">
+            <h3>✅ Database Connection</h3>
+            <p>Successfully connected to Turso database</p>
+            <p><strong>Table exists:</strong> {debugInfo.tableExists ? 'Yes' : 'No'}</p>
+            <p><strong>Total products found:</strong> {debugInfo.totalProducts || 0}</p>
+          </div>
+
+          <!-- Table Schema -->
+          {tableSchema.length > 0 && (
+            <div class="schema-card">
+              <h3>📋 Table Schema</h3>
+              <div class="schema-grid">
+                {tableSchema.map((column: any) => (
+                  <div class="schema-item">
+                    <strong>{column.name}</strong>
+                    <span class="schema-type">{column.type}</span>
+                    {column.pk && <span class="schema-pk">PK</span>}
+                    {column.notnull && <span class="schema-notnull">NOT NULL</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <!-- Products Display -->
+          {products.length === 0 ? (
+            <div class="empty-card">
+              <h3>📦 No Products Found</h3>
+              <p>The products table exists but contains no data.</p>
+              <p>Add some products to your Turso database to see them here!</p>
+            </div>
+          ) : (
+            <div class="products-card">
+              <h3>🍫 Products in Database ({products.length})</h3>
+              <div class="products-debug-grid">
+                {products.map((product: any, index: number) => (
+                  <div class="product-debug-card">
+                    <div class="product-debug-header">
+                      <h4>Product #{product.id || index + 1}</h4>
+                      <span class={`status-badge ${product.publish === 'draft' ? 'draft' : 'published'}`}>
+                        {product.publish || 'unknown'}
+                      </span>
+                    </div>
+                    
+                    <div class="product-debug-content">
+                      <p><strong>Title:</strong> {product.title || product.name || 'No title'}</p>
+                      {product.image && <p><strong>Image:</strong> {product.image}</p>}
+                      {product.type && <p><strong>Type:</strong> {product.type}</p>}
+                      {product.pos && <p><strong>Position:</strong> {product.pos}</p>}
+                      {product.createdat && <p><strong>Created:</strong> {new Date(product.createdat).toLocaleDateString()}</p>}
+                      
+                      <details class="product-details">
+                        <summary>All Fields</summary>
+                        <pre class="product-json">{JSON.stringify(product, null, 2)}</pre>
+                      </details>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .debug-header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+  
+  .debug-nav {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    margin-top: var(--space-6);
+  }
+  
+  .debug-link {
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-gray-100);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    color: var(--color-gray-700);
+    transition: all var(--transition-fast);
+  }
+  
+  .debug-link:hover {
+    background: var(--color-gray-200);
+    color: var(--color-black);
+  }
+  
+  .error-card,
+  .status-card,
+  .schema-card,
+  .empty-card,
+  .products-card {
+    background: var(--color-white);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+    margin-bottom: var(--space-6);
+    border: 1px solid var(--color-gray-200);
+  }
+  
+  .error-card {
+    border-color: var(--color-error);
+    background: #fef2f2;
+  }
+  
+  .status-card.success {
+    border-color: var(--color-success);
+    background: #f0fdf4;
+  }
+  
+  .debug-details {
+    margin-top: var(--space-4);
+  }
+  
+  .debug-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+  
+  .debug-details pre {
+    background: var(--color-gray-100);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    overflow: auto;
+    font-size: var(--text-sm);
+  }
+  
+  .schema-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+  
+  .schema-item {
+    padding: var(--space-3);
+    background: var(--color-gray-50);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  
+  .schema-type {
+    font-size: var(--text-sm);
+    color: var(--color-gray-600);
+  }
+  
+  .schema-pk,
+  .schema-notnull {
+    font-size: var(--text-xs);
+    padding: 2px 6px;
+    border-radius: var(--radius);
+    background: var(--color-gray-200);
+    color: var(--color-gray-700);
+    width: fit-content;
+  }
+  
+  .products-debug-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+  
+  .product-debug-card {
+    background: var(--color-gray-50);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4);
+    border: 1px solid var(--color-gray-200);
+  }
+  
+  .product-debug-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-gray-200);
+  }
+  
+  .product-debug-header h4 {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+  
+  .status-badge {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  
+  .status-badge.draft {
+    background: #fef3c7;
+    color: #92400e;
+  }
+  
+  .status-badge.published {
+    background: #d1fae5;
+    color: #065f46;
+  }
+  
+  .product-debug-content p {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-sm);
+  }
+  
+  .product-details {
+    margin-top: var(--space-3);
+  }
+  
+  .product-details summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--color-gray-600);
+  }
+  
+  .product-json {
+    background: var(--color-white);
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    overflow: auto;
+    max-height: 200px;
+    margin-top: var(--space-2);
+  }
+  
+  @media (max-width: 768px) {
+    .debug-nav {
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .products-debug-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .schema-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

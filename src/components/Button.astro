@@ -64,16 +64,17 @@ const buttonProps = href ? { href } : { type, disabled: disabled || loading };
     justify-content: center;
     gap: var(--space-2);
     font-family: var(--font-family-sans);
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
     border: 1px solid transparent;
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     cursor: pointer;
     transition: all var(--transition-fast);
     position: relative;
     white-space: nowrap;
     user-select: none;
     outline: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   }
   
   .btn:focus-visible {
@@ -110,13 +111,13 @@ const buttonProps = href ? { href } : { type, disabled: disabled || loading };
   .btn-primary:hover:not(.btn-disabled):not(.btn-loading) {
     background-color: var(--color-gray-800);
     border-color: var(--color-gray-800);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   }
-  
+
   .btn-primary:active:not(.btn-disabled):not(.btn-loading) {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
   
   .btn-secondary {
@@ -128,13 +129,13 @@ const buttonProps = href ? { href } : { type, disabled: disabled || loading };
   .btn-secondary:hover:not(.btn-disabled):not(.btn-loading) {
     background-color: var(--color-gray-200);
     border-color: var(--color-gray-300);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
   }
-  
+
   .btn-secondary:active:not(.btn-disabled):not(.btn-loading) {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   }
   
   .btn-outline {
@@ -147,13 +148,13 @@ const buttonProps = href ? { href } : { type, disabled: disabled || loading };
     background-color: var(--color-black);
     color: var(--color-white);
     border-color: var(--color-black);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   }
-  
+
   .btn-outline:active:not(.btn-disabled):not(.btn-loading) {
-    transform: translateY(0);
-    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   }
   
   .btn-ghost {
