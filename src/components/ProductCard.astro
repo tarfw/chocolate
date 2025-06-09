@@ -1,0 +1,527 @@
+---
+import Button from './Button.astro';
+
+export interface Props {
+  product: {
+    id: number;
+    title?: string;
+    name?: string;
+    image?: string;
+    medias?: string[];
+    type?: string;
+    publish?: string;
+    pos?: number;
+    createdat?: string;
+    description?: string;
+    price?: number;
+    originalPrice?: number;
+    seo?: {
+      slug?: string;
+      title?: string;
+    };
+  };
+  featured?: boolean;
+  showQuickAdd?: boolean;
+  class?: string;
+}
+
+const {
+  product,
+  featured = false,
+  showQuickAdd = true,
+  class: className = ''
+} = Astro.props;
+
+const productTitle = product.title || product.name || `Chocolate Product #${product.id}`;
+const productImage = product.image || (product.medias && product.medias[0]);
+const productSlug = product.seo?.slug || product.id.toString();
+const productUrl = `/product/${productSlug}`;
+const isAvailable = product.publish !== 'draft';
+const hasDiscount = product.originalPrice && product.price && product.originalPrice > product.price;
+---
+
+<article class={`product-card ${featured ? 'product-card-featured' : ''} ${className} animate-on-scroll`}>
+  <div class="product-card-inner">
+    <!-- Product Image -->
+    <div class="product-image-container">
+      <a href={productUrl} class="product-image-link" aria-label={`View ${productTitle}`}>
+        {productImage ? (
+          <img 
+            src={productImage} 
+            alt={productTitle}
+            class="product-image"
+            loading="lazy"
+          />
+        ) : (
+          <div class="product-image-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="9" cy="9" r="2"/>
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+            </svg>
+            <span>No Image</span>
+          </div>
+        )}
+      </a>
+      
+      <!-- Product Status Badge -->
+      {!isAvailable && (
+        <div class="product-badge product-badge-draft">
+          Draft
+        </div>
+      )}
+      
+      {hasDiscount && (
+        <div class="product-badge product-badge-sale">
+          Sale
+        </div>
+      )}
+      
+      <!-- Quick Actions -->
+      <div class="product-actions">
+        <button class="product-action-btn" aria-label="Add to wishlist" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+        
+        <button class="product-action-btn" aria-label="Quick view" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Product Info -->
+    <div class="product-info">
+      <div class="product-meta">
+        {product.type && (
+          <span class="product-type">{product.type}</span>
+        )}
+        
+        <span class={`product-status ${isAvailable ? 'status-available' : 'status-draft'}`}>
+          {isAvailable ? 'Available' : 'Draft'}
+        </span>
+      </div>
+      
+      <h3 class="product-title">
+        <a href={productUrl}>{productTitle}</a>
+      </h3>
+      
+      {product.description && (
+        <p class="product-description">{product.description}</p>
+      )}
+      
+      <!-- Pricing -->
+      {(product.price || product.originalPrice) && (
+        <div class="product-pricing">
+          {product.price && (
+            <span class="product-price">${product.price.toFixed(2)}</span>
+          )}
+          {hasDiscount && (
+            <span class="product-price-original">${product.originalPrice!.toFixed(2)}</span>
+          )}
+        </div>
+      )}
+      
+      <!-- Product Details -->
+      <div class="product-details">
+        {product.pos && (
+          <span class="product-detail">Position: {product.pos}</span>
+        )}
+        {product.createdat && (
+          <span class="product-detail">
+            Added: {new Date(product.createdat).toLocaleDateString()}
+          </span>
+        )}
+      </div>
+      
+      <!-- Actions -->
+      {showQuickAdd && isAvailable && (
+        <div class="product-card-actions">
+          <Button 
+            variant="primary" 
+            size="sm" 
+            fullWidth
+            class="add-to-cart-btn"
+            data-product-id={product.id}
+          >
+            Add to Cart
+          </Button>
+        </div>
+      )}
+      
+      {!isAvailable && (
+        <div class="product-card-actions">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            fullWidth
+            disabled
+          >
+            Coming Soon
+          </Button>
+        </div>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    background: var(--color-white);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    border: 1px solid var(--color-gray-200);
+    height: 100%;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-gray-300);
+  }
+  
+  .product-card-featured {
+    border: 2px solid var(--color-black);
+    position: relative;
+  }
+  
+  .product-card-featured::before {
+    content: 'Featured';
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    z-index: 10;
+  }
+  
+  .product-card-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Product Image */
+  .product-image-container {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--color-gray-50);
+  }
+  
+  .product-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-normal);
+  }
+  
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+  
+  .product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    color: var(--color-gray-400);
+    background: var(--color-gray-100);
+  }
+  
+  .product-image-placeholder span {
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+  
+  /* Product Badges */
+  .product-badge {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .product-badge-draft {
+    background: var(--color-gray-200);
+    color: var(--color-gray-700);
+  }
+  
+  .product-badge-sale {
+    background: var(--color-error);
+    color: var(--color-white);
+  }
+  
+  /* Quick Actions */
+  .product-actions {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    gap: var(--space-2);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+  }
+  
+  .product-card:hover .product-actions {
+    opacity: 1;
+  }
+  
+  .product-action-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--color-gray-600);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .product-action-btn:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    border-color: var(--color-black);
+    transform: scale(1.1);
+  }
+  
+  /* Product Info */
+  .product-info {
+    padding: var(--space-5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  
+  .product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .product-type {
+    font-size: var(--text-xs);
+    color: var(--color-gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  
+  .product-status {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius);
+    font-weight: 500;
+  }
+  
+  .status-available {
+    background: var(--color-success);
+    color: var(--color-white);
+  }
+  
+  .status-draft {
+    background: var(--color-gray-200);
+    color: var(--color-gray-700);
+  }
+  
+  .product-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  
+  .product-title a {
+    color: var(--color-black);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  
+  .product-title a:hover {
+    color: var(--color-gray-600);
+  }
+  
+  .product-description {
+    font-size: var(--text-sm);
+    color: var(--color-gray-600);
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Pricing */
+  .product-pricing {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  
+  .product-price {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--color-black);
+  }
+  
+  .product-price-original {
+    font-size: var(--text-base);
+    color: var(--color-gray-500);
+    text-decoration: line-through;
+  }
+  
+  /* Product Details */
+  .product-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: auto;
+  }
+  
+  .product-detail {
+    font-size: var(--text-xs);
+    color: var(--color-gray-500);
+  }
+  
+  /* Actions */
+  .product-card-actions {
+    margin-top: var(--space-4);
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .product-info {
+      padding: var(--space-4);
+    }
+    
+    .product-actions {
+      position: static;
+      transform: none;
+      opacity: 1;
+      justify-content: center;
+      margin-top: var(--space-3);
+    }
+    
+    .product-card:hover .product-image {
+      transform: none;
+    }
+    
+    .product-card:hover {
+      transform: none;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .product-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-1);
+    }
+    
+    .product-title {
+      font-size: var(--text-base);
+    }
+    
+    .product-actions {
+      gap: var(--space-1);
+    }
+    
+    .product-action-btn {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>
+
+<script>
+  // Add to cart functionality
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const addToCartBtn = target.closest('.add-to-cart-btn');
+    
+    if (addToCartBtn) {
+      e.preventDefault();
+      
+      const productId = addToCartBtn.getAttribute('data-product-id');
+      const originalText = addToCartBtn.textContent;
+      
+      // Show loading state
+      addToCartBtn.textContent = 'Adding...';
+      addToCartBtn.setAttribute('disabled', 'true');
+      
+      // Simulate API call (replace with actual implementation)
+      setTimeout(() => {
+        addToCartBtn.textContent = 'Added!';
+        addToCartBtn.style.backgroundColor = 'var(--color-success)';
+        
+        // Update cart count in header
+        const cartCount = document.querySelector('.cart-count');
+        if (cartCount) {
+          const currentCount = parseInt(cartCount.textContent || '0');
+          cartCount.textContent = (currentCount + 1).toString();
+        }
+        
+        // Reset button after 2 seconds
+        setTimeout(() => {
+          addToCartBtn.textContent = originalText;
+          addToCartBtn.removeAttribute('disabled');
+          addToCartBtn.style.backgroundColor = '';
+        }, 2000);
+      }, 800);
+    }
+  });
+  
+  // Wishlist functionality
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const wishlistBtn = target.closest('.product-action-btn[aria-label="Add to wishlist"]');
+    
+    if (wishlistBtn) {
+      e.preventDefault();
+      
+      const heartIcon = wishlistBtn.querySelector('svg path');
+      if (heartIcon) {
+        const isFilled = heartIcon.getAttribute('fill') === 'currentColor';
+        
+        if (isFilled) {
+          heartIcon.setAttribute('fill', 'none');
+          wishlistBtn.style.color = 'var(--color-gray-600)';
+        } else {
+          heartIcon.setAttribute('fill', 'currentColor');
+          wishlistBtn.style.color = 'var(--color-error)';
+        }
+      }
+    }
+  });
+</script>
