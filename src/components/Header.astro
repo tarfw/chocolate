@@ -399,8 +399,8 @@
   const searchBtn = document.querySelector('.search-btn');
   const searchOverlay = document.querySelector('.search-overlay');
   const searchClose = document.querySelector('.search-close');
-  const searchInput = document.querySelector('.search-input');
-  
+  const searchInput = document.querySelector('.search-input') as HTMLInputElement;
+
   if (searchBtn && searchOverlay) {
     searchBtn.addEventListener('click', () => {
       searchOverlay.classList.add('active');
@@ -425,9 +425,10 @@
   
   // Close mobile menu when clicking outside
   document.addEventListener('click', (e) => {
-    if (mobileNav?.classList.contains('active') && 
-        !mobileNav.contains(e.target) && 
-        !mobileMenuBtn?.contains(e.target)) {
+    const target = e.target as Node;
+    if (mobileNav?.classList.contains('active') &&
+        !mobileNav.contains(target) &&
+        !mobileMenuBtn?.contains(target)) {
       mobileMenuBtn?.classList.remove('active');
       mobileNav.classList.remove('active');
     }

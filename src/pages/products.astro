@@ -23,7 +23,7 @@ try {
 
   // Get total count for pagination
   const countResult = await getProductCount();
-  totalCount = countResult.rows[0]?.total || 0;
+  totalCount = Number(countResult.rows[0]?.total) || 0;
 
 } catch (e) {
   error = 'Failed to load products from database';

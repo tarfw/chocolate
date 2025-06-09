@@ -468,34 +468,33 @@ const hasDiscount = product.originalPrice && product.price && product.originalPr
   // Add to cart functionality
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
-    const addToCartBtn = target.closest('.add-to-cart-btn');
-    
+    const addToCartBtn = target.closest('.add-to-cart-btn') as HTMLButtonElement;
+
     if (addToCartBtn) {
       e.preventDefault();
-      
-      const productId = addToCartBtn.getAttribute('data-product-id');
+
       const originalText = addToCartBtn.textContent;
-      
+
       // Show loading state
       addToCartBtn.textContent = 'Adding...';
-      addToCartBtn.setAttribute('disabled', 'true');
-      
+      addToCartBtn.disabled = true;
+
       // Simulate API call (replace with actual implementation)
       setTimeout(() => {
         addToCartBtn.textContent = 'Added!';
         addToCartBtn.style.backgroundColor = 'var(--color-success)';
-        
+
         // Update cart count in header
         const cartCount = document.querySelector('.cart-count');
         if (cartCount) {
           const currentCount = parseInt(cartCount.textContent || '0');
           cartCount.textContent = (currentCount + 1).toString();
         }
-        
+
         // Reset button after 2 seconds
         setTimeout(() => {
           addToCartBtn.textContent = originalText;
-          addToCartBtn.removeAttribute('disabled');
+          addToCartBtn.disabled = false;
           addToCartBtn.style.backgroundColor = '';
         }, 2000);
       }, 800);
@@ -505,15 +504,15 @@ const hasDiscount = product.originalPrice && product.price && product.originalPr
   // Wishlist functionality
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
-    const wishlistBtn = target.closest('.product-action-btn[aria-label="Add to wishlist"]');
-    
+    const wishlistBtn = target.closest('.product-action-btn[aria-label="Add to wishlist"]') as HTMLButtonElement;
+
     if (wishlistBtn) {
       e.preventDefault();
-      
+
       const heartIcon = wishlistBtn.querySelector('svg path');
       if (heartIcon) {
         const isFilled = heartIcon.getAttribute('fill') === 'currentColor';
-        
+
         if (isFilled) {
           heartIcon.setAttribute('fill', 'none');
           wishlistBtn.style.color = 'var(--color-gray-600)';

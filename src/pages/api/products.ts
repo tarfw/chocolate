@@ -26,7 +26,7 @@ export const GET: APIRoute = async ({ url }) => {
         total: totalCount,
         limit: limit,
         offset: offset,
-        hasMore: (offset + limit) < totalCount
+        hasMore: (offset + limit) < Number(totalCount)
       }
     }, null, 2), {
       status: 200,

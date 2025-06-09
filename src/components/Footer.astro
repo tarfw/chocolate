@@ -355,31 +355,31 @@ const currentYear = new Date().getFullYear();
 <script>
   // Newsletter form handling
   const newsletterForm = document.querySelector('.newsletter-form');
-  
+
   if (newsletterForm) {
     newsletterForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      
-      const emailInput = newsletterForm.querySelector('.newsletter-input');
-      const button = newsletterForm.querySelector('.newsletter-button');
-      
+
+      const emailInput = newsletterForm.querySelector('.newsletter-input') as HTMLInputElement;
+      const button = newsletterForm.querySelector('.newsletter-button') as HTMLButtonElement;
+
       if (emailInput && button) {
         const email = emailInput.value.trim();
-        
+
         if (email) {
           // Store original button text
           const originalText = button.textContent;
-          
+
           // Show loading state
           button.textContent = 'Subscribing...';
           button.disabled = true;
-          
+
           // Simulate API call (replace with actual implementation)
           setTimeout(() => {
             button.textContent = 'Subscribed!';
             button.style.backgroundColor = 'var(--color-success)';
             emailInput.value = '';
-            
+
             // Reset button after 3 seconds
             setTimeout(() => {
               button.textContent = originalText;
