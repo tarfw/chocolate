@@ -1,17 +1,19 @@
 ---
-import { getAllUsers, getAllPosts } from '../lib/queries';
-import type { User, Post } from '../lib/schema';
+import { getProducts } from '../lib/turso';
 
-let users: User[] = [];
-let posts: Post[] = [];
+let products: any[] = [];
 let error = '';
+let featuredProducts: any[] = [];
 
 try {
-  // Try to fetch data from the database
-  users = await getAllUsers();
-  posts = await getAllPosts();
+  // Fetch products from Turso database
+  const productsResult = await getProducts(12, 0);
+  products = productsResult.rows;
+
+  // Get featured products (first 6 for hero section)
+  featuredProducts = products.slice(0, 6);
 } catch (e) {
-  error = 'Database not connected. Please set up your Turso database and environment variables.';
+  error = 'Failed to load products from database';
   console.error('Database error:', e);
 }
 ---
@@ -22,59 +24,411 @@ try {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>Entice Chocolates - Premium Artisan Chocolates</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Georgia', serif;
+				line-height: 1.6;
+				color: #333;
+				background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+				min-height: 100vh;
+			}
+
+			.container {
+				max-width: 1200px;
+				margin: 0 auto;
+				padding: 0 20px;
+			}
+
+			/* Header */
+			.header {
+				background: rgba(255, 255, 255, 0.95);
+				backdrop-filter: blur(10px);
+				padding: 1rem 0;
+				box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+			}
+
+			.nav {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-wrap: wrap;
+			}
+
+			.logo {
+				font-size: 2rem;
+				font-weight: bold;
+				color: #8B4513;
+				text-decoration: none;
+			}
+
+			.nav-links {
+				display: flex;
+				gap: 2rem;
+				list-style: none;
+			}
+
+			.nav-links a {
+				color: #8B4513;
+				text-decoration: none;
+				font-weight: 500;
+				transition: color 0.3s;
+			}
+
+			.nav-links a:hover {
+				color: #D2691E;
+			}
+
+			/* Hero Section */
+			.hero {
+				text-align: center;
+				padding: 4rem 0;
+				color: white;
+			}
+
+			.hero h1 {
+				font-size: 3.5rem;
+				margin-bottom: 1rem;
+				text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+			}
+
+			.hero p {
+				font-size: 1.3rem;
+				margin-bottom: 2rem;
+				opacity: 0.9;
+			}
+
+			.cta-button {
+				display: inline-block;
+				background: white;
+				color: #8B4513;
+				padding: 1rem 2rem;
+				text-decoration: none;
+				border-radius: 50px;
+				font-weight: bold;
+				font-size: 1.1rem;
+				transition: all 0.3s;
+				box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+			}
+
+			.cta-button:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+			}
+
+			/* Products Section */
+			.products-section {
+				background: white;
+				padding: 4rem 0;
+			}
+
+			.section-title {
+				text-align: center;
+				font-size: 2.5rem;
+				color: #8B4513;
+				margin-bottom: 3rem;
+			}
+
+			.products-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 2rem;
+				margin-bottom: 3rem;
+			}
+
+			.product-card {
+				background: white;
+				border-radius: 15px;
+				overflow: hidden;
+				box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+				transition: all 0.3s;
+			}
+
+			.product-card:hover {
+				transform: translateY(-10px);
+				box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+			}
+
+			.product-image {
+				width: 100%;
+				height: 250px;
+				object-fit: cover;
+				background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				color: #999;
+				font-size: 1.2rem;
+			}
+
+			.product-image img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+
+			.product-info {
+				padding: 1.5rem;
+			}
+
+			.product-title {
+				font-size: 1.3rem;
+				font-weight: bold;
+				color: #8B4513;
+				margin-bottom: 0.5rem;
+			}
+
+			.product-status {
+				display: inline-block;
+				padding: 0.3rem 0.8rem;
+				border-radius: 20px;
+				font-size: 0.8rem;
+				font-weight: bold;
+				margin-bottom: 1rem;
+			}
+
+			.status-published {
+				background: #d4edda;
+				color: #155724;
+			}
+
+			.status-draft {
+				background: #f8d7da;
+				color: #721c24;
+			}
+
+			.product-meta {
+				font-size: 0.9rem;
+				color: #666;
+				line-height: 1.4;
+			}
+
+			/* Stats Section */
+			.stats {
+				background: #f8f9fa;
+				padding: 2rem;
+				border-radius: 15px;
+				text-align: center;
+				margin: 2rem 0;
+			}
+
+			.stats h3 {
+				color: #8B4513;
+				margin-bottom: 1rem;
+			}
+
+			/* Error Section */
+			.error {
+				background: #f8d7da;
+				border: 1px solid #f5c6cb;
+				color: #721c24;
+				padding: 2rem;
+				border-radius: 15px;
+				text-align: center;
+				margin: 2rem 0;
+			}
+
+			/* Footer */
+			.footer {
+				background: #8B4513;
+				color: white;
+				text-align: center;
+				padding: 2rem 0;
+				margin-top: 4rem;
+			}
+
+			/* Responsive */
+			@media (max-width: 768px) {
+				.hero h1 {
+					font-size: 2.5rem;
+				}
+
+				.nav {
+					flex-direction: column;
+					gap: 1rem;
+				}
+
+				.nav-links {
+					gap: 1rem;
+				}
+
+				.products-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
 	</head>
 	<body>
-		<h1>Astro + Turso Database</h1>
 
-		{error && (
-			<div style="background: #fee; border: 1px solid #fcc; padding: 1rem; margin: 1rem 0; border-radius: 4px;">
-				<strong>Database Error:</strong> {error}
-				<p>To set up your database:</p>
-				<ol>
-					<li>Create a Turso database at <a href="https://app.turso.tech/" target="_blank">app.turso.tech</a></li>
-					<li>Copy <code>.env.example</code> to <code>.env</code></li>
-					<li>Add your database URL and auth token to <code>.env</code></li>
-					<li>Run <code>npm run db:push</code> to create tables</li>
-				</ol>
+		<!-- Header -->
+		<header class="header">
+			<div class="container">
+				<nav class="nav">
+					<a href="/" class="logo">🍫 Entice Chocolates</a>
+					<ul class="nav-links">
+						<li><a href="/">Home</a></li>
+						<li><a href="/products">All Products</a></li>
+						<li><a href="#about">About</a></li>
+						<li><a href="#contact">Contact</a></li>
+					</ul>
+				</nav>
 			</div>
-		)}
+		</header>
 
-		{!error && (
-			<div>
-				<h2>Database Connected Successfully! 🎉</h2>
-
-				<section>
-					<h3>Users ({users.length})</h3>
-					{users.length === 0 ? (
-						<p>No users found. The database is connected but empty.</p>
-					) : (
-						<ul>
-							{users.map((user) => (
-								<li>
-									{user.name} ({user.email}) - Created: {user.createdAt}
-								</li>
-							))}
-						</ul>
-					)}
-				</section>
-
-				<section>
-					<h3>Posts ({posts.length})</h3>
-					{posts.length === 0 ? (
-						<p>No posts found. The database is connected but empty.</p>
-					) : (
-						<ul>
-							{posts.map((post) => (
-								<li>
-									<strong>{post.title}</strong> - {post.content} (Author ID: {post.authorId})
-								</li>
-							))}
-						</ul>
-					)}
-				</section>
+		<!-- Hero Section -->
+		<section class="hero">
+			<div class="container">
+				<h1>Premium Artisan Chocolates</h1>
+				<p>Handcrafted with love, delivered with passion</p>
+				<a href="/products" class="cta-button">Explore Our Collection</a>
 			</div>
-		)}
+		</section>
+
+		<!-- Main Content -->
+		<main>
+			{error && (
+				<div class="container">
+					<div class="error">
+						<h3>⚠️ Unable to Load Products</h3>
+						<p><strong>Error:</strong> {error}</p>
+						<p>Please check your database connection.</p>
+					</div>
+				</div>
+			)}
+
+			{!error && (
+				<>
+					<!-- Stats Section -->
+					<div class="container">
+						<div class="stats">
+							<h3>🍫 Our Chocolate Collection</h3>
+							<p><strong>Total Products:</strong> {products.length}</p>
+							<p>Handcrafted with premium ingredients</p>
+						</div>
+					</div>
+
+					<!-- Featured Products -->
+					<section class="products-section">
+						<div class="container">
+							<h2 class="section-title">Featured Chocolates</h2>
+
+							{products.length === 0 ? (
+								<div class="stats">
+									<h3>Coming Soon!</h3>
+									<p>We're preparing our delicious chocolate collection for you.</p>
+									<p>Check back soon for amazing artisan chocolates!</p>
+								</div>
+							) : (
+								<div class="products-grid">
+									{featuredProducts.map((product: any) => (
+										<div class="product-card">
+											<div class="product-image">
+												{product.image ? (
+													<img src={product.image} alt={product.title || product.name || 'Chocolate Product'} />
+												) : (
+													<span>🍫 No Image Available</span>
+												)}
+											</div>
+											<div class="product-info">
+												<h3 class="product-title">
+													{product.title || product.name || `Chocolate Product #${product.id}`}
+												</h3>
+
+												<span class={`product-status ${product.publish === 'draft' ? 'status-draft' : 'status-published'}`}>
+													{product.publish === 'draft' ? '📝 Draft' : '✅ Available'}
+												</span>
+
+												<div class="product-meta">
+													{product.type && <p><strong>Type:</strong> {product.type}</p>}
+													{product.pos && <p><strong>Position:</strong> {product.pos}</p>}
+													{product.createdat && <p><strong>Created:</strong> {new Date(product.createdat).toLocaleDateString()}</p>}
+													{product.description && <p><strong>Description:</strong> {product.description}</p>}
+												</div>
+											</div>
+										</div>
+									))}
+								</div>
+							)}
+
+							{products.length > 6 && (
+								<div style="text-align: center;">
+									<a href="/products" class="cta-button">View All Products</a>
+								</div>
+							)}
+						</div>
+					</section>
+
+					<!-- About Section -->
+					<section id="about" style="background: #f8f9fa; padding: 4rem 0;">
+						<div class="container">
+							<h2 class="section-title">About Entice Chocolates</h2>
+							<div style="max-width: 800px; margin: 0 auto; text-align: center;">
+								<p style="font-size: 1.2rem; line-height: 1.8; color: #666; margin-bottom: 2rem;">
+									We are passionate artisans dedicated to creating the finest handcrafted chocolates.
+									Each piece is carefully crafted using premium ingredients and traditional techniques,
+									delivering an unforgettable taste experience that will entice your senses.
+								</p>
+								<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+									<div style="text-align: center;">
+										<div style="font-size: 3rem; margin-bottom: 1rem;">🌱</div>
+										<h3 style="color: #8B4513; margin-bottom: 0.5rem;">Premium Ingredients</h3>
+										<p style="color: #666;">Only the finest cocoa beans and natural ingredients</p>
+									</div>
+									<div style="text-align: center;">
+										<div style="font-size: 3rem; margin-bottom: 1rem;">👨‍🍳</div>
+										<h3 style="color: #8B4513; margin-bottom: 0.5rem;">Handcrafted</h3>
+										<p style="color: #666;">Each chocolate is carefully made by skilled artisans</p>
+									</div>
+									<div style="text-align: center;">
+										<div style="font-size: 3rem; margin-bottom: 1rem;">💝</div>
+										<h3 style="color: #8B4513; margin-bottom: 0.5rem;">Made with Love</h3>
+										<p style="color: #666;">Every piece is crafted with passion and attention to detail</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+
+					<!-- Contact Section -->
+					<section id="contact" style="padding: 4rem 0;">
+						<div class="container">
+							<h2 class="section-title">Get in Touch</h2>
+							<div style="max-width: 600px; margin: 0 auto; text-align: center;">
+								<p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">
+									Have questions about our chocolates or want to place a custom order?
+									We'd love to hear from you!
+								</p>
+								<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+									<div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+										<div style="font-size: 2rem; margin-bottom: 1rem;">📧</div>
+										<h3 style="color: #8B4513; margin-bottom: 0.5rem;">Email Us</h3>
+										<p style="color: #666;">hello@enticechocolates.com</p>
+									</div>
+									<div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+										<div style="font-size: 2rem; margin-bottom: 1rem;">📱</div>
+										<h3 style="color: #8B4513; margin-bottom: 0.5rem;">Call Us</h3>
+										<p style="color: #666;">+1 (555) 123-CHOC</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				</>
+			)}
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="container">
+				<p>&copy; 2025 Entice Chocolates. Crafted with ❤️ and premium ingredients</p>
+			</div>
+		</footer>
 
 		<style>
 			body {

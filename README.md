@@ -1,37 +1,57 @@
-# Astro Starter Kit: Minimal
+# 🍫 Entice Chocolates - Ecommerce Site
 
-```sh
-npm create astro@latest -- --template minimal
-```
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+A modern chocolate ecommerce website built with Astro and Turso cloud database.
 
 ## 🚀 Project Structure
 
-Inside of your Astro project, you'll see the following folders and files:
+This project uses Astro framework with direct Turso database integration (no ORM).
 
 ```text
 /
 ├── public/
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── lib/
+│   │   └── turso.ts          # Direct Turso database client
+│   ├── pages/
+│   │   ├── api/
+│   │   │   └── products.ts   # Products API endpoint
+│   │   ├── index.astro       # Homepage with featured products
+│   │   └── products.astro    # Products listing page
+│   └── components/           # Reusable components
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## 🗄️ Database
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+This project uses **Turso cloud database** directly without any ORM. The database connection is handled through `@libsql/client` for optimal performance.
 
-Any static assets, like images, can be placed in the `public/` directory.
+### Database Configuration
+
+1. Set up your environment variables in `.env`:
+```env
+TURSO_DATABASE_URL=your-turso-database-url
+TURSO_AUTH_TOKEN=your-turso-auth-token
+```
+
+2. The project expects a `products` table with the following fields:
+   - `id` - Product ID
+   - `image` - Product image URL
+   - `medias` - Array of media files
+   - `type` - Product type (physical)
+   - `options` - Product options
+   - `modifiers` - Product modifiers
+   - `metafields` - Object with metadata
+   - `pos` - Position for ordering
+   - `website` - Website flag
+   - `seo` - SEO object (slug, title, keywords)
+   - `createdat` - Creation timestamp
+   - `updatedat` - Update timestamp
+   - `publishat` - Publish timestamp
+   - `publish` - Publish status (draft/published)
+   - `relproducts` - Related products
+   - `sellproducts` - Selling products
 
 ## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
@@ -40,8 +60,21 @@ All commands are run from the root of the project, from a terminal:
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## 🔧 Recent Changes
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- ✅ Removed Drizzle ORM and all related dependencies
+- ✅ Removed local database setup
+- ✅ Implemented direct Turso client integration
+- ✅ Updated all pages to use new database client
+- ✅ Cleaned up package.json and removed unused scripts
+- ✅ Simplified configuration files
+
+## 📱 Features
+
+- Modern chocolate ecommerce design
+- Direct Turso cloud database integration
+- Product listing and display
+- Responsive design
+- API endpoints for products
+- SEO-friendly structure
