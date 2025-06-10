@@ -2,76 +2,76 @@
 // Header component for modern 2025 design
 ---
 
-<header class="header">
-  <div class="container">
-    <nav class="nav" role="navigation" aria-label="Main navigation">
+<header class="fixed top-0 left-0 right-0 z-[100] bg-white border-b border-gray-200 transition-all duration-300 shadow-sm">
+  <div class="container-custom">
+    <nav class="flex items-center justify-between h-20 gap-8" role="navigation" aria-label="Main navigation">
       <!-- Logo -->
-      <a href="/" class="logo" aria-label="Entice Chocolates - Home">
-        <span class="logo-text">Entice</span>
-        <span class="logo-accent">Chocolates</span>
+      <a href="/" class="flex items-center gap-1 text-xl font-bold text-black no-underline transition-opacity duration-200 hover:opacity-80" aria-label="Entice Chocolates - Home">
+        <span class="text-black">Entice</span>
+        <span class="text-gray-600 font-normal">Chocolates</span>
       </a>
-      
+
       <!-- Desktop Navigation -->
-      <div class="nav-links desktop-nav">
+      <div class="hidden md:flex items-center gap-8">
         <a href="/" class="nav-link">Home</a>
         <a href="/products" class="nav-link">Products</a>
         <a href="/about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
-      
+
       <!-- Search and Cart -->
-      <div class="nav-actions">
+      <div class="flex items-center gap-4">
         <!-- Search Button -->
-        <button class="search-btn" aria-label="Search products" type="button">
+        <button class="action-btn search-btn" aria-label="Search products" type="button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.35-4.35"></path>
           </svg>
         </button>
-        
+
         <!-- Cart Button -->
-        <button class="cart-btn" aria-label="Shopping cart" onclick="openCart()">
+        <button class="action-btn cart-btn relative" aria-label="Shopping cart" onclick="openCart()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z"></path>
             <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z"></path>
             <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6"></path>
           </svg>
-          <span class="cart-count" style="display: none;">0</span>
+          <span class="cart-count absolute -top-0.5 -right-0.5 bg-black text-white text-xs font-semibold px-1.5 py-0.5 rounded-full min-w-[18px] h-[18px] flex items-center justify-center hidden">0</span>
         </button>
-        
+
         <!-- Mobile Menu Button -->
-        <button class="mobile-menu-btn" aria-label="Toggle mobile menu" type="button">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
+        <button class="mobile-menu-btn md:hidden flex flex-col justify-center w-10 h-10 border-none bg-none cursor-pointer gap-1" aria-label="Toggle mobile menu" type="button">
+          <span class="hamburger-line w-5 h-0.5 bg-black transition-all duration-200"></span>
+          <span class="hamburger-line w-5 h-0.5 bg-black transition-all duration-200"></span>
+          <span class="hamburger-line w-5 h-0.5 bg-black transition-all duration-200"></span>
         </button>
       </div>
     </nav>
-    
+
     <!-- Mobile Navigation -->
-    <div class="mobile-nav">
-      <div class="mobile-nav-content">
-        <a href="/" class="mobile-nav-link">Home</a>
-        <a href="/products" class="mobile-nav-link">Products</a>
-        <a href="/about" class="mobile-nav-link">About</a>
-        <a href="#contact" class="mobile-nav-link">Contact</a>
+    <div class="mobile-nav hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 shadow-lg">
+      <div class="p-6 flex flex-col gap-4">
+        <a href="/" class="mobile-nav-link text-lg font-medium text-gray-700 no-underline py-3 border-b border-gray-100 transition-colors hover:text-black">Home</a>
+        <a href="/products" class="mobile-nav-link text-lg font-medium text-gray-700 no-underline py-3 border-b border-gray-100 transition-colors hover:text-black">Products</a>
+        <a href="/about" class="mobile-nav-link text-lg font-medium text-gray-700 no-underline py-3 border-b border-gray-100 transition-colors hover:text-black">About</a>
+        <a href="#contact" class="mobile-nav-link text-lg font-medium text-gray-700 no-underline py-3 border-b border-gray-100 transition-colors hover:text-black">Contact</a>
       </div>
     </div>
   </div>
-  
+
   <!-- Search Overlay -->
-  <div class="search-overlay">
-    <div class="search-container">
-      <div class="search-box">
-        <input type="text" placeholder="Search chocolates..." class="search-input" />
-        <button class="search-submit" type="submit">
+  <div class="search-overlay fixed inset-0 bg-white/95 backdrop-blur-sm z-[200] hidden items-start justify-center pt-32">
+    <div class="w-full max-w-2xl px-6 relative">
+      <div class="flex items-center bg-white border-2 border-gray-200 rounded-2xl p-4 shadow-xl">
+        <input type="text" placeholder="Search chocolates..." class="flex-1 border-none outline-none text-lg bg-transparent text-black placeholder:text-gray-500" />
+        <button class="search-submit border-none bg-transparent text-gray-600 cursor-pointer p-2 rounded-lg transition-colors hover:text-black" type="submit">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.35-4.35"></path>
           </svg>
         </button>
       </div>
-      <button class="search-close" aria-label="Close search">
+      <button class="search-close absolute -top-16 right-6 border-none bg-transparent text-gray-600 cursor-pointer p-2 rounded-lg transition-colors hover:text-black" aria-label="Close search">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -82,313 +82,100 @@
 </header>
 
 <style>
-  .header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-200);
-    transition: all var(--transition-normal);
-  }
-  
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: var(--header-height);
-    gap: var(--space-8);
-  }
-  
-  /* Logo */
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-size: var(--text-xl);
-    font-weight: 700;
-    color: var(--color-black);
-    text-decoration: none;
-    transition: opacity var(--transition-fast);
-  }
-  
-  .logo:hover {
-    opacity: 0.8;
-  }
-  
-  .logo-text {
-    color: var(--color-black);
-  }
-  
-  .logo-accent {
-    color: var(--color-gray-600);
-    font-weight: 400;
-  }
-  
-  /* Desktop Navigation */
-  .desktop-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-8);
-  }
-  
+  /* Navigation link with underline effect */
   .nav-link {
-    font-size: var(--text-base);
+    font-size: 1rem;
     font-weight: 500;
-    color: var(--color-gray-700);
+    color: #404040;
     text-decoration: none;
-    transition: color var(--transition-fast);
+    transition: color 0.2s ease;
     position: relative;
   }
-  
+
   .nav-link:hover {
-    color: var(--color-black);
+    color: black;
   }
-  
+
   .nav-link::after {
     content: '';
     position: absolute;
-    bottom: -4px;
+    bottom: -0.25rem;
     left: 0;
     width: 0;
-    height: 2px;
-    background-color: var(--color-black);
-    transition: width var(--transition-fast);
+    height: 0.125rem;
+    background-color: black;
+    transition: all 0.2s ease;
   }
-  
+
   .nav-link:hover::after {
     width: 100%;
   }
-  
-  /* Navigation Actions */
-  .nav-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-  
-  .search-btn,
-  .cart-btn {
+
+  /* Action buttons */
+  .action-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     border: none;
-    background: var(--color-white);
-    color: var(--color-gray-600);
+    background-color: white;
+    color: #525252;
     cursor: pointer;
-    border-radius: var(--radius-xl);
-    transition: all var(--transition-fast);
+    border-radius: 0.75rem;
+    transition: all 0.2s ease;
     text-decoration: none;
-    position: relative;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
   }
 
-  .search-btn:hover,
-  .cart-btn:hover {
-    background-color: var(--color-gray-50);
-    color: var(--color-black);
+  .action-btn:hover {
+    background-color: #f5f5f5;
+    color: black;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   }
 
-  .search-btn:active,
-  .cart-btn:active {
+  .action-btn:active {
     transform: translateY(0);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
   }
-  
-  .cart-count {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    background-color: var(--color-black);
-    color: var(--color-white);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    padding: 2px 6px;
-    border-radius: var(--radius-full);
-    min-width: 18px;
-    height: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  /* Mobile Menu Button */
-  .mobile-menu-btn {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    gap: 4px;
-  }
-  
-  .hamburger-line {
-    width: 20px;
-    height: 2px;
-    background-color: var(--color-black);
-    transition: all var(--transition-fast);
-  }
-  
-  /* Mobile Navigation */
-  .mobile-nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-200);
-    box-shadow: var(--shadow-lg);
-  }
-  
-  .mobile-nav-content {
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-  
-  .mobile-nav-link {
-    font-size: var(--text-lg);
-    font-weight: 500;
-    color: var(--color-gray-700);
-    text-decoration: none;
-    padding: var(--space-3) 0;
-    border-bottom: 1px solid var(--color-gray-100);
-    transition: color var(--transition-fast);
-  }
-  
-  .mobile-nav-link:hover {
-    color: var(--color-black);
-  }
-  
-  /* Search Overlay */
-  .search-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    z-index: 2000;
-    display: none;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: 120px;
-  }
-  
-  .search-container {
-    width: 100%;
-    max-width: 600px;
-    padding: 0 var(--space-6);
-    position: relative;
-  }
-  
-  .search-box {
-    display: flex;
-    align-items: center;
-    background-color: var(--color-white);
-    border: 2px solid var(--color-gray-200);
-    border-radius: var(--radius-2xl);
-    padding: var(--space-4);
-    box-shadow: var(--shadow-xl);
-  }
-  
-  .search-input {
-    flex: 1;
-    border: none;
-    outline: none;
-    font-size: var(--text-lg);
-    background: none;
-    color: var(--color-black);
-  }
-  
-  .search-input::placeholder {
-    color: var(--color-gray-500);
-  }
-  
-  .search-submit {
-    border: none;
-    background: none;
-    color: var(--color-gray-600);
-    cursor: pointer;
-    padding: var(--space-2);
-    border-radius: var(--radius-lg);
-    transition: color var(--transition-fast);
-  }
-  
-  .search-submit:hover {
-    color: var(--color-black);
-  }
-  
-  .search-close {
-    position: absolute;
-    top: -60px;
-    right: var(--space-6);
-    border: none;
-    background: none;
-    color: var(--color-gray-600);
-    cursor: pointer;
-    padding: var(--space-2);
-    border-radius: var(--radius-lg);
-    transition: color var(--transition-fast);
-  }
-  
-  .search-close:hover {
-    color: var(--color-black);
-  }
-  
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .desktop-nav {
-      display: none;
-    }
-    
-    .mobile-menu-btn {
-      display: flex;
-    }
-    
-    .nav-actions {
-      gap: var(--space-2);
-    }
-    
-    .search-container {
-      padding: 0 var(--space-4);
-    }
-    
-    .search-close {
-      right: var(--space-4);
-    }
-  }
-  
+
   /* Active states */
   .mobile-nav.active {
     display: block;
   }
-  
+
   .search-overlay.active {
     display: flex;
   }
-  
+
   .mobile-menu-btn.active .hamburger-line:nth-child(1) {
     transform: rotate(45deg) translate(5px, 5px);
   }
-  
+
   .mobile-menu-btn.active .hamburger-line:nth-child(2) {
     opacity: 0;
   }
-  
+
   .mobile-menu-btn.active .hamburger-line:nth-child(3) {
     transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  /* Cart count display */
+  .cart-count:not(.hidden) {
+    display: flex;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .search-overlay {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+
+    .search-close {
+      right: 1rem;
+    }
   }
 </style>
 

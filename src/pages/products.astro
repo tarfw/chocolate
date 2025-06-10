@@ -66,17 +66,21 @@ const categories = [
   description="Browse our complete collection of handcrafted premium chocolates. Find your perfect chocolate experience with our curated selection."
 >
   <!-- Page Header -->
-  <section class="page-header">
-    <div class="container">
-      <div class="breadcrumb">
-        <a href="/" class="breadcrumb-link">Home</a>
-        <span class="breadcrumb-separator">/</span>
-        <span class="breadcrumb-current">Products</span>
-      </div>
+  <section class="pt-24 pb-12 bg-gray-50 border-b border-gray-200">
+    <div class="container-custom">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 mb-8 text-sm" aria-label="Breadcrumb">
+        <a href="/" class="text-gray-600 hover:text-black transition-colors duration-200">Home</a>
+        <span class="text-gray-400">/</span>
+        <span class="text-black font-medium">Products</span>
+      </nav>
 
-      <div class="header-content">
-        <h1 class="page-title">Premium Chocolate Collection</h1>
-        <p class="page-description">
+      <!-- Header Content -->
+      <div class="text-center max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-black mb-6 tracking-tight">
+          Premium Chocolate Collection
+        </h1>
+        <p class="text-lg md:text-xl text-gray-600 leading-relaxed">
           Discover our complete range of handcrafted chocolates, each one carefully selected for its exceptional quality and unique flavor profile.
         </p>
       </div>
@@ -84,22 +88,47 @@ const categories = [
   </section>
 
   <!-- Filters and Search -->
-  <section class="filters-section">
-    <div class="container">
-      <div class="filters-container">
+  <section class="sticky top-20 z-[90] bg-white border-b border-gray-200 py-6 shadow-sm">
+    <div class="container-custom">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
         <!-- Search Bar -->
-        <div class="search-container">
-          <form class="search-form" method="get">
-            <div class="search-input-group">
+        <div class="w-full lg:w-auto lg:min-w-96">
+          <form method="get" action="/products" class="relative group">
+            <div class="relative flex items-center bg-white border border-gray-300 rounded-xl overflow-hidden transition-all duration-200 focus-within:border-black focus-within:shadow-soft group-hover:border-gray-400">
+              <div class="absolute left-4 text-gray-400 pointer-events-none">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.35-4.35"></path>
+                </svg>
+              </div>
               <input
                 type="text"
                 name="search"
                 placeholder="Search chocolates..."
                 value={search || ''}
-                class="search-input"
+                class="search-input flex-1 pl-12 pr-20 py-3 text-base border-0 outline-none bg-transparent placeholder-gray-500 focus:placeholder-gray-400"
+                id="searchInput"
               />
-              <button type="submit" class="search-button">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <div class="search-hint">Press / to search</div>
+              {search && (
+                <button
+                  type="button"
+                  onclick="clearSearch()"
+                  class="absolute right-12 text-gray-400 hover:text-gray-600 transition-colors duration-200 p-1"
+                  aria-label="Clear search"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              )}
+              <button
+                type="submit"
+                class="px-4 py-3 bg-black text-white hover:bg-gray-800 transition-all duration-200 flex items-center justify-center hover:shadow-md active:scale-95"
+                aria-label="Search products"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <circle cx="11" cy="11" r="8"></circle>
                   <path d="m21 21-4.35-4.35"></path>
                 </svg>
@@ -110,14 +139,20 @@ const categories = [
         </div>
 
         <!-- Category Filters -->
-        <div class="category-filters">
+        <div class="flex flex-wrap gap-2 w-full lg:w-auto justify-center lg:justify-end">
           {categories.map(cat => (
             <a
-              href={cat.value ? `/products?category=${cat.value}` : '/products'}
-              class={`category-filter ${(!category && !cat.value) || category === cat.value ? 'active' : ''}`}
+              href={cat.value ? `/products?category=${cat.value}${search ? `&search=${search}` : ''}` : `/products${search ? `?search=${search}` : ''}`}
+              class={`inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-full border transition-all duration-200 whitespace-nowrap hover:shadow-sm ${
+                (!category && !cat.value) || category === cat.value
+                  ? 'bg-black text-white border-black shadow-sm'
+                  : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-gray-400'
+              }`}
             >
               {cat.name}
-              <span class="category-count">({cat.count})</span>
+              <span class={`text-xs ${(!category && !cat.value) || category === cat.value ? 'text-gray-300' : 'text-gray-500'}`}>
+                ({cat.count})
+              </span>
             </a>
           ))}
         </div>
@@ -126,19 +161,19 @@ const categories = [
   </section>
 
   {error && (
-    <section class="section">
-      <div class="container">
-        <div class="error-message">
-          <div class="error-icon">
+    <section class="py-16">
+      <div class="container-custom">
+        <div class="max-w-md mx-auto text-center bg-gray-50 border border-gray-200 rounded-2xl p-12">
+          <div class="text-red-500 mb-6 flex justify-center">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/>
               <line x1="15" y1="9" x2="9" y2="15"/>
               <line x1="9" y1="9" x2="15" y2="15"/>
             </svg>
           </div>
-          <h3>Unable to Load Products</h3>
-          <p><strong>Error:</strong> {error}</p>
-          <p>Please check your database connection and try again.</p>
+          <h3 class="text-xl font-semibold text-black mb-4">Unable to Load Products</h3>
+          <p class="text-gray-600 mb-2"><strong>Error:</strong> {error}</p>
+          <p class="text-gray-600 mb-6">Please check your database connection and try again.</p>
           <Button href="/" variant="outline" class="mt-4">
             Return Home
           </Button>
@@ -150,73 +185,88 @@ const categories = [
   {!error && (
     <>
       <!-- Results Summary -->
-      <section class="results-section">
-        <div class="container">
-          <div class="results-summary">
-            <div class="results-info">
-              <span class="results-count">
+      <section class="py-6 bg-white border-b border-gray-200">
+        <div class="container-custom">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <!-- Results Info -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <span class="text-base font-semibold text-black">
                 {search || category ?
                   `${filteredProducts.length} results` :
                   `${totalCount} products`
                 }
               </span>
               {(search || category) && (
-                <span class="results-filters">
-                  {search && <span class="filter-tag">Search: "{search}"</span>}
-                  {category && <span class="filter-tag">Category: {category}</span>}
-                  <a href="/products" class="clear-filters">Clear all</a>
-                </span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  {search && (
+                    <span class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md">
+                      Search: "{search}"
+                    </span>
+                  )}
+                  {category && (
+                    <span class="inline-flex items-center px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded-md">
+                      Category: {category}
+                    </span>
+                  )}
+                  <a
+                    href="/products"
+                    class="text-sm text-gray-600 hover:text-black transition-colors duration-200 underline"
+                  >
+                    Clear all
+                  </a>
+                </div>
               )}
             </div>
 
-            <div class="results-actions">
-              <div class="sort-dropdown">
-                <select class="sort-select">
-                  <option value="newest">Newest First</option>
-                  <option value="oldest">Oldest First</option>
-                  <option value="name">Name A-Z</option>
-                  <option value="name-desc">Name Z-A</option>
-                </select>
-              </div>
+            <!-- Sort Dropdown -->
+            <div class="relative">
+              <select class="px-4 py-2 border border-gray-300 rounded-lg bg-white text-sm cursor-pointer outline-none transition-colors duration-200 focus:border-black">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="name">Name A-Z</option>
+                <option value="name-desc">Name Z-A</option>
+              </select>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Products Grid -->
-      <section class="products-section section">
-        <div class="container">
+      <section class="py-12">
+        <div class="container-custom">
           {filteredProducts.length === 0 ? (
-            <div class="empty-state">
-              <div class="empty-icon">
+            <div class="text-center py-20 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300">
+              <div class="text-gray-400 mb-6 flex justify-center">
                 <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
                   <circle cx="12" cy="12" r="10"/>
                   <path d="M8 12h8M12 8v8"/>
                 </svg>
               </div>
-              <h3>No Products Found</h3>
+              <h3 class="text-2xl font-semibold text-black mb-4">No Products Found</h3>
               {search || category ? (
                 <>
-                  <p>No products match your current filters.</p>
-                  <p>Try adjusting your search or browse all products.</p>
+                  <p class="text-gray-600 mb-2">No products match your current filters.</p>
+                  <p class="text-gray-600 mb-6">Try adjusting your search or browse all products.</p>
                   <Button href="/products" variant="outline" class="mt-4">
                     View All Products
                   </Button>
                 </>
               ) : (
                 <>
-                  <p>We're preparing our delicious chocolate collection for you.</p>
-                  <p>Check back soon for amazing artisan chocolates!</p>
+                  <p class="text-gray-600 mb-2">We're preparing our delicious chocolate collection for you.</p>
+                  <p class="text-gray-600">Check back soon for amazing artisan chocolates!</p>
                 </>
               )}
             </div>
           ) : (
-            <div class="grid-responsive">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
               {filteredProducts.map((product: any) => (
-                <ProductCard
-                  product={product}
-                  showQuickAdd={true}
-                />
+                <div class="animate-on-scroll">
+                  <ProductCard
+                    product={product}
+                    showQuickAdd={true}
+                  />
+                </div>
               ))}
             </div>
           )}
@@ -225,28 +275,32 @@ const categories = [
 
       <!-- Pagination -->
       {totalPages > 1 && (
-        <section class="pagination-section">
-          <div class="container">
-            <div class="pagination">
+        <section class="py-12 border-t border-gray-200">
+          <div class="container-custom">
+            <nav class="flex justify-center items-center gap-2" aria-label="Pagination">
               {hasPrevPage && (
                 <a
                   href={`/products?page=${page - 1}${category ? `&category=${category}` : ''}${search ? `&search=${search}` : ''}`}
-                  class="pagination-btn pagination-prev"
+                  class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-all duration-200"
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M15 18l-6-6 6-6"/>
                   </svg>
                   Previous
                 </a>
               )}
 
-              <div class="pagination-numbers">
+              <div class="flex gap-1">
                 {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                   const pageNum = Math.max(1, Math.min(totalPages - 4, page - 2)) + i;
                   return (
                     <a
                       href={`/products?page=${pageNum}${category ? `&category=${category}` : ''}${search ? `&search=${search}` : ''}`}
-                      class={`pagination-number ${pageNum === page ? 'active' : ''}`}
+                      class={`inline-flex items-center justify-center w-10 h-10 text-sm font-medium border rounded-lg transition-all duration-200 ${
+                        pageNum === page
+                          ? 'bg-black text-white border-black'
+                          : 'text-gray-700 bg-white border-gray-300 hover:bg-gray-50 hover:border-gray-400'
+                      }`}
                     >
                       {pageNum}
                     </a>
@@ -257,15 +311,15 @@ const categories = [
               {hasNextPage && (
                 <a
                   href={`/products?page=${page + 1}${category ? `&category=${category}` : ''}${search ? `&search=${search}` : ''}`}
-                  class="pagination-btn pagination-next"
+                  class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 hover:border-gray-400 transition-all duration-200"
                 >
                   Next
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M9 18l6-6-6-6"/>
                   </svg>
                 </a>
               )}
-            </div>
+            </nav>
           </div>
         </section>
       )}
@@ -274,396 +328,254 @@ const categories = [
 </Layout>
 
 <style>
-  /* Page Header */
-  .page-header {
-    padding: var(--space-12) 0 var(--space-8);
-    background: var(--color-gray-50);
-    border-bottom: 1px solid var(--color-gray-200);
+
+  /* Modern 2025 ecommerce styling with enhanced animations */
+
+  /* Enhanced animations for product cards */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
-    font-size: var(--text-sm);
+  .animate-in {
+    opacity: 1;
+    transform: translateY(0);
   }
 
-  .breadcrumb-link {
-    color: var(--color-gray-600);
-    text-decoration: none;
-    transition: color var(--transition-fast);
+  /* Staggered animation delay for grid items */
+  .animate-on-scroll:nth-child(1) { transition-delay: 0ms; }
+  .animate-on-scroll:nth-child(2) { transition-delay: 100ms; }
+  .animate-on-scroll:nth-child(3) { transition-delay: 200ms; }
+  .animate-on-scroll:nth-child(4) { transition-delay: 300ms; }
+  .animate-on-scroll:nth-child(5) { transition-delay: 400ms; }
+  .animate-on-scroll:nth-child(6) { transition-delay: 500ms; }
+  .animate-on-scroll:nth-child(7) { transition-delay: 600ms; }
+  .animate-on-scroll:nth-child(8) { transition-delay: 700ms; }
+
+  /* Enhanced hover effects for interactive elements */
+  .hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  .breadcrumb-link:hover {
-    color: var(--color-black);
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
   }
 
-  .breadcrumb-separator {
-    color: var(--color-gray-400);
+  /* Loading states */
+  .loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
   }
 
-  .breadcrumb-current {
-    color: var(--color-black);
-    font-weight: 500;
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 
-  .header-content {
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto;
+  /* Smooth transitions for all interactive elements */
+  * {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
   }
 
-  .page-title {
-    font-size: var(--text-5xl);
-    font-weight: 700;
-    color: var(--color-black);
-    margin-bottom: var(--space-4);
-  }
-
-  .page-description {
-    font-size: var(--text-lg);
-    color: var(--color-gray-600);
-    line-height: 1.6;
-  }
-
-  /* Filters Section */
-  .filters-section {
-    padding: var(--space-8) 0;
-    background: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-200);
-    position: sticky;
-    top: var(--header-height);
-    z-index: 100;
-  }
-
-  .filters-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-8);
-    flex-wrap: wrap;
-  }
-
-  /* Search */
-  .search-container {
-    flex: 1;
-    max-width: 400px;
-  }
-
-  .search-input-group {
-    display: flex;
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    transition: border-color var(--transition-fast);
-  }
-
-  .search-input-group:focus-within {
-    border-color: var(--color-black);
+  /* Search input enhancements */
+  .search-input-focused {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
   }
 
-  .search-input {
-    flex: 1;
-    padding: var(--space-3) var(--space-4);
-    border: none;
-    outline: none;
-    font-size: var(--text-base);
-    background: transparent;
+  /* Search suggestions (for future enhancement) */
+  .search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-top: none;
+    border-radius: 0 0 0.75rem 0.75rem;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    max-height: 300px;
+    overflow-y: auto;
   }
 
-  .search-input::placeholder {
-    color: var(--color-gray-500);
+  /* Keyboard shortcut hint */
+  .search-hint {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #f5f5f5;
+    color: #737373;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
   }
 
-  .search-button {
-    padding: var(--space-3);
-    background: var(--color-black);
-    color: var(--color-white);
-    border: none;
-    cursor: pointer;
-    transition: background-color var(--transition-fast);
+  .search-input:placeholder-shown + .search-hint {
+    opacity: 1;
   }
 
-  .search-button:hover {
-    background: var(--color-gray-800);
-  }
-
-  /* Category Filters */
-  .category-filters {
-    display: flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-
-  .category-filter {
-    padding: var(--space-2) var(--space-4);
-    background: var(--color-white);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-full);
-    text-decoration: none;
-    color: var(--color-gray-700);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    transition: all var(--transition-fast);
-    white-space: nowrap;
-  }
-
-  .category-filter:hover {
-    background: var(--color-gray-100);
-    border-color: var(--color-gray-400);
-  }
-
-  .category-filter.active {
-    background: var(--color-black);
-    color: var(--color-white);
-    border-color: var(--color-black);
-  }
-
-  .category-count {
-    opacity: 0.7;
-    font-size: var(--text-xs);
-  }
-
-  /* Results Section */
-  .results-section {
-    padding: var(--space-6) 0;
-    background: var(--color-white);
-    border-bottom: 1px solid var(--color-gray-200);
-  }
-
-  .results-summary {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
-
-  .results-info {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-  }
-
-  .results-count {
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--color-black);
-  }
-
-  .results-filters {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-  }
-
-  .filter-tag {
-    padding: var(--space-1) var(--space-2);
-    background: var(--color-gray-100);
-    border-radius: var(--radius);
-    font-size: var(--text-xs);
-    color: var(--color-gray-700);
-  }
-
-  .clear-filters {
-    font-size: var(--text-sm);
-    color: var(--color-gray-600);
-    text-decoration: none;
-    transition: color var(--transition-fast);
-  }
-
-  .clear-filters:hover {
-    color: var(--color-black);
-  }
-
-  /* Sort Dropdown */
-  .sort-dropdown {
-    position: relative;
-  }
-
-  .sort-select {
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-lg);
-    background: var(--color-white);
-    font-size: var(--text-sm);
-    cursor: pointer;
-    outline: none;
-    transition: border-color var(--transition-fast);
-  }
-
-  .sort-select:focus {
-    border-color: var(--color-black);
-  }
-
-  /* Products Section */
-  .products-section {
-    padding: var(--space-8) 0;
-  }
-
-  /* Pagination */
-  .pagination-section {
-    padding: var(--space-8) 0;
-    border-top: 1px solid var(--color-gray-200);
-  }
-
-  .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .pagination-btn,
-  .pagination-number {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    color: var(--color-gray-700);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    transition: all var(--transition-fast);
-    min-width: 40px;
-    justify-content: center;
-  }
-
-  .pagination-btn:hover,
-  .pagination-number:hover {
-    background: var(--color-gray-100);
-    border-color: var(--color-gray-400);
-  }
-
-  .pagination-number.active {
-    background: var(--color-black);
-    color: var(--color-white);
-    border-color: var(--color-black);
-  }
-
-  .pagination-numbers {
-    display: flex;
-    gap: var(--space-1);
-  }
-
-  /* Error Message */
-  .error-message {
-    background: var(--color-gray-50);
-    border: 1px solid var(--color-gray-200);
-    border-radius: var(--radius-2xl);
-    padding: var(--space-12);
-    text-align: center;
-    max-width: 600px;
-    margin: 0 auto;
-  }
-
-  .error-icon {
-    color: var(--color-error);
-    margin-bottom: var(--space-4);
-    display: flex;
-    justify-content: center;
-  }
-
-  .error-message h3 {
-    color: var(--color-black);
-    margin-bottom: var(--space-4);
-  }
-
-  .error-message p {
-    color: var(--color-gray-600);
-    margin-bottom: var(--space-2);
-  }
-
-  /* Empty State */
-  .empty-state {
-    text-align: center;
-    padding: var(--space-16);
-    background: var(--color-gray-50);
-    border-radius: var(--radius-2xl);
-    border: 2px dashed var(--color-gray-300);
-  }
-
-  .empty-icon {
-    color: var(--color-gray-400);
-    margin-bottom: var(--space-6);
-    display: flex;
-    justify-content: center;
-  }
-
-  .empty-state h3 {
-    color: var(--color-black);
-    margin-bottom: var(--space-4);
-  }
-
-  .empty-state p {
-    color: var(--color-gray-600);
-    margin-bottom: var(--space-2);
-  }
-
-  /* Responsive Design */
-  @media (max-width: 768px) {
-    .page-title {
-      font-size: var(--text-4xl);
-    }
-
-    .filters-container {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-4);
-    }
-
-    .search-container {
-      max-width: none;
-    }
-
-    .category-filters {
-      justify-content: center;
-    }
-
-    .results-summary {
-      flex-direction: column;
-      align-items: stretch;
-      text-align: center;
-    }
-
-    .pagination {
-      flex-wrap: wrap;
-      gap: var(--space-1);
-    }
-
-    .pagination-numbers {
-      order: -1;
-      justify-content: center;
-      margin-bottom: var(--space-2);
-    }
-  }
-
-  @media (max-width: 480px) {
-    .page-header {
-      padding: var(--space-8) 0 var(--space-6);
-    }
-
-    .page-title {
-      font-size: var(--text-3xl);
-    }
-
-    .filters-section {
-      position: static;
-    }
-
-    .category-filters {
-      flex-direction: column;
-    }
-
-    .category-filter {
-      text-align: center;
-    }
+  .search-input:focus + .search-hint {
+    opacity: 0;
   }
 </style>
+
+<script>
+  // Clear search function
+  function clearSearch() {
+    const searchInput = document.getElementById('searchInput') as HTMLInputElement;
+    if (searchInput) {
+      searchInput.value = '';
+      // Get current URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      urlParams.delete('search');
+      urlParams.delete('page'); // Reset to first page
+
+      // Redirect to products page without search
+      const newUrl = urlParams.toString() ? `/products?${urlParams.toString()}` : '/products';
+      window.location.href = newUrl;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // Enhanced search functionality
+    const searchInput = document.querySelector('input[name="search"]') as HTMLInputElement;
+    const searchForm = searchInput?.closest('form');
+
+    if (searchInput && searchForm) {
+      // Real-time search validation
+      searchInput.addEventListener('input', (e) => {
+        const value = (e.target as HTMLInputElement).value;
+        const submitBtn = searchForm.querySelector('button[type="submit"]');
+
+        // Enable/disable submit button based on input
+        if (submitBtn) {
+          if (value.trim().length === 0) {
+            submitBtn.style.opacity = '0.5';
+          } else {
+            submitBtn.style.opacity = '1';
+          }
+        }
+      });
+
+      // Enhanced form submission with loading state
+      searchForm.addEventListener('submit', (e) => {
+        const value = searchInput.value.trim();
+
+        // Prevent empty searches
+        if (value.length === 0) {
+          e.preventDefault();
+          searchInput.focus();
+          return;
+        }
+
+        const submitBtn = searchForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.innerHTML = `
+            <svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 11-6.219-8.56"/>
+            </svg>
+          `;
+          submitBtn.setAttribute('disabled', 'true');
+        }
+      });
+
+      // Enter key handling
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchForm.dispatchEvent(new Event('submit'));
+        }
+      });
+    }
+
+    // Enhanced category filter interactions
+    const categoryFilters = document.querySelectorAll('a[href*="category"]');
+    categoryFilters.forEach(filter => {
+      filter.addEventListener('click', (e) => {
+        // Add loading state to clicked filter
+        const target = e.target as HTMLElement;
+        target.style.opacity = '0.7';
+        target.style.transform = 'scale(0.98)';
+      });
+    });
+
+    // Smooth scroll for pagination
+    const paginationLinks = document.querySelectorAll('nav[aria-label="Pagination"] a');
+    paginationLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        // Smooth scroll to top of products section
+        const productsSection = document.querySelector('.py-12');
+        if (productsSection) {
+          setTimeout(() => {
+            productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
+      });
+    });
+
+    // Enhanced sort dropdown
+    const sortSelect = document.querySelector('select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        const value = (e.target as HTMLSelectElement).value;
+        console.log('Sort by:', value);
+        // Here you could implement actual sorting logic
+
+        // Add visual feedback
+        sortSelect.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          sortSelect.style.transform = 'scale(1)';
+        }, 150);
+      });
+    }
+
+    // Keyboard navigation enhancements
+    document.addEventListener('keydown', (e) => {
+      // Quick search focus with '/' key
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput?.focus();
+        searchInput?.select();
+      }
+
+      // Escape to clear search or blur
+      if (e.key === 'Escape' && document.activeElement === searchInput) {
+        if (searchInput.value.trim()) {
+          clearSearch();
+        } else {
+          searchInput.blur();
+        }
+      }
+    });
+
+    // Add loading states for product cards
+    const productCards = document.querySelectorAll('.animate-on-scroll');
+    productCards.forEach((card, index) => {
+      // Add staggered loading animation
+      setTimeout(() => {
+        card.classList.add('animate-in');
+      }, index * 100);
+    });
+
+    // Enhanced accessibility
+    const focusableElements = document.querySelectorAll('a, button, input, select');
+    focusableElements.forEach(element => {
+      element.addEventListener('focus', () => {
+        element.classList.add('focus-ring');
+      });
+
+      element.addEventListener('blur', () => {
+        element.classList.remove('focus-ring');
+      });
+    });
+  });
+</script>

@@ -10,8 +10,13 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
+    "@astrojs/node": "^9.2.2",
+    "@astrojs/tailwind": "^6.0.2",
     "@libsql/client": "^0.15.9",
+    "@tailwindcss/typography": "^0.5.16",
     "astro": "^5.9.2",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3"
   }
 }

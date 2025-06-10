@@ -3,21 +3,21 @@
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="container">
+<footer class="bg-primary-50 border-t border-primary-200 mt-24">
+  <div class="container-custom">
     <!-- Main Footer Content -->
-    <div class="footer-content">
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 py-16">
       <!-- Brand Section -->
-      <div class="footer-brand">
-        <a href="/" class="footer-logo">
-          <span class="logo-text">Entice</span>
-          <span class="logo-accent">Chocolates</span>
+      <div class="lg:col-span-2 max-w-sm">
+        <a href="/" class="inline-flex items-center gap-1 text-xl font-bold text-black no-underline mb-4">
+          <span class="text-black">Entice</span>
+          <span class="text-primary-600 font-normal">Chocolates</span>
         </a>
-        <p class="footer-description">
-          Handcrafted premium chocolates made with the finest ingredients. 
+        <p class="text-primary-600 text-sm leading-relaxed mb-6">
+          Handcrafted premium chocolates made with the finest ingredients.
           Experience luxury in every bite.
         </p>
-        <div class="social-links">
+        <div class="flex gap-3">
           <a href="#" class="social-link" aria-label="Follow us on Instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
@@ -35,72 +35,72 @@ const currentYear = new Date().getFullYear();
           </a>
         </div>
       </div>
-      
+
       <!-- Quick Links -->
-      <div class="footer-section">
-        <h3 class="footer-title">Quick Links</h3>
-        <ul class="footer-links">
-          <li><a href="/">Home</a></li>
-          <li><a href="/products">All Products</a></li>
-          <li><a href="/about">About Us</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <div class="flex flex-col">
+        <h3 class="text-base font-semibold text-black mb-4">Quick Links</h3>
+        <ul class="list-none p-0 m-0 space-y-2">
+          <li><a href="/" class="footer-link">Home</a></li>
+          <li><a href="/products" class="footer-link">All Products</a></li>
+          <li><a href="/about" class="footer-link">About Us</a></li>
+          <li><a href="#contact" class="footer-link">Contact</a></li>
         </ul>
       </div>
-      
+
       <!-- Categories -->
-      <div class="footer-section">
-        <h3 class="footer-title">Categories</h3>
-        <ul class="footer-links">
-          <li><a href="/products?category=dark">Dark Chocolate</a></li>
-          <li><a href="/products?category=milk">Milk Chocolate</a></li>
-          <li><a href="/products?category=white">White Chocolate</a></li>
-          <li><a href="/products?category=truffles">Truffles</a></li>
+      <div class="flex flex-col">
+        <h3 class="text-base font-semibold text-black mb-4">Categories</h3>
+        <ul class="list-none p-0 m-0 space-y-2">
+          <li><a href="/products?category=dark" class="footer-link">Dark Chocolate</a></li>
+          <li><a href="/products?category=milk" class="footer-link">Milk Chocolate</a></li>
+          <li><a href="/products?category=white" class="footer-link">White Chocolate</a></li>
+          <li><a href="/products?category=truffles" class="footer-link">Truffles</a></li>
         </ul>
       </div>
-      
+
       <!-- Customer Service -->
-      <div class="footer-section">
-        <h3 class="footer-title">Customer Service</h3>
-        <ul class="footer-links">
-          <li><a href="/shipping">Shipping Info</a></li>
-          <li><a href="/returns">Returns</a></li>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/support">Support</a></li>
+      <div class="flex flex-col">
+        <h3 class="text-base font-semibold text-black mb-4">Customer Service</h3>
+        <ul class="list-none p-0 m-0 space-y-2">
+          <li><a href="/shipping" class="footer-link">Shipping Info</a></li>
+          <li><a href="/returns" class="footer-link">Returns</a></li>
+          <li><a href="/faq" class="footer-link">FAQ</a></li>
+          <li><a href="/support" class="footer-link">Support</a></li>
         </ul>
       </div>
-      
+
       <!-- Newsletter -->
-      <div class="footer-section newsletter">
-        <h3 class="footer-title">Stay Updated</h3>
-        <p class="newsletter-description">
+      <div class="flex flex-col lg:col-span-1">
+        <h3 class="text-base font-semibold text-black mb-4">Stay Updated</h3>
+        <p class="text-primary-600 text-sm leading-relaxed mb-4">
           Get the latest news about our new chocolate collections and exclusive offers.
         </p>
         <form class="newsletter-form">
-          <div class="newsletter-input-group">
-            <input 
-              type="email" 
-              placeholder="Enter your email" 
-              class="newsletter-input"
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="newsletter-input flex-1 px-3 py-3 border border-primary-300 rounded-lg text-sm bg-white transition-colors focus:outline-none focus:border-black"
               required
             />
-            <button type="submit" class="newsletter-button">
+            <button type="submit" class="newsletter-button px-3 py-3 bg-black text-white border-none rounded-lg text-sm font-medium cursor-pointer transition-all hover:bg-primary-800 hover:-translate-y-0.5 whitespace-nowrap">
               Subscribe
             </button>
           </div>
         </form>
       </div>
     </div>
-    
+
     <!-- Footer Bottom -->
-    <div class="footer-bottom">
-      <div class="footer-bottom-content">
-        <p class="copyright">
+    <div class="border-t border-primary-200 py-6">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-primary-600 text-sm m-0">
           © {currentYear} Entice Chocolates. All rights reserved.
         </p>
-        <div class="footer-bottom-links">
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms">Terms of Service</a>
-          <a href="/cookies">Cookie Policy</a>
+        <div class="flex flex-wrap gap-6 justify-center">
+          <a href="/privacy" class="footer-link">Privacy Policy</a>
+          <a href="/terms" class="footer-link">Terms of Service</a>
+          <a href="/cookies" class="footer-link">Cookie Policy</a>
         </div>
       </div>
     </div>
@@ -108,244 +108,57 @@ const currentYear = new Date().getFullYear();
 </footer>
 
 <style>
-  .footer {
-    background-color: var(--color-gray-50);
-    border-top: 1px solid var(--color-gray-200);
-    margin-top: var(--space-24);
-  }
-  
-  .footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
-    gap: var(--space-12);
-    padding: var(--space-16) 0;
-  }
-  
-  /* Brand Section */
-  .footer-brand {
-    max-width: 300px;
-  }
-  
-  .footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    font-size: var(--text-xl);
-    font-weight: 700;
-    color: var(--color-black);
-    text-decoration: none;
-    margin-bottom: var(--space-4);
-  }
-  
-  .footer-logo .logo-text {
-    color: var(--color-black);
-  }
-  
-  .footer-logo .logo-accent {
-    color: var(--color-gray-600);
-    font-weight: 400;
-  }
-  
-  .footer-description {
-    color: var(--color-gray-600);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    margin-bottom: var(--space-6);
-  }
-  
-  .social-links {
-    display: flex;
-    gap: var(--space-3);
-  }
-  
+  /* Social links styling */
   .social-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: var(--color-white);
-    color: var(--color-gray-600);
-    border-radius: var(--radius-lg);
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: white;
+    color: #525252;
+    border-radius: 0.5rem;
     text-decoration: none;
-    transition: all var(--transition-fast);
-    border: 1px solid var(--color-gray-200);
+    transition: all 0.2s ease;
+    border: 1px solid #e5e5e5;
   }
-  
+
   .social-link:hover {
-    background-color: var(--color-black);
-    color: var(--color-white);
-    border-color: var(--color-black);
-    transform: translateY(-2px);
-  }
-  
-  /* Footer Sections */
-  .footer-section {
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .footer-title {
-    font-size: var(--text-base);
-    font-weight: 600;
-    color: var(--color-black);
-    margin-bottom: var(--space-4);
-  }
-  
-  .footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  
-  .footer-links li {
-    margin-bottom: var(--space-2);
-  }
-  
-  .footer-links a {
-    color: var(--color-gray-600);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    transition: color var(--transition-fast);
-  }
-  
-  .footer-links a:hover {
-    color: var(--color-black);
-  }
-  
-  /* Newsletter Section */
-  .newsletter-description {
-    color: var(--color-gray-600);
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    margin-bottom: var(--space-4);
-  }
-  
-  .newsletter-input-group {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  
-  .newsletter-input {
-    padding: var(--space-3);
-    border: 1px solid var(--color-gray-300);
-    border-radius: var(--radius-lg);
-    font-size: var(--text-sm);
-    background-color: var(--color-white);
-    transition: border-color var(--transition-fast);
-  }
-  
-  .newsletter-input:focus {
-    outline: none;
-    border-color: var(--color-black);
-  }
-  
-  .newsletter-button {
-    padding: var(--space-3);
-    background-color: var(--color-black);
-    color: var(--color-white);
-    border: none;
-    border-radius: var(--radius-lg);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    cursor: pointer;
-    transition: all var(--transition-fast);
-  }
-  
-  .newsletter-button:hover {
-    background-color: var(--color-gray-800);
+    background-color: black;
+    color: white;
+    border-color: black;
     transform: translateY(-1px);
   }
-  
-  /* Footer Bottom */
-  .footer-bottom {
-    border-top: 1px solid var(--color-gray-200);
-    padding: var(--space-6) 0;
-  }
-  
-  .footer-bottom-content {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
-  
-  .copyright {
-    color: var(--color-gray-600);
-    font-size: var(--text-sm);
-    margin: 0;
-  }
-  
-  .footer-bottom-links {
-    display: flex;
-    gap: var(--space-6);
-  }
-  
-  .footer-bottom-links a {
-    color: var(--color-gray-600);
+
+  /* Footer links styling */
+  .footer-link {
+    color: #525252;
     text-decoration: none;
-    font-size: var(--text-sm);
-    transition: color var(--transition-fast);
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
   }
-  
-  .footer-bottom-links a:hover {
-    color: var(--color-black);
+
+  .footer-link:hover {
+    color: black;
   }
-  
-  /* Responsive Design */
+
+  /* Newsletter button success state */
+  .newsletter-button.success {
+    background-color: #22c55e;
+  }
+
+  /* Responsive adjustments */
   @media (max-width: 1024px) {
-    .footer-content {
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: var(--space-8);
-    }
-    
     .footer-brand {
       grid-column: 1 / -1;
-      max-width: none;
     }
-    
+
     .newsletter {
       grid-column: 1 / -1;
     }
   }
-  
-  @media (max-width: 768px) {
-    .footer-content {
-      grid-template-columns: 1fr;
-      gap: var(--space-8);
-      padding: var(--space-12) 0;
-    }
-    
-    .footer-bottom-content {
-      flex-direction: column;
-      text-align: center;
-    }
-    
-    .footer-bottom-links {
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    
-    .newsletter-input-group {
-      flex-direction: row;
-    }
-    
-    .newsletter-input {
-      flex: 1;
-    }
-    
-    .newsletter-button {
-      white-space: nowrap;
-    }
-  }
-  
+
   @media (max-width: 480px) {
-    .newsletter-input-group {
-      flex-direction: column;
-    }
-    
     .social-links {
       justify-content: center;
     }
@@ -354,41 +167,72 @@ const currentYear = new Date().getFullYear();
 
 <script>
   // Newsletter form handling
-  const newsletterForm = document.querySelector('.newsletter-form');
+  document.addEventListener('DOMContentLoaded', () => {
+    const newsletterForm = document.querySelector('.newsletter-form');
 
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
 
-      const emailInput = newsletterForm.querySelector('.newsletter-input') as HTMLInputElement;
-      const button = newsletterForm.querySelector('.newsletter-button') as HTMLButtonElement;
+        const emailInput = newsletterForm.querySelector('.newsletter-input');
+        const button = newsletterForm.querySelector('.newsletter-button');
 
-      if (emailInput && button) {
-        const email = emailInput.value.trim();
+        if (emailInput && button) {
+          const email = emailInput.value.trim();
 
-        if (email) {
-          // Store original button text
-          const originalText = button.textContent;
+          if (email) {
+            // Store original button text
+            const originalText = button.textContent;
 
-          // Show loading state
-          button.textContent = 'Subscribing...';
-          button.disabled = true;
+            // Show loading state
+            button.textContent = 'Subscribing...';
+            button.disabled = true;
 
-          // Simulate API call (replace with actual implementation)
-          setTimeout(() => {
-            button.textContent = 'Subscribed!';
-            button.style.backgroundColor = 'var(--color-success)';
-            emailInput.value = '';
-
-            // Reset button after 3 seconds
+            // Simulate API call (replace with actual implementation)
             setTimeout(() => {
-              button.textContent = originalText;
-              button.disabled = false;
-              button.style.backgroundColor = '';
-            }, 3000);
-          }, 1000);
+              button.textContent = 'Subscribed!';
+              button.classList.add('success');
+              emailInput.value = '';
+
+              // Show success notification
+              showNotification('Successfully subscribed to newsletter!', 'success');
+
+              // Reset button after 3 seconds
+              setTimeout(() => {
+                button.textContent = originalText;
+                button.disabled = false;
+                button.classList.remove('success');
+              }, 3000);
+            }, 1000);
+          }
         }
-      }
-    });
+      });
+    }
+  });
+
+  // Notification function (reuse from ProductCard)
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `fixed top-20 right-4 z-50 px-4 py-3 rounded-lg shadow-lg text-white text-sm font-medium transform translate-x-full transition-transform duration-300 ${
+      type === 'success' ? 'bg-success' :
+      type === 'error' ? 'bg-error' :
+      'bg-primary-800'
+    }`;
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+      notification.style.transform = 'translateX(0)';
+    }, 100);
+
+    setTimeout(() => {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.parentNode.removeChild(notification);
+        }
+      }, 300);
+    }, 3000);
   }
 </script>
