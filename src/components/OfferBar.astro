@@ -1,0 +1,252 @@
+---
+// OfferBar component for displaying promotional offers
+export interface Props {
+  offers?: Array<{
+    id: string;
+    text: string;
+    link?: string;
+    icon?: string;
+  }>;
+  autoRotate?: boolean;
+  rotateInterval?: number;
+  dismissible?: boolean;
+}
+
+const {
+  offers = [
+    {
+      id: 'free-shipping',
+      text: 'Free Shipping On All Orders',
+      link: '/products',
+      icon: '🍫'
+    },
+    {
+      id: 'premium-quality',
+      text: 'Premium Handcrafted Chocolates - Made with Love',
+      link: '/about',
+      icon: '✨'
+    },
+    {
+      id: 'new-arrivals',
+      text: 'New Artisan Collection Now Available',
+      link: '/products',
+      icon: '🎁'
+    }
+  ],
+  autoRotate = true,
+  rotateInterval = 4000,
+  dismissible = true
+} = Astro.props;
+---
+
+<div class="offer-bar fixed top-0 left-0 right-0 z-[110] text-white" style="background: linear-gradient(135deg, var(--entice-green) 0%, var(--entice-green-dark) 100%);" id="offerBar">
+  <div class="container-custom">
+    <div class="flex items-center justify-between h-10 gap-4">
+      <!-- Offer Content -->
+      <div class="flex-1 flex items-center justify-center">
+        <div class="offer-content flex items-center gap-2 text-sm font-medium" id="offerContent">
+          {offers.map((offer, index) => (
+            <div 
+              class={`offer-item flex items-center gap-2 transition-opacity duration-300 ${index === 0 ? 'active' : 'hidden'}`}
+              data-offer-id={offer.id}
+              data-offer-index={index}
+            >
+              {offer.icon && (
+                <span class="offer-icon text-xs" aria-hidden="true">{offer.icon}</span>
+              )}
+              {offer.link ? (
+                <a 
+                  href={offer.link} 
+                  class="offer-text text-white hover:text-gray-200 transition-colors duration-200 no-underline"
+                  aria-label={`${offer.text} - Click to learn more`}
+                >
+                  {offer.text}
+                </a>
+              ) : (
+                <span class="offer-text">{offer.text}</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Navigation Dots (for multiple offers) -->
+      {offers.length > 1 && (
+        <div class="offer-nav hidden sm:flex items-center gap-1" id="offerNav">
+          {offers.map((_, index) => (
+            <button
+              class={`offer-dot w-1.5 h-1.5 rounded-full transition-all duration-200 ${index === 0 ? 'bg-white' : 'bg-white/40'}`}
+              data-offer-index={index}
+              aria-label={`Show offer ${index + 1}`}
+            ></button>
+          ))}
+        </div>
+      )}
+
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .offer-bar {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background: linear-gradient(135deg, var(--entice-green) 0%, var(--entice-green-dark) 100%);
+  }
+
+  .offer-item {
+    white-space: nowrap;
+  }
+
+  .offer-item.hidden {
+    display: none;
+  }
+
+  .offer-item.active {
+    display: flex;
+  }
+
+  .offer-text {
+    transition: color 0.2s ease;
+  }
+
+  .offer-dot {
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .offer-dot:hover {
+    transform: scale(1.2);
+  }
+
+  .offer-dot.active {
+    background-color: white;
+  }
+
+  .offer-dismiss {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 640px) {
+    .offer-bar {
+      font-size: 0.8125rem;
+    }
+    
+    .offer-content {
+      text-align: center;
+    }
+    
+    .offer-item {
+      justify-content: center;
+    }
+  }
+
+  /* Animation for offer transitions */
+  .offer-transition-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .offer-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .offer-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .offer-transition-exit-active {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const offerBar = document.getElementById('offerBar');
+    const offerContent = document.getElementById('offerContent');
+    const offerNav = document.getElementById('offerNav');
+
+    if (!offerBar || !offerContent) return;
+
+    const offers = Array.from(offerContent.querySelectorAll('.offer-item'));
+    const dots = offerNav ? Array.from(offerNav.querySelectorAll('.offer-dot')) : [];
+
+    let currentOfferIndex = 0;
+    let rotationInterval: number | null = null;
+
+    // Auto-rotation functionality
+    function startRotation() {
+      if (offers.length <= 1) return;
+      
+      rotationInterval = window.setInterval(() => {
+        showNextOffer();
+      }, 4000); // 4 seconds
+    }
+
+    function stopRotation() {
+      if (rotationInterval) {
+        clearInterval(rotationInterval);
+        rotationInterval = null;
+      }
+    }
+
+    function showOffer(index: number) {
+      if (index < 0 || index >= offers.length) return;
+      
+      // Hide current offer
+      offers[currentOfferIndex].classList.remove('active');
+      offers[currentOfferIndex].classList.add('hidden');
+      
+      // Update dots
+      if (dots[currentOfferIndex]) {
+        dots[currentOfferIndex].classList.remove('active');
+        dots[currentOfferIndex].style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+      }
+      
+      // Show new offer
+      currentOfferIndex = index;
+      offers[currentOfferIndex].classList.remove('hidden');
+      offers[currentOfferIndex].classList.add('active');
+      
+      // Update dots
+      if (dots[currentOfferIndex]) {
+        dots[currentOfferIndex].classList.add('active');
+        dots[currentOfferIndex].style.backgroundColor = 'white';
+      }
+    }
+
+    function showNextOffer() {
+      const nextIndex = (currentOfferIndex + 1) % offers.length;
+      showOffer(nextIndex);
+    }
+
+    // Dot navigation
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        stopRotation();
+        showOffer(index);
+        // Restart rotation after user interaction
+        setTimeout(startRotation, 2000);
+      });
+    });
+
+
+
+    // Pause rotation on hover
+    offerBar.addEventListener('mouseenter', stopRotation);
+    offerBar.addEventListener('mouseleave', startRotation);
+
+    // Start auto-rotation
+    startRotation();
+  });
+</script>

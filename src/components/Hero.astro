@@ -34,7 +34,7 @@ const {
 } = Astro.props;
 ---
 
-<section class={`relative min-h-screen flex items-center overflow-hidden pt-20 ${featured ? 'bg-gradient-to-br from-primary-50 to-white' : 'bg-gradient-to-br from-white to-primary-50'}`}>
+<section class={`relative min-h-screen flex items-center overflow-hidden ${featured ? 'bg-gradient-to-br from-primary-50 to-white' : 'bg-gradient-to-br from-white to-primary-50'}`}>
   {backgroundImage && (
     <div class="absolute inset-0 z-10">
       <img src={backgroundImage} alt="" class="w-full h-full object-cover" />

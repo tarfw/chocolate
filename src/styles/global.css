@@ -8,6 +8,19 @@
   /* Layout */
   --container-max-width: 1280px;
   --header-height: 80px;
+
+  /* Entice Chocolates Color Theme - Based on brand image */
+  --entice-golden: #f4d03f;       /* Main golden yellow background */
+  --entice-yellow: #f1c40f;       /* Vibrant yellow */
+  --entice-green: #27ae60;        /* Vibrant green accents */
+  --entice-green-light: #48c9b0;  /* Light green */
+  --entice-green-dark: #1e8449;   /* Dark green */
+  --chocolate-dark: #3c2415;      /* Dark chocolate brown */
+  --chocolate-medium: #8b4513;    /* Medium chocolate brown */
+  --chocolate-light: #bc9667;     /* Light chocolate brown */
+  --chocolate-cream: #faf6f3;     /* Very light chocolate cream */
+  --entice-cream: #fef7e0;        /* Light cream background */
+  --entice-gold: #d4ac0d;         /* Darker gold accent */
 }
 
 /* Base layer customizations */
@@ -19,8 +32,8 @@
   }
 
   body {
-    background-color: white;
-    color: #171717;
+    background-color: var(--entice-cream);
+    color: var(--chocolate-dark);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.625;
     min-height: 100vh;
@@ -154,17 +167,17 @@
   }
 
   .btn-primary {
-    background-color: black;
+    background-color: var(--chocolate-dark);
     color: white;
-    border-color: black;
-    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+    border-color: var(--chocolate-dark);
+    box-shadow: 0 2px 15px -3px rgba(60, 36, 21, 0.07), 0 10px 20px -2px rgba(60, 36, 21, 0.04);
   }
 
   .btn-primary:hover {
-    background-color: #262626;
-    border-color: #262626;
+    background-color: var(--chocolate-medium);
+    border-color: var(--chocolate-medium);
     transform: translateY(-1px);
-    box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 25px -5px rgba(139, 69, 19, 0.1), 0 10px 10px -5px rgba(139, 69, 19, 0.04);
   }
 
   .btn-primary:active {
@@ -173,19 +186,38 @@
   }
 
   .btn-secondary {
-    background-color: #f5f5f5;
-    color: #171717;
-    border-color: #e5e5e5;
+    background-color: var(--entice-cream);
+    color: var(--chocolate-dark);
+    border-color: var(--entice-gold);
   }
 
   .btn-secondary:hover {
-    background-color: #e5e5e5;
-    border-color: #d4d4d4;
+    background-color: var(--entice-golden);
+    border-color: var(--entice-gold);
     transform: translateY(-1px);
-    box-shadow: 0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 2px 15px -3px rgba(212, 172, 13, 0.07), 0 10px 20px -2px rgba(212, 172, 13, 0.04);
   }
 
   .btn-secondary:active {
+    transform: translateY(0);
+  }
+
+  /* New Green Accent Button */
+  .btn-accent {
+    background-color: var(--entice-green);
+    color: white;
+    border-color: var(--entice-green);
+    box-shadow: 0 2px 15px -3px rgba(39, 174, 96, 0.07), 0 10px 20px -2px rgba(39, 174, 96, 0.04);
+  }
+
+  .btn-accent:hover {
+    background-color: var(--entice-green-dark);
+    border-color: var(--entice-green-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 25px -5px rgba(30, 132, 73, 0.1), 0 10px 10px -5px rgba(30, 132, 73, 0.04);
+  }
+
+  .btn-accent:active {
     transform: translateY(0);
   }
 
@@ -196,11 +228,11 @@
   }
 
   .btn-outline:hover {
-    background-color: black;
+    background-color: var(--chocolate-dark);
     color: white;
-    border-color: black;
+    border-color: var(--chocolate-dark);
     transform: translateY(-1px);
-    box-shadow: 0 4px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 25px -5px rgba(60, 36, 21, 0.1), 0 10px 10px -5px rgba(60, 36, 21, 0.04);
   }
 
   .btn-outline:active {
@@ -242,20 +274,22 @@
 
   /* Special Button Variants */
   .btn-cta {
-    background: linear-gradient(135deg, black 0%, #404040 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--entice-golden) 0%, var(--entice-yellow) 100%);
+    color: var(--chocolate-dark);
     border: none;
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 40px -10px rgba(244, 208, 63, 0.1), 0 2px 4px -1px rgba(244, 208, 63, 0.06);
+    font-weight: 700;
   }
 
   .btn-cta:hover {
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    background: linear-gradient(135deg, var(--entice-yellow) 0%, var(--entice-gold) 100%);
+    box-shadow: 0 20px 25px -5px rgba(241, 196, 15, 0.08), 0 10px 10px -5px rgba(241, 196, 15, 0.04);
     transform: translateY(-4px);
   }
 
   .btn-cta:active {
     transform: translateY(0);
-    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 40px -10px rgba(241, 196, 15, 0.1), 0 2px 4px -1px rgba(241, 196, 15, 0.06);
   }
 
   .btn-cta::before {
@@ -276,7 +310,7 @@
   /* Modern Card Components */
   .card {
     background-color: white;
-    border: 1px solid #e5e5e5;
+    border: 1px solid var(--entice-gold);
     border-radius: 1rem;
     overflow: hidden;
     transition: all 0.3s ease;
@@ -284,13 +318,14 @@
 
   .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    border-color: #d4d4d4;
+    box-shadow: 0 20px 25px -5px rgba(244, 208, 63, 0.08), 0 10px 10px -5px rgba(244, 208, 63, 0.04);
+    border-color: var(--entice-golden);
   }
 
   .card-featured {
-    border: 2px solid black;
+    border: 2px solid var(--entice-green);
     position: relative;
+    background: linear-gradient(135deg, var(--chocolate-cream) 0%, white 100%);
   }
 
   .card-featured::before {
