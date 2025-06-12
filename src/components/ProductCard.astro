@@ -33,7 +33,7 @@ const {
 } = Astro.props;
 
 // Enhanced product data handling
-const productTitle = product.title || product.name || `Premium Chocolate #${product.id}`;
+const productTitle = product.title || product.name || `Premium Entice Chocolate #${product.id}`;
 const productImage = product.image || (product.medias && product.medias[0]);
 const productSlug = product.seo?.slug || product.id.toString();
 const productUrl = `/product/${productSlug}`;
@@ -49,11 +49,11 @@ const enhancedTitle = enhanceProductTitle(productTitle, product);
 // Helper functions for better product data
 function generateProductDescription(product: any) {
   const descriptions = [
-    "Rich and indulgent handcrafted chocolate with premium ingredients.",
-    "Artisan chocolate made with the finest cocoa beans and traditional techniques.",
-    "Luxurious chocolate experience with complex flavors and smooth texture.",
-    "Premium chocolate crafted with care for the ultimate taste experience.",
-    "Exquisite chocolate blend with notes of vanilla and subtle sweetness."
+    "Rich and indulgent handcrafted Entice Chocolate with premium ingredients.",
+    "Artisan Entice Chocolate made with the finest cocoa beans and traditional techniques.",
+    "Luxurious Entice Chocolate experience with complex flavors and smooth texture.",
+    "Premium Entice Chocolate crafted with care for the ultimate taste experience.",
+    "Exquisite Entice Chocolate blend with notes of vanilla and subtle sweetness."
   ];
   return descriptions[product.id % descriptions.length];
 }
@@ -61,14 +61,14 @@ function generateProductDescription(product: any) {
 function enhanceProductTitle(title: string, product: any) {
   if (title.includes('Chocolate') && title.match(/\d+$/)) {
     const names = [
-      "Dark Chocolate Truffle",
-      "Milk Chocolate Praline",
-      "White Chocolate Ganache",
-      "Salted Caramel Chocolate",
-      "Hazelnut Chocolate Bar",
-      "Raspberry Dark Chocolate",
-      "Vanilla Bean Chocolate",
-      "Espresso Chocolate Square"
+      "Entice Dark Chocolate Truffle",
+      "Entice Milk Chocolate Praline",
+      "Entice White Chocolate Ganache",
+      "Entice Salted Caramel Chocolate",
+      "Entice Hazelnut Chocolate Bar",
+      "Entice Raspberry Dark Chocolate",
+      "Entice Vanilla Bean Chocolate",
+      "Entice Espresso Chocolate Square"
     ];
     return names[product.id % names.length];
   }

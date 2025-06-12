@@ -12,13 +12,13 @@ import OfferBar from './OfferBar.astro';
     <nav class="flex items-center justify-between h-10 gap-4" role="navigation" aria-label="Main navigation">
       <!-- Logo -->
       <a href="/" class="flex items-center text-base font-bold no-underline transition-opacity duration-200 hover:opacity-80" aria-label="Entice Chocolates - Home" style="color: var(--chocolate-dark);">
-        <span>Entice</span>
+        <span>Entice Chocolates</span>
       </a>
 
       <!-- Center Navigation Links (Desktop) -->
       <div class="hidden md:flex items-center gap-4 text-xs">
-        <a href="/about" class="nav-link">About</a>
-        <a href="/story" class="nav-link">Our Story</a>
+        <a href="/ourstory" class="nav-link">Our Story</a>
+        <a href="/ourprocess" class="nav-link">Our Process</a>
         <a href="/products" class="nav-link">Shop</a>
       </div>
 
@@ -54,8 +54,8 @@ import OfferBar from './OfferBar.astro';
     <!-- Mobile Navigation -->
     <div class="mobile-nav hidden absolute top-full left-0 right-0 shadow-sm" style="background-color: var(--entice-cream); border-bottom: 1px solid var(--entice-gold);">
       <div class="p-4 flex flex-col gap-2">
-        <a href="/about" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">About</a>
-        <a href="/story" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Our Story</a>
+        <a href="/ourstory" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Our Story</a>
+        <a href="/ourprocess" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Our Process</a>
         <a href="/products" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 transition-colors hover:text-black">Shop</a>
       </div>
     </div>
