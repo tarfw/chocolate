@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Privacy Policy | Entice Chocolates"
+  description="Privacy policy for Entice Chocolates - Learn how we protect your data and use cookies."
+>
+  <div class="min-h-screen" style="background-color: var(--entice-cream);">
+    <!-- Hero Section -->
+    <section class="pt-20 pb-12">
+      <div class="container-custom">
+        <div class="max-w-4xl mx-auto">
+          <h1 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--chocolate-dark);">
+            Privacy Policy
+          </h1>
+          <p class="text-lg" style="color: var(--chocolate-light);">
+            Last updated: {new Date().toLocaleDateString()}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="pb-20">
+      <div class="container-custom">
+        <div class="max-w-4xl mx-auto prose prose-lg">
+          <div class="bg-white rounded-lg p-8 shadow-sm">
+            
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Information We Collect</h2>
+            <p class="mb-6" style="color: var(--chocolate-dark);">
+              We collect information you provide directly to us, such as when you create an account, 
+              make a purchase, or contact us for support.
+            </p>
+
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">How We Use Cookies</h2>
+            <p class="mb-4" style="color: var(--chocolate-dark);">
+              We use cookies and similar technologies to:
+            </p>
+            <ul class="list-disc pl-6 mb-6" style="color: var(--chocolate-dark);">
+              <li>Remember your preferences and settings</li>
+              <li>Analyze site traffic and usage patterns</li>
+              <li>Improve our website functionality</li>
+              <li>Provide personalized content and recommendations</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Types of Cookies We Use</h2>
+            <div class="mb-6">
+              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Essential Cookies</h3>
+              <p class="mb-4" style="color: var(--chocolate-light);">
+                These cookies are necessary for the website to function and cannot be switched off.
+              </p>
+
+              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Analytics Cookies</h3>
+              <p class="mb-4" style="color: var(--chocolate-light);">
+                These cookies help us understand how visitors interact with our website.
+              </p>
+
+              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Marketing Cookies</h3>
+              <p class="mb-4" style="color: var(--chocolate-light);">
+                These cookies are used to deliver relevant advertisements and track campaign performance.
+              </p>
+            </div>
+
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Your Choices</h2>
+            <p class="mb-4" style="color: var(--chocolate-dark);">
+              You can control cookies through your browser settings. However, disabling certain cookies 
+              may affect the functionality of our website.
+            </p>
+
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Data Security</h2>
+            <p class="mb-6" style="color: var(--chocolate-dark);">
+              We implement appropriate security measures to protect your personal information against 
+              unauthorized access, alteration, disclosure, or destruction.
+            </p>
+
+            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Contact Us</h2>
+            <p class="mb-4" style="color: var(--chocolate-dark);">
+              If you have any questions about this Privacy Policy, please contact us at:
+            </p>
+            <div class="bg-gray-50 p-4 rounded-lg">
+              <p style="color: var(--chocolate-dark);">
+                <strong>Email:</strong> privacy@enticechocolates.com<br>
+                <strong>Address:</strong> Entice Chocolates, South India
+              </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <p class="text-sm" style="color: var(--chocolate-light);">
+                This privacy policy may be updated from time to time. We will notify you of any 
+                significant changes by posting the new policy on this page.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .prose h2 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  .prose ul {
+    margin-bottom: 1.5rem;
+  }
+
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+</style>

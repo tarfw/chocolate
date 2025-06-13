@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
 ---
 
 <Layout
@@ -11,25 +10,13 @@ import Button from '../components/Button.astro';
   <section class="hero">
     <div class="container">
       <div class="hero-content">
-        <div class="hero-badge">Bean to Bar Excellence</div>
         <h1 class="hero-title">
-          Where Everything<br>
-          <span class="accent">Begins</span>
+          Our Journey<br>
+          <span class="accent">From Bean to Bar</span>
         </h1>
         <p class="hero-subtitle">
-          From food technologists to passionate chocolate makers - discover the authentic story behind Entice Bean to Bar Chocolates
+          Food technologists turned passionate chocolate makers
         </p>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-label">Food Scientists</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Bean to Bar</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Authentic Story</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -37,8 +24,6 @@ import Button from '../components/Button.astro';
   <!-- Story Section -->
   <section class="story">
     <div class="container">
-      <h2 class="section-title">Our Story</h2>
-
       <div class="story-content">
         <div class="story-block">
           <h3 class="story-subtitle">The Beginning</h3>
@@ -60,8 +45,6 @@ import Button from '../components/Button.astro';
           </p>
         </div>
 
-
-
         <div class="story-block">
           <h3 class="story-subtitle">Today</h3>
           <p>
@@ -72,102 +55,52 @@ import Button from '../components/Button.astro';
     </div>
   </section>
 
-  <!-- Birth of Entice Section -->
-  <section class="birth-section">
+  <!-- Philosophy Section -->
+  <section class="philosophy">
     <div class="container">
-      <div class="birth-content">
-        <h2 class="birth-title">The Birth of Entice</h2>
-        <p class="birth-text">
-          And that's how <strong>Entice Bean to Bar Chocolates</strong> was born—a brand rooted in purity, passion, and purpose. Every bar we make is a celebration of true chocolate. It's clean, minimally processed, and handcrafted with care, so you and your loved ones can enjoy the richness of real chocolate, just the way it's meant to be.
+      <div class="philosophy-content">
+        <h2 class="philosophy-title">Our Philosophy</h2>
+        <p class="philosophy-subtitle">
+          Made from real beans to support real life
         </p>
-      </div>
-    </div>
-  </section>
+        
+        <div class="philosophy-grid">
+          <div class="philosophy-item">
+            <h3>Bean to Bar Process</h3>
+            <p>Stone-ground for 48-72 hours with no artificial additives. Every step done by hand to preserve natural flavors.</p>
+          </div>
+          
+          <div class="philosophy-item">
+            <h3>Farmer Partnerships</h3>
+            <p>Direct relationships with fair prices. We visit farms, know the faces behind the harvest.</p>
+          </div>
+          
+          <div class="philosophy-item">
+            <h3>Ethical Sourcing</h3>
+            <p>Traceable, community-rooted chocolate. Sustainable agriculture with transparency in every step.</p>
+          </div>
+        </div>
 
-  <!-- Philosophy Introduction -->
-  <section class="philosophy-intro-section">
-    <div class="container">
-      <h2 class="section-title">Our Philosophy</h2>
-      <p class="philosophy-intro">
-        Great chocolate starts at the farm. We source directly from passionate farmers in South India's finest cocoa regions.
-      </p>
-    </div>
-  </section>
-
-  <!-- Our Regions -->
-  <section class="regions-section">
-    <div class="container">
-      <div class="fullvh-content">
-        <h3 class="subsection-title">Our Regions</h3>
-        <div class="regions-list">
-          <div class="region-item">
-            <h4 class="region-name">Pollachi</h4>
-            <p class="region-desc">Nutty undertones with coconut hints</p>
-            <div class="region-notes">Nutty • Coconut</div>
-          </div>
-          <div class="region-item">
-            <h4 class="region-name">Idukki</h4>
-            <p class="region-desc">Highland beans with fruity notes</p>
-            <div class="region-notes">Fruity • Citrus</div>
-          </div>
-          <div class="region-item">
-            <h4 class="region-name">Malabar</h4>
-            <p class="region-desc">Spice-rich terroir adds warmth</p>
-            <div class="region-notes">Spicy • Warm</div>
-          </div>
+        <div class="sourcing-info">
+          <p>
+            We source directly from passionate farmers in Pollachi, Idukki, and Malabar - South India's finest cocoa regions. Each region offers unique flavor profiles shaped by their terroir and traditional farming practices.
+          </p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Farmer Partnerships -->
-  <section class="partnerships-section">
-    <div class="container">
-      <div class="fullvh-content">
-        <h3 class="subsection-title">Farmer Partnerships</h3>
-        <p class="section-text">
-          We work closely with farmers to ensure only well-fermented, carefully dried beans are selected. Fair prices and long-term relationships support their livelihoods.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Ethical Sourcing -->
-  <section class="ethical-section">
-    <div class="container">
-      <div class="fullvh-content">
-        <h3 class="subsection-title">Ethical Sourcing</h3>
-        <p class="section-text">
-          Our sourcing is personal. We visit farms, know the faces behind the harvest, and prioritize sustainable agriculture. No shortcuts. No middlemen.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Promise -->
-  <section class="promise-section">
-    <div class="container">
-      <blockquote class="promise-quote">
-        "With every bite, you're tasting a story—of region, care, and a promise to do things the right way."
-      </blockquote>
-    </div>
-  </section>
-
-
 
   <!-- CTA Section -->
   <section class="cta">
     <div class="container">
       <div class="cta-content">
         <h2>Experience Entice</h2>
-        <p>Ready to taste authentic bean-to-bar chocolate?</p>
-        <div class="cta-buttons">
-          <Button href="/products" variant="primary" size="sm">
-            Shop Collection
-          </Button>
-          <Button href="/ourprocess" variant="outline" size="sm">
-            Our Process
-          </Button>
+        <p>
+          <strong>"With every bite, you're tasting a story—of region, care, and a promise to do things the right way."</strong>
+        </p>
+        <div class="cta-actions">
+          <a href="/products" class="cta-btn primary">Shop Collection</a>
+          <a href="/ourprocess" class="cta-btn secondary">Our Process</a>
         </div>
       </div>
     </div>
@@ -175,100 +108,54 @@ import Button from '../components/Button.astro';
 </Layout>
 
 <style>
-  /* Ultra Clean, Modern Design System */
-
+  /* Modern Minimal Design System */
+  
   /* Base Styles */
   .container {
-    max-width: 1000px;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 2rem;
   }
 
   /* Hero Section */
   .hero {
-    min-height: 90vh;
+    min-height: 80vh;
     display: flex;
     align-items: center;
-    background: linear-gradient(135deg, var(--entice-cream) 0%, var(--entice-golden) 100%);
+    background: linear-gradient(to bottom, var(--entice-cream) 0%, white 100%);
     padding: 4rem 0;
   }
 
   .hero-content {
-    text-align: center;
+    text-align: left;
     max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .hero-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.2);
-    color: var(--chocolate-dark);
-    padding: 0.5rem 1rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    margin-bottom: 2rem;
-    border: 1px solid rgba(60, 36, 21, 0.1);
   }
 
   .hero-title {
     font-size: clamp(3rem, 8vw, 6rem);
     font-weight: 300;
-    line-height: 0.9;
+    line-height: 1;
     color: var(--chocolate-dark);
-    margin: 0 0 1.5rem 0;
-    letter-spacing: -0.02em;
+    margin: 0 0 2rem 0;
+    letter-spacing: -0.03em;
   }
 
   .hero-title .accent {
-    font-weight: 700;
+    font-weight: 500;
     color: var(--entice-green);
   }
 
   .hero-subtitle {
-    font-size: 1.125rem;
+    font-size: 1.25rem;
     color: var(--chocolate-light);
-    margin: 0 0 3rem 0;
-    font-weight: 400;
-    line-height: 1.6;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-
-  .stat {
-    text-align: center;
-  }
-
-  .stat-label {
-    font-size: 0.875rem;
-    color: var(--chocolate-light);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  /* Section Styles */
-  .section-title {
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 700;
-    color: var(--chocolate-dark);
-    margin: 0 0 3rem 0;
-    text-align: center;
-    letter-spacing: -0.01em;
+    margin: 0;
+    font-weight: 300;
+    line-height: 1.4;
   }
 
   /* Story Section */
   .story {
-    padding: 6rem 0;
+    padding: 8rem 0;
     background: white;
   }
 
@@ -278,74 +165,16 @@ import Button from '../components/Button.astro';
   }
 
   .story-block {
-    margin-bottom: 3rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid rgba(60, 36, 21, 0.1);
+    margin-bottom: 4rem;
   }
 
   .story-block:last-child {
-    border-bottom: none;
     margin-bottom: 0;
-    padding-bottom: 0;
-  }
-
-  /* Birth of Entice Section */
-  .birth-section {
-    padding: 8rem 0;
-    background: var(--entice-golden);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .birth-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, var(--entice-golden) 0%, var(--entice-cream) 100%);
-    opacity: 0.8;
-  }
-
-  .birth-content {
-    position: relative;
-    z-index: 2;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .birth-title {
-    font-size: clamp(3rem, 6vw, 5rem);
-    font-weight: 900;
-    color: var(--chocolate-dark);
-    margin: 0 0 3rem 0;
-    letter-spacing: -0.02em;
-    line-height: 0.9;
-    text-transform: uppercase;
-  }
-
-  .birth-text {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.4;
-    color: var(--chocolate-dark);
-    margin: 0;
-    font-weight: 500;
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .birth-text strong {
-    font-weight: 900;
-    color: var(--entice-green);
-    font-size: 1.1em;
   }
 
   .story-subtitle {
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--entice-green);
     margin: 0 0 1.5rem 0;
   }
@@ -357,239 +186,134 @@ import Button from '../components/Button.astro';
     margin: 0 0 1.5rem 0;
   }
 
-  .story-block p:last-child {
-    margin-bottom: 0;
-  }
-
   .lead {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 400;
     color: var(--chocolate-dark);
   }
 
-  /* Philosophy Sections */
-  .philosophy-intro-section {
-    padding: 4rem 0;
-    background: var(--entice-cream);
+  /* Philosophy Section */
+  .philosophy {
+    padding: 8rem 0;
+    background: linear-gradient(to bottom, white 0%, var(--entice-cream) 100%);
+  }
+
+  .philosophy-content {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .philosophy-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--chocolate-dark);
+    margin: 0 0 1rem 0;
     text-align: center;
   }
 
-  .philosophy-intro {
+  .philosophy-subtitle {
     font-size: 1.25rem;
-    color: var(--chocolate-dark);
-    margin: 0;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-
-  .subsection-title {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--entice-green);
-    margin: 0 0 2rem 0;
-    text-align: center;
-  }
-
-  .section-text {
-    font-size: 1rem;
-    color: var(--chocolate-dark);
-    margin: 0;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.7;
-    text-align: center;
-  }
-
-  /* Full Viewport Height Sections */
-  .fullvh-content {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-
-  /* Regions Section */
-  .regions-section {
-    background: white;
-    position: relative;
-  }
-
-  .regions-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, white 0%, var(--entice-cream) 100%);
-    opacity: 0.5;
-  }
-
-  .regions-section .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  .regions-list {
-    max-width: 600px;
-    margin: 3rem auto 0;
-  }
-
-  .region-item {
-    text-align: center;
-    padding: 2rem 0;
-    border-bottom: 1px solid rgba(60, 36, 21, 0.1);
-    transition: all 0.3s ease;
-  }
-
-  .region-item:last-child {
-    border-bottom: none;
-  }
-
-  .region-item:hover {
-    transform: translateY(-2px);
-  }
-
-  .region-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--entice-green);
-    margin: 0 0 1.5rem 0;
-    position: relative;
-  }
-
-  .region-desc {
-    font-size: 1rem;
-    color: var(--chocolate-dark);
-    margin: 0 0 1.5rem 0;
-    line-height: 1.6;
-    position: relative;
-  }
-
-  .region-notes {
-    font-size: 0.8rem;
     color: var(--chocolate-light);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    position: relative;
-  }
-
-  /* Partnerships Section */
-  .partnerships-section {
-    background: var(--entice-cream);
-    position: relative;
-  }
-
-  .partnerships-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(45deg, var(--entice-cream) 0%, var(--entice-golden) 100%);
-    opacity: 0.7;
-  }
-
-  .partnerships-section .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* Ethical Section */
-  .ethical-section {
-    background: var(--chocolate-dark);
-    position: relative;
-  }
-
-  .ethical-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(135deg, var(--chocolate-dark) 0%, #2c1810 100%);
-  }
-
-  .ethical-section .container {
-    position: relative;
-    z-index: 2;
-  }
-
-  .ethical-section .subsection-title {
-    color: var(--entice-golden);
-  }
-
-  .ethical-section .section-text {
-    color: var(--entice-cream);
-  }
-
-  /* Promise Section */
-  .promise-section {
-    padding: 4rem 0;
-    background: var(--entice-golden);
     text-align: center;
+    margin: 0 0 4rem 0;
+    font-weight: 300;
   }
 
-  .promise-quote {
-    font-size: 1.5rem;
-    font-style: italic;
-    color: var(--chocolate-dark);
-    margin: 0;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.5;
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 4rem;
+  }
+
+  .philosophy-item {
+    text-align: left;
+  }
+
+  .philosophy-item h3 {
+    font-size: 1.25rem;
     font-weight: 500;
-  }
-
-
-
-  /* CTA Section */
-  .cta {
-    padding: 4rem 0;
-    background: var(--entice-golden);
-    text-align: center;
-  }
-
-  .cta-content h2 {
-    font-size: 2rem;
-    font-weight: 700;
     color: var(--chocolate-dark);
     margin: 0 0 1rem 0;
   }
 
-  .cta-content p {
+  .philosophy-item p {
     font-size: 1rem;
+    line-height: 1.6;
+    color: var(--chocolate-light);
+    margin: 0;
+  }
+
+  .sourcing-info {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .sourcing-info p {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--chocolate-dark);
+  }
+
+  /* CTA Section */
+  .cta {
+    padding: 8rem 0;
+    background: white;
+    text-align: center;
+  }
+
+  .cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
     color: var(--chocolate-dark);
     margin: 0 0 2rem 0;
   }
 
-  .cta-buttons {
+  .cta p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--chocolate-dark);
+    margin: 0 0 3rem 0;
+  }
+
+  .cta p strong {
+    font-weight: 500;
+    color: var(--entice-green);
+  }
+
+  .cta-actions {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    flex-wrap: wrap;
   }
 
-  /* Typography */
-  strong {
-    font-weight: 700;
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.2s ease;
+  }
+
+  .cta-btn.primary {
+    background: var(--entice-green);
+    color: white;
+  }
+
+  .cta-btn.secondary {
+    background: transparent;
     color: var(--chocolate-dark);
-  }
-
-  em {
-    font-style: italic;
-    color: var(--entice-green);
-    font-weight: 500;
+    border: 1px solid var(--chocolate-dark);
   }
 
   /* Responsive Design */
@@ -597,104 +321,37 @@ import Button from '../components/Button.astro';
     .container {
       padding: 0 1.5rem;
     }
-
-    .regions-list {
-      margin-top: 2rem;
-    }
-
-    .hero-stats {
-      gap: 2rem;
-    }
   }
 
   @media (max-width: 768px) {
     .hero {
-      min-height: 70vh;
+      min-height: 60vh;
       padding: 3rem 0;
     }
 
     .hero-title {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-    }
-
-    .hero-subtitle {
-      font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-stats {
-      gap: 1.5rem;
-      flex-direction: column;
+      font-size: clamp(2.5rem, 7vw, 4rem);
     }
 
     .story,
-    .birth-section,
-    .philosophy-intro-section,
-    .promise-section,
+    .philosophy,
     .cta {
-      padding: 3rem 0;
+      padding: 4rem 0;
     }
 
-    .fullvh-content {
-      min-height: 80vh;
-      padding: 3rem 0;
+    .philosophy-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
 
-    .section-title {
-      font-size: clamp(2rem, 4vw, 2.5rem);
-      margin-bottom: 2rem;
-    }
-
-    .story-block {
-      margin-bottom: 2rem;
-      padding-bottom: 2rem;
-    }
-
-    .birth-title {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      margin-bottom: 2rem;
-    }
-
-    .birth-text {
-      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
-    }
-
-    .philosophy-intro {
-      font-size: 1.125rem;
-    }
-
-    .subsection-title {
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .regions-list {
-      margin-top: 2rem;
-    }
-
-    .region-item {
-      padding: 1.5rem 0;
-    }
-
-    .fullvh-content {
-      min-height: 70vh;
-      padding: 2rem 0;
-    }
-
-    .promise-quote {
-      font-size: 1.25rem;
-    }
-
-
-
-    .cta-content h2 {
-      font-size: 1.75rem;
-    }
-
-    .cta-buttons {
+    .cta-actions {
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+    }
+
+    .cta-btn {
+      width: 100%;
+      max-width: 300px;
     }
   }
 
@@ -704,86 +361,28 @@ import Button from '../components/Button.astro';
     }
 
     .hero {
-      min-height: 60vh;
+      min-height: 50vh;
       padding: 2rem 0;
-    }
-
-    .hero-badge {
-      padding: 0.375rem 0.75rem;
-      font-size: 0.75rem;
-      margin-bottom: 1.5rem;
     }
 
     .hero-title {
-      font-size: clamp(2rem, 5vw, 3rem);
-      margin-bottom: 1rem;
-    }
-
-    .hero-subtitle {
-      font-size: 0.875rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .story,
-    .birth-section,
-    .philosophy-intro-section,
-    .promise-section,
-    .cta {
-      padding: 2.5rem 0;
-    }
-
-    .fullvh-content {
-      min-height: 60vh;
-      padding: 2rem 0;
+      font-size: clamp(2rem, 6vw, 3rem);
     }
 
     .story-block p,
-    .section-text {
-      font-size: 0.95rem;
-    }
-
     .lead {
-      font-size: 1.125rem;
-    }
-
-    .birth-title {
-      font-size: clamp(2rem, 4vw, 3rem);
-      margin-bottom: 1.5rem;
-    }
-
-    .birth-text {
-      font-size: clamp(1.125rem, 2vw, 1.5rem);
-    }
-
-    .region-item {
-      padding: 1.25rem 0;
-    }
-
-    .regions-list {
-      margin-top: 1.5rem;
-    }
-
-    .subsection-title {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .philosophy-intro {
       font-size: 1rem;
     }
 
-    .promise-quote {
+    .philosophy-title,
+    .cta h2 {
+      font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+
+    .philosophy-subtitle {
       font-size: 1.125rem;
     }
-
-    .cta-content h2 {
-      font-size: 1.5rem;
-    }
   }
-
-
-
-
-
-
 </style>
+
+

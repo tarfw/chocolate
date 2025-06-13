@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+  title="Cookies Test | Entice Chocolates"
+  description="Test page for cookies consent functionality"
+>
+  <div class="min-h-screen" style="background-color: var(--entice-cream);">
+    <!-- Hero Section -->
+    <section class="pt-20 pb-12">
+      <div class="container-custom">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--chocolate-dark);">
+            Cookies Consent Test
+          </h1>
+          <p class="text-lg mb-8" style="color: var(--chocolate-light);">
+            Test the cookies consent functionality
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test Controls -->
+    <section class="pb-20">
+      <div class="container-custom">
+        <div class="max-w-2xl mx-auto">
+          <div class="bg-white rounded-lg p-8 shadow-sm">
+            
+            <h2 class="text-2xl font-semibold mb-6" style="color: var(--entice-green);">Test Controls</h2>
+            
+            <div class="space-y-4">
+              <button 
+                onclick="resetCookiesConsent()" 
+                class="w-full px-6 py-3 text-white font-medium rounded-lg transition-colors duration-200"
+                style="background-color: var(--entice-green);"
+                onmouseover="this.style.backgroundColor='var(--entice-green-dark)'"
+                onmouseout="this.style.backgroundColor='var(--entice-green)'"
+              >
+                Reset Cookies Consent
+              </button>
+              
+              <button 
+                onclick="showCurrentStatus()" 
+                class="w-full px-6 py-3 border-2 font-medium rounded-lg transition-colors duration-200"
+                style="border-color: var(--entice-green); color: var(--entice-green);"
+                onmouseover="this.style.backgroundColor='var(--entice-green)'; this.style.color='white'"
+                onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--entice-green)'"
+              >
+                Show Current Status
+              </button>
+            </div>
+
+            <div id="statusDisplay" class="mt-6 p-4 rounded-lg hidden" style="background-color: var(--entice-cream);">
+              <h3 class="font-semibold mb-2" style="color: var(--chocolate-dark);">Current Status:</h3>
+              <div id="statusContent" style="color: var(--chocolate-light);"></div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-gray-200">
+              <h3 class="text-lg font-semibold mb-4" style="color: var(--chocolate-dark);">How to Test:</h3>
+              <ol class="list-decimal list-inside space-y-2" style="color: var(--chocolate-light);">
+                <li>Click "Reset Cookies Consent" to clear all stored preferences</li>
+                <li>Refresh the page to see the cookies consent bar appear at the bottom</li>
+                <li>Test the Accept, Decline, or Dismiss buttons</li>
+                <li>Use "Show Current Status" to see what choice was made</li>
+                <li>The consent bar should not appear again until reset</li>
+              </ol>
+            </div>
+
+            <div class="mt-6 p-4 rounded-lg" style="background-color: #fef3cd; border: 1px solid #fbbf24;">
+              <p class="text-sm" style="color: #92400e;">
+                <strong>Note:</strong> The cookies consent bar appears 1 second after page load and only shows 
+                if no previous choice has been made. It uses localStorage to remember user preferences.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  function showCurrentStatus() {
+    const statusDisplay = document.getElementById('statusDisplay');
+    const statusContent = document.getElementById('statusContent');
+    
+    if (!statusDisplay || !statusContent) return;
+    
+    const accepted = localStorage.getItem('cookies_accepted');
+    const declined = localStorage.getItem('cookies_declined');
+    const dismissed = localStorage.getItem('cookies_dismissed');
+    
+    let status = '';
+    
+    if (accepted) {
+      status = '✅ Cookies Accepted';
+    } else if (declined) {
+      status = '❌ Cookies Declined';
+    } else if (dismissed) {
+      status = '⏭️ Cookies Notice Dismissed';
+    } else {
+      status = '❓ No Choice Made Yet';
+    }
+    
+    statusContent.textContent = status;
+    statusDisplay.classList.remove('hidden');
+    
+    // Hide after 3 seconds
+    setTimeout(() => {
+      statusDisplay.classList.add('hidden');
+    }, 3000);
+  }
+  
+  // Make resetCookiesConsent available globally if not already defined
+  if (typeof window.resetCookiesConsent === 'undefined') {
+    window.resetCookiesConsent = function() {
+      localStorage.removeItem('cookies_accepted');
+      localStorage.removeItem('cookies_declined');
+      localStorage.removeItem('cookies_dismissed');
+      alert('Cookies consent has been reset. Refresh the page to see the consent bar.');
+    };
+  }
+</script>
+
+<style>
+  button:focus {
+    outline: 2px solid var(--entice-green);
+    outline-offset: 2px;
+  }
+  
+  ol li {
+    margin-bottom: 0.5rem;
+  }
+</style>

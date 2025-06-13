@@ -1,0 +1,242 @@
+---
+// Cookies Consent component - Bottom bar similar to top offer bar
+---
+
+<div class="cookies-consent fixed bottom-0 left-0 right-0 z-[110] text-white hidden" style="background: linear-gradient(135deg, var(--entice-green) 0%, var(--entice-green-dark) 100%);" id="cookiesConsent">
+  <div class="container-custom">
+    <div class="flex items-center justify-between h-12 gap-4 py-2">
+      <!-- Cookies Content -->
+      <div class="flex-1 flex items-center justify-center">
+        <div class="cookies-content flex items-center gap-3 text-sm font-medium">
+          <span class="cookies-icon text-lg" aria-hidden="true">🍪</span>
+          <span class="cookies-text">
+            We use cookies to enhance your experience and analyze site traffic.
+            <a href="/privacy" class="underline hover:no-underline">Learn more</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <button 
+          class="cookies-btn cookies-accept px-3 py-1 text-xs font-medium bg-white/20 hover:bg-white/30 rounded transition-colors duration-200"
+          id="acceptCookies"
+          aria-label="Accept cookies"
+        >
+          Accept
+        </button>
+        <button 
+          class="cookies-btn cookies-decline px-3 py-1 text-xs font-medium bg-transparent hover:bg-white/10 rounded border border-white/30 transition-colors duration-200"
+          id="declineCookies"
+          aria-label="Decline cookies"
+        >
+          Decline
+        </button>
+        <button 
+          class="cookies-dismiss ml-2 p-1 hover:bg-white/10 rounded transition-colors duration-200"
+          id="dismissCookies"
+          aria-label="Close cookies notice"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cookies-consent {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background: linear-gradient(135deg, var(--entice-green) 0%, var(--entice-green-dark) 100%);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cookies-consent:not(.hidden) {
+    transform: translateY(0);
+  }
+
+  .cookies-content {
+    white-space: nowrap;
+  }
+
+  .cookies-text {
+    transition: color 0.2s ease;
+  }
+
+  .cookies-text a {
+    color: white;
+    text-decoration: underline;
+    transition: opacity 0.2s ease;
+  }
+
+  .cookies-text a:hover {
+    opacity: 0.8;
+    text-decoration: none;
+  }
+
+  .cookies-btn {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .cookies-btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .cookies-accept:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .cookies-decline:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .cookies-dismiss {
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cookies-dismiss:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Mobile responsiveness */
+  @media (max-width: 768px) {
+    .cookies-consent {
+      font-size: 0.8125rem;
+    }
+    
+    .cookies-content {
+      text-align: center;
+      white-space: normal;
+    }
+    
+    .cookies-text {
+      font-size: 0.75rem;
+    }
+
+    .cookies-btn {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .cookies-consent .container-custom > div {
+      flex-direction: column;
+      gap: 0.75rem;
+      height: auto;
+      padding: 0.75rem 0;
+    }
+
+    .cookies-content {
+      order: 1;
+    }
+
+    .cookies-consent .flex.items-center.gap-2 {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cookies-text {
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .cookies-btn {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.4rem;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cookiesConsent = document.getElementById('cookiesConsent');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const declineBtn = document.getElementById('declineCookies');
+    const dismissBtn = document.getElementById('dismissCookies');
+
+    if (!cookiesConsent || !acceptBtn || !declineBtn || !dismissBtn) return;
+
+    // Check if user has already made a choice
+    const cookiesAccepted = localStorage.getItem('cookies_accepted');
+    const cookiesDeclined = localStorage.getItem('cookies_declined');
+    const cookiesDismissed = localStorage.getItem('cookies_dismissed');
+
+    // Show consent bar if no choice has been made
+    if (!cookiesAccepted && !cookiesDeclined && !cookiesDismissed) {
+      // Add small delay to ensure page is loaded
+      setTimeout(() => {
+        cookiesConsent.classList.remove('hidden');
+        // Add bottom padding to body to account for the consent bar
+        document.body.style.paddingBottom = '60px';
+        // Trigger animation
+        setTimeout(() => {
+          cookiesConsent.style.transform = 'translateY(0)';
+        }, 50);
+      }, 1000);
+    }
+
+    // Accept cookies
+    acceptBtn.addEventListener('click', () => {
+      localStorage.setItem('cookies_accepted', 'true');
+      localStorage.removeItem('cookies_declined');
+      localStorage.removeItem('cookies_dismissed');
+      hideCookiesConsent();
+      
+      // Here you can add your analytics/tracking code
+      console.log('Cookies accepted');
+    });
+
+    // Decline cookies
+    declineBtn.addEventListener('click', () => {
+      localStorage.setItem('cookies_declined', 'true');
+      localStorage.removeItem('cookies_accepted');
+      localStorage.removeItem('cookies_dismissed');
+      hideCookiesConsent();
+      
+      // Here you can disable analytics/tracking
+      console.log('Cookies declined');
+    });
+
+    // Dismiss cookies (neutral action)
+    dismissBtn.addEventListener('click', () => {
+      localStorage.setItem('cookies_dismissed', 'true');
+      hideCookiesConsent();
+      
+      console.log('Cookies notice dismissed');
+    });
+
+    function hideCookiesConsent() {
+      if (cookiesConsent) {
+        // Animate out
+        cookiesConsent.style.transform = 'translateY(100%)';
+        // Hide after animation
+        setTimeout(() => {
+          cookiesConsent.classList.add('hidden');
+          document.body.style.paddingBottom = '';
+        }, 300);
+      }
+    }
+
+    // Global function to reset cookies consent (for testing/admin purposes)
+    (window as any).resetCookiesConsent = function() {
+      localStorage.removeItem('cookies_accepted');
+      localStorage.removeItem('cookies_declined');
+      localStorage.removeItem('cookies_dismissed');
+      location.reload();
+    };
+  });
+</script>
