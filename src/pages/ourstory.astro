@@ -8,15 +8,42 @@ import Layout from '../layouts/Layout.astro';
 >
   <!-- Hero Section -->
   <section class="hero">
+    <!-- Background Image -->
+    <div class="hero-bg">
+      <img src="/ourstory1.jpg" alt="" class="hero-bg-image" />
+      <!-- Dark Overlay -->
+      <div class="dark-overlay"></div>
+      <!-- Grain Effect -->
+      <div class="grain-overlay"></div>
+    </div>
+
     <div class="container">
       <div class="hero-content">
+        <div class="hero-badge">
+          <span>Our Story</span>
+        </div>
         <h1 class="hero-title">
-          Our Journey<br>
-          <span class="accent">From Bean to Bar</span>
+          The journey to create<br>
+          exceptional chocolate
         </h1>
         <p class="hero-subtitle">
-          Food technologists turned passionate chocolate makers
+          From food technologists to passionate chocolate makers,<br>
+          discover how we're crafting excellence one bar at a time
         </p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Sourcing Regions</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">48-72h</span>
+            <span class="stat-label">Stone Grinding</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Bean to Bar</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -25,31 +52,43 @@ import Layout from '../layouts/Layout.astro';
   <section class="story">
     <div class="container">
       <div class="story-content">
-        <div class="story-block">
-          <h3 class="story-subtitle">The Beginning</h3>
-          <p class="lead">
-            We both are food technologists by profession—and chocolate lovers at heart. Like many families, we were always looking for good-quality chocolates that we could enjoy guilt-free and share confidently with kids.
-          </p>
-          <p>
-            But time and again, we found ourselves disappointed. Most of the chocolates available in the market were compound chocolates made using hydrogenated vegetable fats—far from real chocolate and loaded with unhealthy ingredients. We couldn't help but wonder, <em>is this all that's out there?</em>
-          </p>
+        <div class="story-header">
+          <h2 class="story-title">The Birth of Entice</h2>
+          <p class="story-subtitle">Food technologists. Chocolate lovers. Parents seeking better.</p>
         </div>
 
-        <div class="story-block">
-          <h3 class="story-subtitle">The Spark</h3>
-          <p>
-            That question sparked something in us. With our knowledge of food science and a deep passion for clean, honest food, we decided to take matters into our own hands. We began experimenting at home, learning everything we could about real chocolate—starting from the cocoa bean.
-          </p>
-          <p>
-            Slowly, patiently, we developed our own bean-to-bar chocolate recipes, using only the finest ingredients: real cocoa beans, pure cocoa butter, natural sweeteners, and absolutely no artificial additives or preservatives.
-          </p>
-        </div>
+        <div class="story-steps">
+          <div class="story-step">
+            <div class="step-number">01</div>
+            <div class="step-content">
+              <h3>The Problem</h3>
+              <p>Compound chocolates. Hydrogenated fats. Artificial ingredients. We couldn't find real chocolate we felt good about sharing with our kids.</p>
+            </div>
+          </div>
 
-        <div class="story-block">
-          <h3 class="story-subtitle">Today</h3>
-          <p>
-            Today, what started as a small kitchen experiment has grown into a brand that stands for quality, transparency, and love for real chocolate. We invite you to be a part of our journey and experience the difference that clean ingredients and mindful making can bring.
-          </p>
+          <div class="story-step">
+            <div class="step-number">02</div>
+            <div class="step-content">
+              <h3>The Decision</h3>
+              <p>We took matters into our own hands. Using food science knowledge, we started experimenting. Real cocoa beans. Pure ingredients. No shortcuts.</p>
+            </div>
+          </div>
+
+          <div class="story-step">
+            <div class="step-number">03</div>
+            <div class="step-content">
+              <h3>The Process</h3>
+              <p>48-72 hours of stone grinding. Real cocoa butter. Natural sweeteners. Zero artificial additives. Every bar handcrafted with purpose.</p>
+            </div>
+          </div>
+
+          <div class="story-step">
+            <div class="step-number">04</div>
+            <div class="step-content">
+              <h3>The Promise</h3>
+              <p>Clean chocolate. Transparent process. Quality you can trust. This is chocolate the way it should be made.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -57,50 +96,65 @@ import Layout from '../layouts/Layout.astro';
 
   <!-- Philosophy Section -->
   <section class="philosophy">
+    <!-- Background Image -->
+    <div class="philosophy-bg">
+      <img src="/ourstory2.png" alt="" class="philosophy-bg-image" />
+      <!-- Dark Overlay -->
+      <div class="philosophy-dark-overlay"></div>
+      <!-- Grain Effect -->
+      <div class="philosophy-grain-overlay"></div>
+    </div>
+
     <div class="container">
       <div class="philosophy-content">
-        <h2 class="philosophy-title">Our Philosophy</h2>
-        <p class="philosophy-subtitle">
-          Made from real beans to support real life
-        </p>
-        
-        <div class="philosophy-grid">
-          <div class="philosophy-item">
-            <h3>Bean to Bar Process</h3>
-            <p>Stone-ground for 48-72 hours with no artificial additives. Every step done by hand to preserve natural flavors.</p>
-          </div>
-          
-          <div class="philosophy-item">
-            <h3>Farmer Partnerships</h3>
-            <p>Direct relationships with fair prices. We visit farms, know the faces behind the harvest.</p>
-          </div>
-          
-          <div class="philosophy-item">
-            <h3>Ethical Sourcing</h3>
-            <p>Traceable, community-rooted chocolate. Sustainable agriculture with transparency in every step.</p>
-          </div>
+        <div class="philosophy-badge">
+          <span>Our Philosophy</span>
         </div>
-
-        <div class="sourcing-info">
-          <p>
-            We source directly from passionate farmers in Pollachi, Idukki, and Malabar - South India's finest cocoa regions. Each region offers unique flavor profiles shaped by their terroir and traditional farming practices.
-          </p>
+        <h2 class="philosophy-title">
+          Made from real beans<br>
+          to support real life
+        </h2>
+        <p class="philosophy-subtitle">
+          Every step of our process reflects our commitment to quality,<br>
+          sustainability, and the communities that make it all possible
+        </p>
+        <div class="philosophy-stats">
+          <div class="stat-item">
+            <span class="stat-number">Bean to Bar</span>
+            <span class="stat-label">Stone-ground 48-72 hours</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">Fair Trade</span>
+            <span class="stat-label">Direct farmer partnerships</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">South India</span>
+            <span class="stat-label">Pollachi, Idukki & Malabar</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta">
+  <!-- Experience Entice Section -->
+  <section class="experience-section">
     <div class="container">
-      <div class="cta-content">
-        <h2>Experience Entice</h2>
-        <p>
-          <strong>"With every bite, you're tasting a story—of region, care, and a promise to do things the right way."</strong>
+      <div class="experience-content">
+        <h2 class="experience-title">Experience Entice</h2>
+        <p class="experience-description">
+          Ready to taste the difference? Discover chocolate that honors tradition,
+          respects nature, and delivers pure joy in every bite.
         </p>
-        <div class="cta-actions">
-          <a href="/products" class="cta-btn primary">Shop Collection</a>
-          <a href="/ourprocess" class="cta-btn secondary">Our Process</a>
+
+        <div class="experience-links">
+          <a href="/products" class="experience-link primary">
+            <span class="link-text">Shop Collection</span>
+            <span class="link-arrow">→</span>
+          </a>
+          <a href="/ourprocess" class="experience-link secondary">
+            <span class="link-text">Our Process</span>
+            <span class="link-arrow">→</span>
+          </a>
         </div>
       </div>
     </div>
@@ -119,201 +173,570 @@ import Layout from '../layouts/Layout.astro';
 
   /* Hero Section */
   .hero {
-    min-height: 80vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    background: linear-gradient(to bottom, var(--entice-cream) 0%, white 100%);
-    padding: 4rem 0;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background Image */
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Dark Overlay to make image darker */
+  .dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2;
+  }
+
+  /* Colored Film Grain Effect */
+  .grain-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(244, 208, 63, 0.4) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 80% 20%, rgba(39, 174, 96, 0.3) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.35) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 40% 40%, rgba(244, 208, 63, 0.2) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 60% 60%, rgba(39, 174, 96, 0.25) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 30% 70%, rgba(139, 69, 19, 0.3) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.2) 0.5px, transparent 0.5px);
+    background-size: 4px 4px, 6px 6px, 5px 5px, 7px 7px, 3px 3px, 8px 8px, 4px 4px, 5px 5px;
+    background-position: 0 0, 2px 2px, 1px 3px, 3px 1px, 4px 0px, 1px 4px, 2px 1px, 0px 2px;
+    opacity: 0.8;
+    mix-blend-mode: multiply;
+    animation: grain-animation 0.1s steps(20) infinite;
+    z-index: 3;
+  }
+
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 25% 25%, rgba(244, 208, 63, 0.15) 1px, transparent 1px),
+      radial-gradient(circle at 75% 25%, rgba(39, 174, 96, 0.12) 1px, transparent 1px),
+      radial-gradient(circle at 25% 75%, rgba(139, 69, 19, 0.18) 1px, transparent 1px),
+      radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 50% 50%, rgba(244, 208, 63, 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 10% 90%, rgba(39, 174, 96, 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 90% 10%, rgba(139, 69, 19, 0.12) 1px, transparent 1px);
+    background-size: 2px 2px, 3px 3px, 4px 4px, 5px 5px, 6px 6px, 3px 3px, 4px 4px;
+    background-position: 1px 1px, 0px 3px, 3px 0px, 2px 2px, 4px 4px, 1px 0px, 0px 1px;
+    opacity: 0.6;
+    mix-blend-mode: overlay;
+  }
+
+  /* Content Styling */
+  .container {
+    position: relative;
+    z-index: 5;
   }
 
   .hero-content {
-    text-align: left;
-    max-width: 800px;
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    background: var(--entice-golden);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--chocolate-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
   }
 
   .hero-title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 300;
-    line-height: 1;
-    color: var(--chocolate-dark);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--entice-cream);
     margin: 0 0 2rem 0;
-    letter-spacing: -0.03em;
-  }
-
-  .hero-title .accent {
-    font-weight: 500;
-    color: var(--entice-green);
+    letter-spacing: -0.02em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .hero-subtitle {
     font-size: 1.25rem;
-    color: var(--chocolate-light);
-    margin: 0;
-    font-weight: 300;
-    line-height: 1.4;
+    color: rgba(254, 247, 224, 0.85);
+    margin: 0 0 3rem 0;
+    font-weight: 400;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--entice-golden);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: rgba(254, 247, 224, 0.8);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Film Grain Animation */
+  @keyframes grain-animation {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    10% { transform: translate(-0.5px, -0.5px) rotate(1deg); opacity: 0.9; }
+    20% { transform: translate(0.5px, -0.5px) rotate(-1deg); opacity: 1; }
+    30% { transform: translate(-0.5px, 0.5px) rotate(0.5deg); opacity: 0.95; }
+    40% { transform: translate(0.5px, 0.5px) rotate(-0.5deg); opacity: 1; }
+    50% { transform: translate(-0.5px, 0) rotate(1deg); opacity: 0.9; }
+    60% { transform: translate(0.5px, 0) rotate(-1deg); opacity: 1; }
+    70% { transform: translate(0, -0.5px) rotate(0.5deg); opacity: 0.95; }
+    80% { transform: translate(0, 0.5px) rotate(-0.5deg); opacity: 1; }
+    90% { transform: translate(-0.5px, -0.5px) rotate(1deg); opacity: 0.9; }
+    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
   }
 
   /* Story Section */
   .story {
     padding: 8rem 0;
-    background: white;
+    background: var(--chocolate-dark);
+    color: white;
   }
 
   .story-content {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .story-block {
-    margin-bottom: 4rem;
-  }
-
-  .story-block:last-child {
-    margin-bottom: 0;
-  }
-
-  .story-subtitle {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--entice-green);
-    margin: 0 0 1.5rem 0;
-  }
-
-  .story-block p {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--chocolate-dark);
-    margin: 0 0 1.5rem 0;
-  }
-
-  .lead {
-    font-size: 1.25rem;
-    font-weight: 400;
-    color: var(--chocolate-dark);
-  }
-
-  /* Philosophy Section */
-  .philosophy {
-    padding: 8rem 0;
-    background: linear-gradient(to bottom, white 0%, var(--entice-cream) 100%);
-  }
-
-  .philosophy-content {
     max-width: 1000px;
     margin: 0 auto;
   }
 
-  .philosophy-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
+  .story-header {
     text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .story-title {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: white;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .story-subtitle {
+    font-size: 1.5rem;
+    color: var(--entice-golden);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .story-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 3rem;
+  }
+
+  .story-step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--entice-golden);
+    min-width: 80px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .step-content p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* Philosophy Section */
+  .philosophy {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Philosophy Background Image */
+  .philosophy-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .philosophy-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Philosophy Dark Overlay to make image darker */
+  .philosophy-dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2;
+  }
+
+  /* Colored Philosophy Film Grain Effect */
+  .philosophy-grain-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(244, 208, 63, 0.35) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 70% 30%, rgba(39, 174, 96, 0.28) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 30% 70%, rgba(139, 69, 19, 0.32) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.22) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 50% 20%, rgba(244, 208, 63, 0.18) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 20% 50%, rgba(39, 174, 96, 0.22) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 80% 50%, rgba(139, 69, 19, 0.25) 0.5px, transparent 0.5px),
+      radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.18) 0.5px, transparent 0.5px);
+    background-size: 5px 5px, 7px 7px, 6px 6px, 8px 8px, 4px 4px, 9px 9px, 5px 5px, 6px 6px;
+    background-position: 1px 1px, 3px 3px, 0px 2px, 2px 0px, 4px 1px, 1px 4px, 3px 2px, 2px 3px;
+    opacity: 0.75;
+    mix-blend-mode: multiply;
+    animation: philosophy-grain-animation 0.12s steps(18) infinite;
+    z-index: 3;
+  }
+
+  .philosophy-grain-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 15% 15%, rgba(244, 208, 63, 0.12) 1px, transparent 1px),
+      radial-gradient(circle at 85% 15%, rgba(39, 174, 96, 0.1) 1px, transparent 1px),
+      radial-gradient(circle at 15% 85%, rgba(139, 69, 19, 0.15) 1px, transparent 1px),
+      radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      radial-gradient(circle at 45% 45%, rgba(244, 208, 63, 0.06) 1px, transparent 1px),
+      radial-gradient(circle at 55% 55%, rgba(39, 174, 96, 0.08) 1px, transparent 1px);
+    background-size: 3px 3px, 4px 4px, 5px 5px, 6px 6px, 7px 7px, 8px 8px;
+    background-position: 0px 0px, 2px 1px, 1px 2px, 3px 3px, 4px 0px, 0px 4px;
+    opacity: 0.55;
+    mix-blend-mode: overlay;
+  }
+
+  .philosophy-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+  }
+
+  .philosophy-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1.25rem;
+    background: var(--entice-green);
+    border-radius: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .philosophy-badge span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .philosophy-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--entice-cream);
+    margin: 0 0 2rem 0;
+    letter-spacing: -0.02em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
   }
 
   .philosophy-subtitle {
     font-size: 1.25rem;
-    color: var(--chocolate-light);
-    text-align: center;
-    margin: 0 0 4rem 0;
-    font-weight: 300;
-  }
-
-  .philosophy-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3rem;
-    margin-bottom: 4rem;
-  }
-
-  .philosophy-item {
-    text-align: left;
-  }
-
-  .philosophy-item h3 {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
-  }
-
-  .philosophy-item p {
-    font-size: 1rem;
+    color: rgba(254, 247, 224, 0.85);
+    margin: 0 0 3rem 0;
+    font-weight: 400;
     line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
   }
 
-  .sourcing-info {
-    max-width: 800px;
-    margin: 0 auto;
+  .philosophy-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .philosophy-stats .stat-item {
     text-align: center;
   }
 
-  .sourcing-info p {
-    font-size: 1.125rem;
-    line-height: 1.7;
-    color: var(--chocolate-dark);
+  .philosophy-stats .stat-number {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--entice-golden);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
   }
 
-  /* CTA Section */
-  .cta {
+  .philosophy-stats .stat-label {
+    display: block;
+    font-size: 0.875rem;
+    color: rgba(254, 247, 224, 0.8);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+
+
+
+
+  /* Philosophy Film Grain Animation */
+  @keyframes philosophy-grain-animation {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    12.5% { transform: translate(-0.3px, 0) rotate(0.5deg); opacity: 0.95; }
+    25% { transform: translate(0, -0.3px) rotate(-0.5deg); opacity: 1; }
+    37.5% { transform: translate(0.3px, 0) rotate(0.3deg); opacity: 0.9; }
+    50% { transform: translate(0, 0.3px) rotate(-0.3deg); opacity: 1; }
+    62.5% { transform: translate(-0.3px, -0.3px) rotate(0.5deg); opacity: 0.95; }
+    75% { transform: translate(0.3px, 0.3px) rotate(-0.5deg); opacity: 1; }
+    87.5% { transform: translate(-0.3px, 0.3px) rotate(0.3deg); opacity: 0.9; }
+    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  }
+
+  /* Experience Entice Section */
+  .experience-section {
     padding: 8rem 0;
-    background: white;
+    background: var(--entice-golden);
     text-align: center;
   }
 
-  .cta-content {
-    max-width: 800px;
+  .experience-content {
+    max-width: 700px;
     margin: 0 auto;
   }
 
-  .cta h2 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
+  .experience-title {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
     color: var(--chocolate-dark);
     margin: 0 0 2rem 0;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
 
-  .cta p {
-    font-size: 1.25rem;
+  .experience-description {
+    font-size: 1.5rem;
     line-height: 1.6;
     color: var(--chocolate-dark);
-    margin: 0 0 3rem 0;
+    margin: 0 0 4rem 0;
+    font-weight: 400;
+    opacity: 0.9;
   }
 
-  .cta p strong {
+  .experience-links {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+  }
+
+  .experience-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .experience-link::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--chocolate-dark);
+    transition: width 0.3s ease;
+  }
+
+  .experience-link:hover::before {
+    width: 100%;
+  }
+
+  .link-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--chocolate-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .link-arrow {
+    font-size: 1.5rem;
+    color: var(--chocolate-dark);
+    transition: transform 0.3s ease;
+  }
+
+  .experience-link:hover .link-arrow {
+    transform: translateX(8px);
+  }
+
+  .experience-link.primary .link-text {
+    font-weight: 700;
+  }
+
+  .experience-link.secondary .link-text {
     font-weight: 500;
-    color: var(--entice-green);
+    opacity: 0.8;
   }
 
-  .cta-actions {
+  .experience-link.secondary:hover .link-text {
+    opacity: 1;
+  }
+
+  .experience-actions {
     display: flex;
     gap: 1rem;
     justify-content: center;
+    flex-wrap: wrap;
   }
 
-  .cta-btn {
+  /* Cart Drawer Style Buttons */
+  .experience-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem 2rem;
-    font-size: 1rem;
-    font-weight: 400;
+    padding: 0.875rem 2rem;
+    font-size: 0.875rem;
+    font-weight: 500;
     text-decoration: none;
-    border-radius: 0;
+    border-radius: 6px;
     transition: all 0.2s ease;
+    border: 1px solid transparent;
+    min-width: 140px;
+    text-transform: none;
+    letter-spacing: 0;
   }
 
-  .cta-btn.primary {
+  .experience-btn.primary {
     background: var(--entice-green);
     color: white;
+    border-color: var(--entice-green);
   }
 
-  .cta-btn.secondary {
-    background: transparent;
+  .experience-btn.primary:hover {
+    background: var(--entice-green-dark);
+    border-color: var(--entice-green-dark);
+    transform: translateY(-1px);
+  }
+
+  .experience-btn.secondary {
+    background: white;
     color: var(--chocolate-dark);
-    border: 1px solid var(--chocolate-dark);
+    border-color: var(--chocolate-light);
+  }
+
+  .experience-btn.secondary:hover {
+    background: var(--chocolate-dark);
+    color: white;
+    border-color: var(--chocolate-dark);
+    transform: translateY(-1px);
   }
 
   /* Responsive Design */
@@ -325,33 +748,171 @@ import Layout from '../layouts/Layout.astro';
 
   @media (max-width: 768px) {
     .hero {
-      min-height: 60vh;
-      padding: 3rem 0;
+      min-height: 70vh;
+      padding: 4rem 0;
     }
 
     .hero-title {
       font-size: clamp(2.5rem, 7vw, 4rem);
     }
 
+    .hero-subtitle {
+      font-size: 1.125rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-stats {
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-number {
+      font-size: 1.75rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+    }
+
+    .grain-overlay {
+      background-size: 2px 2px, 4px 4px, 5px 5px;
+      animation-duration: 0.15s;
+      opacity: 0.7;
+    }
+
+    .grain-overlay::before {
+      background-size: 3px 3px, 5px 5px, 6px 6px, 4px 4px, 5px 5px, 7px 7px;
+      opacity: 0.3;
+    }
+
     .story,
     .philosophy,
-    .cta {
+    .experience-section {
       padding: 4rem 0;
     }
 
-    .philosophy-grid {
+    .story-grid {
       grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .story-title {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+    }
+
+    .story-subtitle {
+      font-size: 1.25rem;
+    }
+
+    .story-header {
+      margin-bottom: 3rem;
+    }
+
+    .story-steps {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .story-step {
+      gap: 1.5rem;
+    }
+
+    .step-number {
+      font-size: 2rem;
+      min-width: 60px;
+    }
+
+    .step-content h3 {
+      font-size: 1.5rem;
+    }
+
+    .step-content p {
+      font-size: 1rem;
+    }
+
+    .philosophy {
+      min-height: 70vh;
+    }
+
+    .philosophy-title {
+      font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .philosophy-subtitle {
+      font-size: 1.125rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .philosophy-stats {
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .philosophy-stats .stat-number {
+      font-size: 1.125rem;
+    }
+
+    .philosophy-stats .stat-label {
+      font-size: 0.8rem;
+    }
+
+    .experience-title {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+    }
+
+    .experience-description {
+      font-size: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .experience-links {
+      flex-direction: column;
+      align-items: center;
       gap: 2rem;
     }
 
-    .cta-actions {
-      flex-direction: column;
-      align-items: center;
+    .link-text {
+      font-size: 1.125rem;
     }
 
-    .cta-btn {
+    .link-arrow {
+      font-size: 1.25rem;
+    }
+
+    .philosophy-grain-overlay {
+      background-size: 3px 3px, 5px 5px, 6px 6px;
+      animation-duration: 0.25s;
+      opacity: 0.65;
+    }
+
+    .philosophy-grain-overlay::before {
+      background-size: 4px 4px, 6px 6px, 5px 5px, 7px 7px, 8px 8px;
+      opacity: 0.25;
+    }
+
+    .experience-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .experience-subtitle {
+      font-size: 1.125rem;
+      margin-bottom: 2rem;
+    }
+
+    .experience-quote {
+      font-size: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .experience-actions {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .experience-btn {
       width: 100%;
-      max-width: 300px;
+      max-width: 280px;
     }
   }
 
@@ -361,26 +922,156 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .hero {
-      min-height: 50vh;
-      padding: 2rem 0;
+      min-height: 60vh;
+      padding: 3rem 0;
+    }
+
+    .hero-badge {
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge span {
+      font-size: 0.8rem;
     }
 
     .hero-title {
       font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 1.5rem;
     }
 
-    .story-block p,
-    .lead {
+    .hero-subtitle {
       font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-number {
+      font-size: 1.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+    }
+
+    .grain-overlay {
+      background-size: 1.5px 1.5px, 3px 3px, 4px 4px;
+      animation-duration: 0.1s;
+      opacity: 0.6;
+    }
+
+    .grain-overlay::before {
+      background-size: 2px 2px, 4px 4px, 5px 5px, 3px 3px, 4px 4px, 6px 6px;
+      opacity: 0.2;
+    }
+
+    .story-title {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .story-subtitle {
+      font-size: 1.125rem;
+    }
+
+    .story-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .story-steps {
+      gap: 2.5rem;
+    }
+
+    .story-step {
+      gap: 1rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .step-number {
+      font-size: 1.75rem;
+      min-width: auto;
+      align-self: center;
+    }
+
+    .step-content h3 {
+      font-size: 1.25rem;
+    }
+
+    .step-content p {
+      font-size: 0.95rem;
+    }
+
+    .philosophy {
+      min-height: 60vh;
+    }
+
+    .philosophy-badge {
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .philosophy-badge span {
+      font-size: 0.8rem;
     }
 
     .philosophy-title,
-    .cta h2 {
+    .experience-title {
       font-size: clamp(2rem, 5vw, 2.5rem);
+      margin-bottom: 1.5rem;
     }
 
     .philosophy-subtitle {
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .philosophy-stats {
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .philosophy-stats .stat-number {
+      font-size: 1rem;
+    }
+
+    .philosophy-stats .stat-label {
+      font-size: 0.75rem;
+    }
+
+    .experience-title {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+    }
+
+    .experience-description {
       font-size: 1.125rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .experience-links {
+      gap: 1.5rem;
+    }
+
+    .link-text {
+      font-size: 1rem;
+    }
+
+    .link-arrow {
+      font-size: 1.125rem;
+    }
+
+    .philosophy-grain-overlay {
+      background-size: 2px 2px, 4px 4px, 5px 5px;
+      animation-duration: 0.2s;
+      opacity: 0.6;
+    }
+
+    .philosophy-grain-overlay::before {
+      background-size: 3px 3px, 5px 5px, 4px 4px, 6px 6px, 7px 7px;
+      opacity: 0.2;
     }
   }
 </style>
