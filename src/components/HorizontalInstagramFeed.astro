@@ -12,7 +12,6 @@ const {
 
 // Try to fetch real Instagram posts, fallback to mock data
 let posts: any[] = [];
-let error = '';
 
 try {
   // Check if we have environment variables for Instagram API
@@ -29,97 +28,95 @@ try {
       posts = data.data || [];
     } else {
       console.warn('Instagram API request failed:', response.status);
-      error = 'Failed to fetch Instagram posts';
     }
   }
 } catch (e) {
   console.warn('Instagram API error:', e);
-  error = 'Instagram API unavailable';
 }
 
 // Fallback to mock posts if API fails or no credentials
 const mockPosts = [
   {
     id: '1',
-    media_url: 'https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&h=400&fit=crop&crop=center',
-    caption: 'Bean to bar chocolate making process 🍫 #entice_chocolatemakers #handcrafted',
+    media_url: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Raw cocoa beans from South Indian farms 🌱 #cocoabeans #rawcacao',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '2',
-    media_url: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=400&fit=crop&crop=center',
-    caption: 'Premium cocoa beans from South India 🌱 #sustainablechocolate #ethicalsourcing',
+    media_url: 'https://images.unsplash.com/photo-1511381939415-e44015466834?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Artisan dark chocolate bars 🍫 #darkchocolate #handcrafted',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '3',
-    media_url: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=400&fit=crop&crop=center',
-    caption: 'Stone grinding cocoa nibs for 48-72 hours 🌰 #stonegrinding #traditional',
+    media_url: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Rich chocolate sauce drizzle ✨ #chocolatesauce #indulgent',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '4',
-    media_url: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400&h=400&fit=crop&crop=center',
-    caption: 'Tempering chocolate for perfect snap ✨ #tempering #craftsmanship',
+    media_url: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Roasted cocoa beans ready for grinding 🌰 #roasted #cocoabeans',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '5',
-    media_url: 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?w=400&h=400&fit=crop&crop=center',
-    caption: 'Fresh cocoa pods from partner farms 🌿 #cocoafarms #freshpods',
+    media_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Premium chocolate bar collection 🎁 #chocolatebars #premium',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '6',
-    media_url: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=400&h=400&fit=crop&crop=center',
-    caption: 'Signature hot chocolate blend ☕ #hotchocolate #cozy',
+    media_url: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Melted chocolate sauce perfection ☕ #meltedchocolate #sauce',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '7',
-    media_url: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=400&fit=crop&crop=center',
-    caption: 'Chocolate gift boxes 🎁 #chocolategifts #perfectgift',
+    media_url: 'https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Fresh cocoa beans from the pod 🌿 #freshbeans #cocoafarm',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '8',
-    media_url: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=400&h=400&fit=crop&crop=center',
-    caption: 'Supporting local chocolate makers ❤️ #supportlocal #chocolatelovers',
+    media_url: 'https://images.unsplash.com/photo-1542843137-8791a6904d14?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Single origin chocolate bars 🍫 #singleorigin #chocolatebar',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '9',
-    media_url: 'https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&h=400&fit=crop&crop=center',
-    caption: 'Artisan chocolate craftsmanship 🍫 #artisan #chocolate',
+    media_url: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Smooth chocolate sauce flowing ✨ #chocolateflow #sauce',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '10',
-    media_url: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=400&fit=crop&crop=center',
-    caption: 'Direct trade cocoa beans 🌱 #directtrade #quality',
+    media_url: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Dried cocoa beans ready for processing ☀️ #driedcacao #processing',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '11',
-    media_url: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=400&h=400&fit=crop&crop=center',
-    caption: 'Traditional chocolate making methods 🌰 #traditional #authentic',
+    media_url: 'https://images.unsplash.com/photo-1595475038665-8b8d4e5b6e3e?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Handcrafted chocolate bars display 🎨 #handcrafted #chocolateart',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   },
   {
     id: '12',
-    media_url: 'https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=400&h=400&fit=crop&crop=center',
-    caption: 'Perfect chocolate texture and finish ✨ #perfection #quality',
+    media_url: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&w=400&h=400&fit=crop',
+    caption: 'Velvety chocolate sauce texture 🍫 #velvet #chocolatesauce',
     permalink: 'https://www.instagram.com/entice_chocolatemakers/',
     media_type: 'IMAGE'
   }
@@ -131,105 +128,116 @@ if (posts.length === 0) {
 }
 ---
 
-<section class="instagram-feed py-16 bg-white">
-  <div class="container-custom">
-    <div class="text-center mb-12">
-      <h2 class="text-3xl md:text-4xl font-bold mb-2 uppercase tracking-wider" style="color: var(--chocolate-dark);">
-        Follow Our Journey
-      </h2>
-      <h3 class="text-lg md:text-xl font-semibold uppercase tracking-wider mb-6" style="color: var(--chocolate-dark);">
-        @ENTICE_CHOCOLATEMAKERS
-      </h3>
-      
-      <!-- Social Links -->
-      <div class="flex justify-center gap-3">
-        <a href="https://www.instagram.com/entice_chocolatemakers" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Instagram">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-            <path d="m16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-          </svg>
-        </a>
-        <a href="https://www.facebook.com/entice.chocolatemakers" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Follow us on Facebook">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-          </svg>
-        </a>
+<!-- Instagram Section -->
+<section class="instagram-section">
+  <div class="instagram-container">
+    <div class="instagram-content">
+
+      <!-- Header -->
+      <div class="instagram-header">
+        <div class="instagram-badge">FOLLOW OUR JOURNEY</div>
+        <h2 class="instagram-title">Discover our chocolate-making story on Instagram.</h2>
+        <div class="instagram-handle">@ENTICE_CHOCOLATEMAKERS</div>
       </div>
-    </div>
-    
-    <!-- Horizontal Instagram Feed -->
-    <div class="instagram-feed-container relative overflow-hidden">
-      <div class="instagram-scroll-track flex gap-4 animate-scroll">
-        {posts.concat(posts).map((post: any, index: number) => (
-          <div class="instagram-post flex-shrink-0 relative group cursor-pointer">
-            <a href={post.permalink} target="_blank" rel="noopener noreferrer" class="block">
-              <img 
-                src={post.media_url} 
-                alt={showCaptions ? post.caption : `Instagram post ${index + 1}`}
-                class="w-64 h-64 object-cover"
-                loading="lazy"
-              />
-              <div class="instagram-overlay absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" class="heart-icon">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-              </div>
-            </a>
-          </div>
-        ))}
+
+      <!-- Horizontal Feed -->
+      <div class="horizontal-feed">
+        <div class="feed-track">
+          {posts.concat(posts).map((post: any, index: number) => (
+            <div class="feed-post">
+              <a href={post.permalink} target="_blank" rel="noopener noreferrer" class="feed-link">
+                <img
+                  src={post.media_url}
+                  alt={showCaptions ? post.caption : `Instagram post ${index + 1}`}
+                  class="feed-image"
+                  loading="lazy"
+                />
+                <div class="feed-overlay">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                </div>
+              </a>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
-    
-    <!-- Follow Button -->
-    <div class="text-center mt-8">
-      <a
-        href="https://www.instagram.com/entice_chocolatemakers"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 px-6 py-3 font-semibold transition-all duration-200 text-white hover:transform hover:translateY(-1px)"
-        style="background-color: var(--chocolate-dark);"
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <path d="m16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-        Follow @entice_chocolatemakers
-      </a>
+
     </div>
   </div>
 </section>
 
 <style>
-  /* Social Links */
-  .social-link {
-    display: inline-flex;
+  /* Modern Minimal Design System - Adapted from ourprocess.astro */
+
+  /* Instagram Section */
+  .instagram-section {
+    min-height: 90vh;
+    background: white;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: var(--chocolate-dark);
-    color: white;
-    border-radius: 50%;
-    transition: all 0.2s ease;
-    text-decoration: none;
+    padding: 4rem 0;
   }
 
-  .social-link:hover {
-    background-color: var(--chocolate-medium);
-    transform: translateY(-2px);
+  .instagram-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
   }
 
-  /* Instagram Feed Container */
-  .instagram-feed-container {
-    height: 280px;
+  .instagram-content {
+    text-align: center;
+  }
+
+  /* Header */
+  .instagram-header {
+    margin-bottom: 6rem;
+  }
+
+  .instagram-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--chocolate-light);
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .instagram-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: var(--chocolate-dark);
+    margin: 0 0 2rem 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .instagram-handle {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--entice-golden);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+
+
+  /* Horizontal Feed */
+  .horizontal-feed {
+    margin-bottom: 4rem;
+    overflow: hidden;
     mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   }
 
-  /* Scrolling Animation */
-  .instagram-scroll-track {
+  .feed-track {
+    display: flex;
+    gap: 1.5rem;
     animation: scroll 60s linear infinite;
     width: fit-content;
   }
@@ -243,46 +251,137 @@ if (posts.length === 0) {
     }
   }
 
-  /* Instagram Post Styles */
-  .instagram-post {
-    width: 256px;
-    height: 256px;
+  .feed-post {
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    position: relative;
     overflow: hidden;
+    border-radius: 8px;
   }
 
-  .instagram-overlay {
-    backdrop-filter: blur(2px);
+  .feed-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    text-decoration: none;
   }
 
-  .heart-icon {
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  .feed-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .feed-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .feed-post:hover .feed-overlay {
+    opacity: 1;
+  }
+
+  .feed-post:hover .feed-image {
+    transform: scale(1.05);
   }
 
   /* Pause animation on hover */
-  .instagram-feed-container:hover .instagram-scroll-track {
+  .horizontal-feed:hover .feed-track {
     animation-play-state: paused;
   }
 
+
+
   /* Responsive Design */
+  @media (max-width: 1024px) {
+    .instagram-container {
+      padding: 0 1.5rem;
+    }
+  }
+
   @media (max-width: 768px) {
-    .instagram-post {
-      width: 200px;
-      height: 200px;
+    .instagram-section {
+      min-height: 80vh;
+      padding: 3rem 0;
     }
 
-    .instagram-feed-container {
-      height: 220px;
+    .instagram-container {
+      padding: 0 1.5rem;
+    }
+
+    .instagram-header {
+      margin-bottom: 4rem;
+    }
+
+    .instagram-badge {
+      font-size: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .instagram-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .instagram-handle {
+      font-size: 1.125rem;
+    }
+
+
+
+    .feed-post {
+      width: 180px;
+      height: 180px;
     }
   }
 
   @media (max-width: 480px) {
-    .instagram-post {
+    .instagram-container {
+      padding: 0 1rem;
+    }
+
+    .instagram-section {
+      min-height: 70vh;
+      padding: 2rem 0;
+    }
+
+    .instagram-header {
+      margin-bottom: 3rem;
+    }
+
+    .instagram-badge {
+      font-size: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .instagram-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .instagram-handle {
+      font-size: 1rem;
+    }
+
+
+
+    .feed-post {
       width: 160px;
       height: 160px;
     }
 
-    .instagram-feed-container {
-      height: 180px;
+    .feed-track {
+      gap: 1rem;
     }
   }
 </style>

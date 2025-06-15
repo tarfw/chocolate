@@ -165,7 +165,12 @@ import Layout from '../layouts/Layout.astro';
         <!-- Header -->
         <div class="trace-header">
           <div class="trace-badge">COMPLETE TRACEABILITY</div>
-          <h2 class="trace-title">Scan QR code on your chocolate to discover its complete journey.</h2>
+
+          <!-- QR Code Image -->
+          <div class="qr-section">
+            <img src="/qrcode.png" alt="QR Code" class="qr-code-image" />
+            <h2 class="trace-title">Scan QR Code on your chocolate to discover its complete journey.</h2>
+          </div>
         </div>
 
         <!-- Stats Grid -->
@@ -514,6 +519,18 @@ import Layout from '../layouts/Layout.astro';
     display: block;
   }
 
+  /* QR Section */
+  .qr-section {
+    text-align: center;
+  }
+
+  .qr-code-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 2rem auto;
+    display: block;
+  }
+
   .trace-title {
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 300;
@@ -613,6 +630,12 @@ import Layout from '../layouts/Layout.astro';
 
     .trace-badge {
       font-size: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .qr-code-image {
+      width: 100px;
+      height: 100px;
       margin-bottom: 1.5rem;
     }
 
@@ -834,6 +857,12 @@ import Layout from '../layouts/Layout.astro';
 
     .trace-badge {
       font-size: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .qr-code-image {
+      width: 80px;
+      height: 80px;
       margin-bottom: 1rem;
     }
 
