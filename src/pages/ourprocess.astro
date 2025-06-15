@@ -1,22 +1,33 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Button from '../components/Button.astro';
 ---
 
-<Layout 
+<Layout
   title="Our Process | Entice Chocolates"
   description="Discover our complete bean-to-bar chocolate making process - from sourcing premium cocoa beans to crafting the perfect chocolate bar with love and precision."
 >
   <!-- Hero Section -->
   <section class="hero">
+    <!-- Background Video -->
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline class="hero-bg-video">
+        <source src="/ourprocess.mp4" type="video/mp4">
+      </video>
+      <!-- Light Overlay for better text readability -->
+      <div class="light-overlay"></div>
+    </div>
+
     <div class="container">
       <div class="hero-content">
+        <div class="hero-badge">
+          <span>Our Process</span>
+        </div>
         <h1 class="hero-title">
-          From Bean<br>
-          <span class="accent">to Bar</span>
+          Bean to Bar<br>
+          Excellence
         </h1>
         <p class="hero-subtitle">
-          Made with Love in India. At Entice, chocolate isn't just a product — it's a journey. A journey that starts with a single cocoa bean and ends with a bar full of love, honesty, and rich, unforgettable flavor.
+          Traditional methods. Modern precision.
         </p>
       </div>
     </div>
@@ -26,165 +37,170 @@ import Button from '../components/Button.astro';
   <section class="process">
     <div class="container">
       <div class="process-content">
-        <div class="process-intro">
-          <h2>Our Process</h2>
-          <p>Every bar of Entice chocolate is crafted through a meticulous 8-step process, ensuring the highest quality and most authentic flavor in every bite.</p>
+        <div class="process-header">
+          <h2 class="process-title">Bean to Bar Excellence</h2>
+          <p class="process-subtitle">Every bar crafted through meticulous steps. Pure ingredients. Traditional methods.</p>
         </div>
-      
-      <div class="process-steps">
-        <div class="step">
-            <span class="step-number">01</span>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <div class="step-number">01</div>
             <div class="step-content">
               <h3>Sourcing with Purpose</h3>
               <p>We carefully select premium cocoa beans from trusted farmers who grow them sustainably. Every bean is hand-picked for its quality and unique flavor notes.</p>
-        </div>
-        </div>
-        
-        <div class="step">
-            <span class="step-number">02</span>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">02</div>
             <div class="step-content">
               <h3>Roasted to Perfection</h3>
               <p>We gently roast the beans in small batches with our unique roasting profile to unlock their natural aroma and taste.</p>
-        </div>
-        </div>
-        
-        <div class="step">
-            <span class="step-number">03</span>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">03</div>
             <div class="step-content">
               <h3>Cracked & Winnowed</h3>
               <p>Once roasted, we crack the beans and remove the outer shells. What's left are cocoa nibs — the pure heart of chocolate.</p>
-        </div>
-        </div>
-        
-        <div class="step">
-            <span class="step-number">04</span>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">04</div>
             <div class="step-content">
               <h3>Stone-Ground for Hours</h3>
               <p>The nibs are slowly ground in stone melangers for 48–72 hours. We add just a few honest ingredients — like cocoa beans, organic unrefined sugar, skim milk powder and cocoa butter.</p>
             </div>
-        </div>
-        
-        <div class="step">
-            <span class="step-number">05</span>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">05</div>
             <div class="step-content">
               <h3>Conched to Smooth Perfection</h3>
               <p>This is where flavor and texture come together. We keep mixing the chocolate until it's smooth, silky, and absolutely delightful.</p>
-        </div>
-      </div>
-      
-          <div class="step">
-            <span class="step-number">06</span>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">06</div>
             <div class="step-content">
               <h3>Tempered for Shine & Snap</h3>
               <p>We temper our chocolate the traditional way, giving it that perfect snap, glossy finish, and a melt-in-your-mouth feel.</p>
-      </div>
-    </div>
-          
-          <div class="step">
-            <span class="step-number">07</span>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">07</div>
             <div class="step-content">
               <h3>Molded & Cooled</h3>
               <p>The tempered chocolate is poured into food-grade molds and allowed to cool naturally. This sets the chocolate beautifully.</p>
+            </div>
           </div>
-        </div>
 
-          <div class="step">
-            <span class="step-number">08</span>
+          <div class="process-step">
+            <div class="step-number">08</div>
             <div class="step-content">
               <h3>Packed by Hand, with Heart</h3>
               <p>Each bar is carefully demolded, checked for perfection and packed. It's not just chocolate — it's a piece of our story.</p>
-          </div>
             </div>
           </div>
         </div>
-          </div>
+      </div>
+    </div>
   </section>
 
   <!-- Quality Section -->
   <section class="quality">
-    <div class="container">
+    <!-- Background Video -->
+    <video autoplay muted loop class="quality-video">
+      <source src="/ourprocess2.mp4" type="video/mp4">
+    </video>
+
+    <!-- Dark Overlay -->
+    <div class="quality-overlay"></div>
+
+    <div class="quality-container">
       <div class="quality-content">
-        <h2>Our Commitment to Quality</h2>
-        
-        <div class="quality-grid">
-          <div class="quality-item">
-            <h3>Premium Ingredients</h3>
-            <p>We use only the finest ingredients: real cocoa beans, pure cocoa butter, organic unrefined sugar, and skim milk powder.</p>
-      </div>
 
-          <div class="quality-item">
-            <h3>Traditional Methods</h3>
-            <p>Our stone-grinding process takes 48-72 hours, allowing the chocolate to develop its full flavor profile naturally.</p>
+        <!-- Header -->
+        <div class="quality-header">
+          <div class="quality-badge">PRECISION IN EVERY STEP</div>
+          <h2 class="quality-title">Meticulous craftsmanship ensures exceptional chocolate quality.</h2>
         </div>
 
+        <!-- Stats Grid -->
+        <div class="quality-stats">
           <div class="quality-item">
-            <h3>Handcrafted Excellence</h3>
-            <p>Every bar is handcrafted with care and attention to detail. From roasting to packaging, human hands and hearts are involved.</p>
-        </div>
-
-          <div class="quality-item">
-            <h3>Clean & Pure</h3>
-            <p>No artificial additives, no preservatives, no shortcuts. Our chocolate is clean, minimally processed, and made with ingredients you can trust.</p>
+            <div class="quality-number">145°C</div>
+            <div class="quality-label">ROASTING TEMPERATURE</div>
           </div>
-            </div>
+
+          <div class="quality-item">
+            <div class="quality-number">72 Hours</div>
+            <div class="quality-label">STONE GRINDING</div>
+          </div>
+
+          <div class="quality-item">
+            <div class="quality-number">Perfect</div>
+            <div class="quality-label">TEMPERING CURVE</div>
+          </div>
+
+          <div class="quality-item">
+            <div class="quality-number">Premium</div>
+            <div class="quality-label">QUALITY GRADE</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
   <!-- Traceability Section -->
   <section class="traceability">
-    <div class="container">
-      <div class="traceability-content">
-        <h2>Complete Traceability</h2>
-        <p>Every Entice chocolate bar tells a story. With our complete traceability system, you can trace your chocolate's journey from the exact farm where the beans were grown to the moment it reaches your hands.</p>
+    <div class="trace-container">
+      <div class="trace-content">
 
-        <div class="traceability-grid">
-          <div class="trace-item">
-            <h3>Farm Origin</h3>
-            <p>Know the exact farm, farmer, and region where your cocoa beans were grown.</p>
+        <!-- Header -->
+        <div class="trace-header">
+          <div class="trace-badge">COMPLETE TRACEABILITY</div>
+          <h2 class="trace-title">Scan QR code on your chocolate to discover its complete journey.</h2>
         </div>
 
-          <div class="trace-item">
-            <h3>Processing Timeline</h3>
-            <p>Track the complete timeline from bean processing to bar creation.</p>
-        </div>
+        <!-- Stats Grid -->
+        <div class="trace-stats">
+          <div class="stat-item">
+            <div class="stat-number">Pollachi</div>
+            <div class="stat-label">FARM ORIGIN</div>
+          </div>
 
-          <div class="trace-item">
-            <h3>Quality Verification</h3>
-            <p>Each bar undergoes rigorous quality checks with documented scores and flavor notes.</p>
-        </div>
+          <div class="stat-item">
+            <div class="stat-number">Mar 2024</div>
+            <div class="stat-label">HARVEST DATE</div>
+          </div>
 
-          <div class="trace-item">
-            <h3>Your Bar</h3>
-            <p>Your chocolate bar comes with a unique code that connects it to its complete journey.</p>
+          <div class="stat-item">
+            <div class="stat-number">EN2024</div>
+            <div class="stat-label">BATCH NUMBER</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-number">Certified</div>
+            <div class="stat-label">QUALITY STATUS</div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CTA Section -->
-  <section class="cta">
-    <div class="container">
-      <div class="cta-content">
-        <h2>Taste the Difference</h2>
-        <p>Experience the result of our meticulous bean-to-bar process</p>
-        <div class="cta-buttons">
-          <Button href="/products" variant="primary" size="sm">
-            Shop Collection
-          </Button>
-          <Button href="/ourstory" variant="outline" size="sm">
-            Our Story
-          </Button>
-        </div>
-      </div>
-    </div>
-  </section>
+
 </Layout>
 
 <style>
   /* Modern Minimal Design System */
-  
+
   /* Base Styles */
   .container {
     max-width: 1200px;
@@ -194,276 +210,509 @@ import Button from '../components/Button.astro';
 
   /* Hero Section */
   .hero {
-    min-height: 80vh;
+    min-height: 90vh;
     display: flex;
     align-items: center;
-    background: linear-gradient(to bottom, var(--entice-cream) 0%, white 100%);
-    padding: 4rem 0;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background Video */
+  .hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .hero-bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Light Overlay for better text readability on dark video */
+  .light-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 2;
+  }
+
+
+
+  /* Content Styling */
+  .container {
+    position: relative;
+    z-index: 5;
   }
 
   .hero-content {
+    text-align: center;
     max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-badge span {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--chocolate-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
 
   .hero-title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 300;
-    line-height: 1;
-    color: var(--chocolate-dark);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: white;
     margin: 0 0 2rem 0;
     letter-spacing: -0.02em;
-  }
-
-  .hero-title .accent {
-    font-weight: 500;
-    color: var(--entice-green);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
   }
 
   .hero-subtitle {
-    font-size: 1.25rem;
-    line-height: 1.6;
-    color: var(--chocolate-light);
+    font-size: 1.375rem;
+    color: rgba(255, 255, 255, 0.9);
     margin: 0;
-    font-weight: 300;
-  }
-
-  /* Process Section */
-  .process {
-    padding: 8rem 0;
-    background: white;
-  }
-
-  .process-content {
-    max-width: 900px;
-    margin: 0 auto;
-  }
-
-  .process-intro {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .process-intro h2 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
-  }
-
-  .process-intro p {
-    font-size: 1.25rem;
+    font-weight: 400;
     line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0;
-  }
-
-  .process-steps {
-    display: grid;
-    gap: 3rem;
-  }
-
-  .step {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  .step-number {
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--entice-green);
-  }
-
-  .step-content h3 {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--chocolate-dark);
-    margin: 0 0 0.5rem 0;
-  }
-
-  .step-content p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0;
-  }
-
-  /* Quality Section */
-  .quality {
-    padding: 8rem 0;
-    background: linear-gradient(to bottom, white 0%, var(--entice-cream) 100%);
-  }
-
-  .quality-content {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .quality-content h2 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    color: var(--chocolate-dark);
-    margin: 0 0 4rem 0;
-    text-align: center;
-  }
-
-  .quality-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
-  }
-
-  .quality-item h3 {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
-  }
-
-  .quality-item p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0;
-  }
-
-  /* Traceability Section */
-  .traceability {
-    padding: 8rem 0;
-    background: white;
-  }
-
-  .traceability-content {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
-
-  .traceability-content h2 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
-    text-align: center;
-  }
-
-  .traceability-content > p {
-    font-size: 1.25rem;
-    line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0 0 4rem 0;
-    text-align: center;
-    max-width: 700px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    max-width: 600px;
     margin-left: auto;
     margin-right: auto;
   }
 
-  .traceability-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 3rem;
-  }
 
-  .trace-item h3 {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
-  }
 
-  .trace-item p {
-    font-size: 1rem;
-    line-height: 1.6;
-    color: var(--chocolate-light);
-    margin: 0;
-  }
-
-  /* CTA Section */
-  .cta {
+  /* Process Section */
+  .process {
     padding: 8rem 0;
-    background: var(--entice-cream);
-    text-align: center;
+    background: var(--chocolate-dark);
+    color: white;
   }
 
-  .cta-content {
-    max-width: 600px;
+  .process-content {
+    max-width: 1000px;
     margin: 0 auto;
   }
 
-  .cta-content h2 {
+  .process-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .process-title {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: white;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .process-subtitle {
+    font-size: 1.5rem;
+    color: var(--entice-golden);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 3rem;
+  }
+
+  .process-step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--entice-golden);
+    min-width: 80px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .step-content p {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* Quality Section */
+  .quality {
+    min-height: 90vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 4rem 0;
+    overflow: hidden;
+  }
+
+  /* Background Video */
+  .quality-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  /* Dark Overlay */
+  .quality-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 2;
+  }
+
+  .quality-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+  }
+
+  .quality-content {
+    text-align: center;
+  }
+
+  /* Header */
+  .quality-header {
+    margin-bottom: 6rem;
+  }
+
+  .quality-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .quality-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    color: white;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Stats Grid */
+  .quality-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .quality-item {
+    text-align: center;
+  }
+
+  .quality-number {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .quality-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+
+  /* Traceability Section */
+  .traceability {
+    min-height: 90vh;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 4rem 0;
+  }
+
+  .trace-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+  }
+
+  .trace-content {
+    text-align: center;
+  }
+
+  /* Header */
+  .trace-header {
+    margin-bottom: 6rem;
+  }
+
+  .trace-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--chocolate-light);
+    margin-bottom: 2rem;
+    display: block;
+  }
+
+  .trace-title {
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 300;
     color: var(--chocolate-dark);
-    margin: 0 0 1rem 0;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .cta-content p {
-    font-size: 1.25rem;
-    line-height: 1.6;
+  /* Stats Grid */
+  .trace-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--chocolate-dark);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
     color: var(--chocolate-light);
-    margin: 0 0 2rem 0;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1.3;
   }
 
-  .cta-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-  }
+
+
+
+
+
 
   /* Responsive Design */
   @media (max-width: 1024px) {
     .container {
       padding: 0 1.5rem;
     }
-
-    .quality-grid,
-    .traceability-grid {
-      gap: 2rem;
-    }
   }
 
   @media (max-width: 768px) {
     .hero {
-      min-height: 60vh;
-      padding: 3rem 0;
+      min-height: 70vh;
+      padding: 4rem 0;
     }
 
     .hero-title {
       font-size: clamp(2.5rem, 7vw, 4rem);
     }
 
+    .hero-subtitle {
+      font-size: 1.125rem;
+    }
+
+    .hero-badge {
+      padding: 0.6rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge span {
+      font-size: 0.8rem;
+    }
+
     .process,
-    .quality,
-    .traceability,
-    .cta {
+    .traceability {
       padding: 4rem 0;
     }
 
-    .process-intro h2,
-    .quality-content h2,
-    .traceability-content h2,
-    .cta-content h2 {
+    .traceability {
+      min-height: 80vh;
+      padding: 3rem 0;
+    }
+
+    .trace-container {
+      padding: 0 1.5rem;
+    }
+
+    .trace-header {
+      margin-bottom: 4rem;
+    }
+
+    .trace-badge {
+      font-size: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .trace-title {
       font-size: clamp(2rem, 5vw, 3rem);
     }
 
-    .quality-grid,
-    .traceability-grid {
-      grid-template-columns: 1fr;
+    .trace-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem 2rem;
     }
 
-    .step {
-      grid-template-columns: 1fr;
-      gap: 1rem;
+    .stat-number {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 0.75rem;
     }
 
-    .step-number {
+    .stat-label {
+      font-size: 0.7rem;
+    }
+
+    .data-separator {
+      margin: 2.5rem 0;
+    }
+
+    .quality {
+      min-height: 80vh;
+      padding: 3rem 0;
+    }
+
+    .quality-container {
+      padding: 0 1.5rem;
+    }
+
+    .quality-header {
+      margin-bottom: 4rem;
+    }
+
+    .quality-badge {
+      font-size: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quality-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .quality-stats {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem 2rem;
+    }
+
+    .quality-number {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .quality-label {
+      font-size: 0.7rem;
+    }
+
+    .process-title {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+    }
+
+    .process-subtitle {
       font-size: 1.25rem;
     }
 
-    .cta-buttons {
-      flex-direction: column;
-      align-items: center;
+    .process-header {
+      margin-bottom: 3rem;
     }
+
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .process-step {
+      gap: 1.5rem;
+    }
+
+    .step-number {
+      font-size: 2rem;
+      min-width: 60px;
+    }
+
+    .step-content h3 {
+      font-size: 1.5rem;
+    }
+
+    .step-content p {
+      font-size: 1rem;
+    }
+
+
+
+
+
+
   }
 
   @media (max-width: 480px) {
@@ -472,127 +721,144 @@ import Button from '../components/Button.astro';
     }
 
     .hero {
-      min-height: 50vh;
-      padding: 2rem 0;
+      min-height: 60vh;
+      padding: 3rem 0;
+    }
+
+    .hero-badge {
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge span {
+      font-size: 0.75rem;
     }
 
     .hero-title {
       font-size: clamp(2rem, 6vw, 3rem);
+      margin-bottom: 1.5rem;
     }
 
     .hero-subtitle {
       font-size: 1rem;
     }
 
-    .process,
-    .quality,
-    .traceability,
-    .cta {
-      padding: 3rem 0;
+    .process-title {
+      font-size: clamp(2rem, 5vw, 2.75rem);
     }
 
-    .process-intro h2,
-    .quality-content h2,
-    .traceability-content h2,
-    .cta-content h2 {
-      font-size: clamp(1.75rem, 5vw, 2.5rem);
-    }
-
-    .process-intro p,
-    .traceability-content > p {
-      font-size: 1rem;
-    }
-
-    .step-content h3,
-    .quality-item h3,
-    .trace-item h3 {
+    .process-subtitle {
       font-size: 1.125rem;
     }
 
-    .step-content p,
-    .quality-item p,
-    .trace-item p {
-      font-size: 0.875rem;
+    .process-header {
+      margin-bottom: 2.5rem;
     }
+
+    .process-steps {
+      gap: 2.5rem;
+    }
+
+    .process-step {
+      gap: 1rem;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .quality {
+      min-height: 70vh;
+      padding: 2rem 0;
+    }
+
+    .quality-header {
+      margin-bottom: 3rem;
+    }
+
+    .quality-badge {
+      font-size: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .quality-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .quality-stats {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .quality-number {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .quality-label {
+      font-size: 0.65rem;
+    }
+
+    .step-number {
+      font-size: 1.75rem;
+      min-width: auto;
+      align-self: center;
+    }
+
+    .step-content h3 {
+      font-size: 1.25rem;
+    }
+
+    .step-content p {
+      font-size: 0.95rem;
+    }
+
+    .traceability {
+      padding: 4rem 0;
+    }
+
+    .trace-container {
+      padding: 0 1rem;
+    }
+
+    .trace-layout {
+      gap: 3rem;
+    }
+
+    .traceability {
+      min-height: 70vh;
+      padding: 2rem 0;
+    }
+
+    .trace-header {
+      margin-bottom: 3rem;
+    }
+
+    .trace-badge {
+      font-size: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .trace-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+    }
+
+    .trace-stats {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .stat-number {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+    }
+
+
+
+
   }
 </style>
 
-<script>
-  // Traceability demo functionality
-  document.addEventListener('DOMContentLoaded', function() {
-    const traceButton = document.querySelector('.trace-button');
-    const traceInput = document.querySelector('.trace-input');
-    const traceResult = document.querySelector('.trace-result');
 
-    if (traceButton && traceInput && traceResult) {
-      // Initially hide the result
-      traceResult.style.display = 'none';
-
-      traceButton.addEventListener('click', function() {
-        const code = traceInput.value.trim();
-
-        if (code) {
-          // Show loading state
-          traceButton.textContent = 'Tracing...';
-          traceButton.disabled = true;
-
-          // Simulate API call delay
-          setTimeout(() => {
-            // Show result with animation
-            traceResult.style.display = 'block';
-            traceResult.style.opacity = '0';
-            traceResult.style.transform = 'translateY(20px)';
-
-            // Animate in
-            setTimeout(() => {
-              traceResult.style.transition = 'all 0.5s ease';
-              traceResult.style.opacity = '1';
-              traceResult.style.transform = 'translateY(0)';
-            }, 50);
-
-            // Reset button
-            traceButton.textContent = 'Trace Journey';
-            traceButton.disabled = false;
-          }, 1500);
-        }
-      });
-
-      // Allow Enter key to trigger trace
-      traceInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-          traceButton.click();
-        }
-      });
-    }
-
-    // Add progressive animation to timeline items
-    const timelineItems = document.querySelectorAll('.timeline-item');
-
-    // Intersection Observer for scroll animations
-    const observerOptions = {
-      threshold: 0.3,
-      rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-        }
-      });
-    }, observerOptions);
-
-    timelineItems.forEach((item) => {
-      // Pause animations initially
-      item.style.animationPlayState = 'paused';
-      observer.observe(item);
-
-      // Add click interaction
-      item.addEventListener('click', function() {
-        // Highlight the clicked item
-        timelineItems.forEach(i => i.classList.remove('active'));
-        this.classList.add('active');
-      });
-    });
-  });
-</script>

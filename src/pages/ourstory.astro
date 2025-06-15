@@ -10,11 +10,9 @@ import Layout from '../layouts/Layout.astro';
   <section class="hero">
     <!-- Background Image -->
     <div class="hero-bg">
-      <img src="/ourstory1.jpg" alt="" class="hero-bg-image" />
-      <!-- Dark Overlay -->
+      <img src="/ourstory1.png" alt="" class="hero-bg-image" />
+      <!-- Dark Overlay for content visibility -->
       <div class="dark-overlay"></div>
-      <!-- Grain Effect -->
-      <div class="grain-overlay"></div>
     </div>
 
     <div class="container">
@@ -99,10 +97,8 @@ import Layout from '../layouts/Layout.astro';
     <!-- Background Image -->
     <div class="philosophy-bg">
       <img src="/ourstory2.png" alt="" class="philosophy-bg-image" />
-      <!-- Dark Overlay -->
+      <!-- Dark Overlay for content visibility -->
       <div class="philosophy-dark-overlay"></div>
-      <!-- Grain Effect -->
-      <div class="philosophy-grain-overlay"></div>
     </div>
 
     <div class="container">
@@ -198,66 +194,25 @@ import Layout from '../layouts/Layout.astro';
     object-position: center;
   }
 
-  /* Dark Overlay to make image darker */
+  /* Dark Overlay for content visibility */
   .dark-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.3);
     z-index: 2;
   }
 
-  /* Colored Film Grain Effect */
-  .grain-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(circle at 20% 20%, rgba(244, 208, 63, 0.4) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 80% 20%, rgba(39, 174, 96, 0.3) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.35) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 40% 40%, rgba(244, 208, 63, 0.2) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 60% 60%, rgba(39, 174, 96, 0.25) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 30% 70%, rgba(139, 69, 19, 0.3) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 70% 30%, rgba(255, 255, 255, 0.2) 0.5px, transparent 0.5px);
-    background-size: 4px 4px, 6px 6px, 5px 5px, 7px 7px, 3px 3px, 8px 8px, 4px 4px, 5px 5px;
-    background-position: 0 0, 2px 2px, 1px 3px, 3px 1px, 4px 0px, 1px 4px, 2px 1px, 0px 2px;
-    opacity: 0.8;
-    mix-blend-mode: multiply;
-    animation: grain-animation 0.1s steps(20) infinite;
-    z-index: 3;
-  }
 
-  .grain-overlay::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(circle at 25% 25%, rgba(244, 208, 63, 0.15) 1px, transparent 1px),
-      radial-gradient(circle at 75% 25%, rgba(39, 174, 96, 0.12) 1px, transparent 1px),
-      radial-gradient(circle at 25% 75%, rgba(139, 69, 19, 0.18) 1px, transparent 1px),
-      radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-      radial-gradient(circle at 50% 50%, rgba(244, 208, 63, 0.08) 1px, transparent 1px),
-      radial-gradient(circle at 10% 90%, rgba(39, 174, 96, 0.1) 1px, transparent 1px),
-      radial-gradient(circle at 90% 10%, rgba(139, 69, 19, 0.12) 1px, transparent 1px);
-    background-size: 2px 2px, 3px 3px, 4px 4px, 5px 5px, 6px 6px, 3px 3px, 4px 4px;
-    background-position: 1px 1px, 0px 3px, 3px 0px, 2px 2px, 4px 4px, 1px 0px, 0px 1px;
-    opacity: 0.6;
-    mix-blend-mode: overlay;
-  }
+
+
 
   /* Content Styling */
   .container {
     position: relative;
-    z-index: 5;
+    z-index: 3;
   }
 
   .hero-content {
@@ -336,20 +291,7 @@ import Layout from '../layouts/Layout.astro';
     text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
   }
 
-  /* Film Grain Animation */
-  @keyframes grain-animation {
-    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-    10% { transform: translate(-0.5px, -0.5px) rotate(1deg); opacity: 0.9; }
-    20% { transform: translate(0.5px, -0.5px) rotate(-1deg); opacity: 1; }
-    30% { transform: translate(-0.5px, 0.5px) rotate(0.5deg); opacity: 0.95; }
-    40% { transform: translate(0.5px, 0.5px) rotate(-0.5deg); opacity: 1; }
-    50% { transform: translate(-0.5px, 0) rotate(1deg); opacity: 0.9; }
-    60% { transform: translate(0.5px, 0) rotate(-1deg); opacity: 1; }
-    70% { transform: translate(0, -0.5px) rotate(0.5deg); opacity: 0.95; }
-    80% { transform: translate(0, 0.5px) rotate(-0.5deg); opacity: 1; }
-    90% { transform: translate(-0.5px, -0.5px) rotate(1deg); opacity: 0.9; }
-    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  }
+
 
   /* Story Section */
   .story {
@@ -449,67 +391,27 @@ import Layout from '../layouts/Layout.astro';
     object-position: center;
   }
 
-  /* Philosophy Dark Overlay to make image darker */
+  /* Philosophy Dark Overlay for content visibility */
   .philosophy-dark-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.3);
     z-index: 2;
   }
 
-  /* Colored Philosophy Film Grain Effect */
-  .philosophy-grain-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(circle at 30% 30%, rgba(244, 208, 63, 0.35) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 70% 30%, rgba(39, 174, 96, 0.28) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 30% 70%, rgba(139, 69, 19, 0.32) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.22) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 50% 20%, rgba(244, 208, 63, 0.18) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 20% 50%, rgba(39, 174, 96, 0.22) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 80% 50%, rgba(139, 69, 19, 0.25) 0.5px, transparent 0.5px),
-      radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.18) 0.5px, transparent 0.5px);
-    background-size: 5px 5px, 7px 7px, 6px 6px, 8px 8px, 4px 4px, 9px 9px, 5px 5px, 6px 6px;
-    background-position: 1px 1px, 3px 3px, 0px 2px, 2px 0px, 4px 1px, 1px 4px, 3px 2px, 2px 3px;
-    opacity: 0.75;
-    mix-blend-mode: multiply;
-    animation: philosophy-grain-animation 0.12s steps(18) infinite;
-    z-index: 3;
-  }
 
-  .philosophy-grain-overlay::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      radial-gradient(circle at 15% 15%, rgba(244, 208, 63, 0.12) 1px, transparent 1px),
-      radial-gradient(circle at 85% 15%, rgba(39, 174, 96, 0.1) 1px, transparent 1px),
-      radial-gradient(circle at 15% 85%, rgba(139, 69, 19, 0.15) 1px, transparent 1px),
-      radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-      radial-gradient(circle at 45% 45%, rgba(244, 208, 63, 0.06) 1px, transparent 1px),
-      radial-gradient(circle at 55% 55%, rgba(39, 174, 96, 0.08) 1px, transparent 1px);
-    background-size: 3px 3px, 4px 4px, 5px 5px, 6px 6px, 7px 7px, 8px 8px;
-    background-position: 0px 0px, 2px 1px, 1px 2px, 3px 3px, 4px 0px, 0px 4px;
-    opacity: 0.55;
-    mix-blend-mode: overlay;
-  }
+
+
 
   .philosophy-content {
     text-align: center;
     max-width: 900px;
     margin: 0 auto;
     position: relative;
-    z-index: 5;
+    z-index: 3;
   }
 
   .philosophy-badge {
@@ -586,18 +488,7 @@ import Layout from '../layouts/Layout.astro';
 
 
 
-  /* Philosophy Film Grain Animation */
-  @keyframes philosophy-grain-animation {
-    0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-    12.5% { transform: translate(-0.3px, 0) rotate(0.5deg); opacity: 0.95; }
-    25% { transform: translate(0, -0.3px) rotate(-0.5deg); opacity: 1; }
-    37.5% { transform: translate(0.3px, 0) rotate(0.3deg); opacity: 0.9; }
-    50% { transform: translate(0, 0.3px) rotate(-0.3deg); opacity: 1; }
-    62.5% { transform: translate(-0.3px, -0.3px) rotate(0.5deg); opacity: 0.95; }
-    75% { transform: translate(0.3px, 0.3px) rotate(-0.5deg); opacity: 1; }
-    87.5% { transform: translate(-0.3px, 0.3px) rotate(0.3deg); opacity: 0.9; }
-    100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
-  }
+
 
   /* Experience Entice Section */
   .experience-section {
@@ -774,16 +665,7 @@ import Layout from '../layouts/Layout.astro';
       font-size: 0.8rem;
     }
 
-    .grain-overlay {
-      background-size: 2px 2px, 4px 4px, 5px 5px;
-      animation-duration: 0.15s;
-      opacity: 0.7;
-    }
 
-    .grain-overlay::before {
-      background-size: 3px 3px, 5px 5px, 6px 6px, 4px 4px, 5px 5px, 7px 7px;
-      opacity: 0.3;
-    }
 
     .story,
     .philosophy,
@@ -879,16 +761,7 @@ import Layout from '../layouts/Layout.astro';
       font-size: 1.25rem;
     }
 
-    .philosophy-grain-overlay {
-      background-size: 3px 3px, 5px 5px, 6px 6px;
-      animation-duration: 0.25s;
-      opacity: 0.65;
-    }
 
-    .philosophy-grain-overlay::before {
-      background-size: 4px 4px, 6px 6px, 5px 5px, 7px 7px, 8px 8px;
-      opacity: 0.25;
-    }
 
     .experience-title {
       font-size: clamp(2rem, 5vw, 3rem);
@@ -1063,16 +936,7 @@ import Layout from '../layouts/Layout.astro';
       font-size: 1.125rem;
     }
 
-    .philosophy-grain-overlay {
-      background-size: 2px 2px, 4px 4px, 5px 5px;
-      animation-duration: 0.2s;
-      opacity: 0.6;
-    }
 
-    .philosophy-grain-overlay::before {
-      background-size: 3px 3px, 5px 5px, 4px 4px, 6px 6px, 7px 7px;
-      opacity: 0.2;
-    }
   }
 </style>
 
