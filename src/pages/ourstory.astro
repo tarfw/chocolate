@@ -11,8 +11,8 @@ import Layout from '../layouts/Layout.astro';
     <!-- Background Image -->
     <div class="hero-bg">
       <img src="/ourstory1.png" alt="" class="hero-bg-image" />
-      <!-- Dark Overlay for content visibility -->
-      <div class="dark-overlay"></div>
+      <!-- Light Overlay for better text readability -->
+      <div class="light-overlay"></div>
     </div>
 
     <div class="container">
@@ -21,27 +21,12 @@ import Layout from '../layouts/Layout.astro';
           <span>Our Story</span>
         </div>
         <h1 class="hero-title">
-          The journey to create<br>
-          exceptional chocolate
+          Journey to<br>
+          Excellence
         </h1>
         <p class="hero-subtitle">
-          From food technologists to passionate chocolate makers,<br>
-          discover how we're crafting excellence one bar at a time
+          From food technologists to passionate chocolate makers.
         </p>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <span class="stat-number">3</span>
-            <span class="stat-label">Sourcing Regions</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">48-72h</span>
-            <span class="stat-label">Stone Grinding</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-number">100%</span>
-            <span class="stat-label">Bean to Bar</span>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -194,14 +179,14 @@ import Layout from '../layouts/Layout.astro';
     object-position: center;
   }
 
-  /* Dark Overlay for content visibility */
-  .dark-overlay {
+  /* Light Overlay for better text readability */
+  .light-overlay {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.4);
     z-index: 2;
   }
 
@@ -212,22 +197,24 @@ import Layout from '../layouts/Layout.astro';
   /* Content Styling */
   .container {
     position: relative;
-    z-index: 3;
+    z-index: 5;
   }
 
   .hero-content {
     text-align: center;
-    max-width: 900px;
+    max-width: 800px;
     margin: 0 auto;
   }
 
   .hero-badge {
     display: inline-flex;
     align-items: center;
-    padding: 0.5rem 1.25rem;
-    background: var(--entice-golden);
-    border-radius: 4px;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50px;
     margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
   }
 
   .hero-badge span {
@@ -235,61 +222,33 @@ import Layout from '../layouts/Layout.astro';
     font-weight: 600;
     color: var(--chocolate-dark);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
   }
 
   .hero-title {
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 600;
-    line-height: 1.1;
-    color: var(--entice-cream);
-    margin: 0 0 2rem 0;
-    letter-spacing: -0.02em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-  }
-
-  .hero-subtitle {
-    font-size: 1.25rem;
-    color: rgba(254, 247, 224, 0.85);
-    margin: 0 0 3rem 0;
-    font-weight: 400;
-    line-height: 1.6;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    margin-bottom: 3rem;
-  }
-
-  .hero-stats {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    margin-top: 3rem;
-  }
-
-  .stat-item {
+    line-height: 1.2;
+    color: white;
+    margin: 0 0 1.5rem 0;
+    letter-spacing: -0.01em;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
     text-align: center;
   }
 
-  .stat-number {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--entice-golden);
-    margin-bottom: 0.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+  .hero-subtitle {
+    font-size: 1.375rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.6;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .stat-label {
-    display: block;
-    font-size: 0.875rem;
-    color: rgba(254, 247, 224, 0.8);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  }
+
 
 
 
@@ -644,24 +603,19 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .hero-title {
-      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-size: clamp(2rem, 6vw, 3rem);
     }
 
     .hero-subtitle {
       font-size: 1.125rem;
-      margin-bottom: 2.5rem;
     }
 
-    .hero-stats {
-      gap: 2rem;
-      flex-wrap: wrap;
+    .hero-badge {
+      padding: 0.6rem 1.25rem;
+      margin-bottom: 1.5rem;
     }
 
-    .stat-number {
-      font-size: 1.75rem;
-    }
-
-    .stat-label {
+    .hero-badge span {
       font-size: 0.8rem;
     }
 
@@ -800,35 +754,21 @@ import Layout from '../layouts/Layout.astro';
     }
 
     .hero-badge {
-      padding: 0.4rem 1rem;
+      padding: 0.5rem 1rem;
       margin-bottom: 1.5rem;
     }
 
     .hero-badge span {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
     }
 
     .hero-title {
-      font-size: clamp(2rem, 6vw, 3rem);
-      margin-bottom: 1.5rem;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      margin-bottom: 1.25rem;
     }
 
     .hero-subtitle {
       font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .hero-stats {
-      gap: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .stat-number {
-      font-size: 1.5rem;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
     }
 
     .grain-overlay {

@@ -1,0 +1,437 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Delivery Information | Entice Chocolates"
+  description="Learn about our delivery options, shipping policies, and delivery zones for Entice Chocolates premium handcrafted chocolates."
+>
+  <div class="page-container">
+    <!-- Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Delivery Information</h1>
+        <p class="page-subtitle">Fast, secure delivery across India</p>
+      </div>
+    </section>
+
+    <!-- Delivery Options -->
+    <section class="content-section">
+      <div class="container">
+        <h2 class="section-title">Delivery Options</h2>
+
+        <div class="options-grid">
+          <div class="option-card">
+            <h3 class="option-title">Standard Delivery</h3>
+            <div class="option-details">
+              <div class="detail-row">
+                <span>Delivery Time</span>
+                <span>5-7 business days</span>
+              </div>
+              <div class="detail-row">
+                <span>Cost</span>
+                <span>₹99</span>
+              </div>
+              <div class="detail-row">
+                <span>Free shipping</span>
+                <span>Orders above ₹999</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-card featured">
+            <div class="featured-badge">Most Popular</div>
+            <h3 class="option-title">Express Delivery</h3>
+            <div class="option-details">
+              <div class="detail-row">
+                <span>Delivery Time</span>
+                <span>2-3 business days</span>
+              </div>
+              <div class="detail-row">
+                <span>Cost</span>
+                <span>₹199</span>
+              </div>
+              <div class="detail-row">
+                <span>Free shipping</span>
+                <span>Orders above ₹1,999</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-card">
+            <h3 class="option-title">Local Pickup</h3>
+            <div class="option-details">
+              <div class="detail-row">
+                <span>Availability</span>
+                <span>Same day</span>
+              </div>
+              <div class="detail-row">
+                <span>Cost</span>
+                <span>Free</span>
+              </div>
+              <div class="detail-row">
+                <span>Hours</span>
+                <span>Mon-Sat 9AM-6PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Zones -->
+    <section class="content-section">
+      <div class="container">
+        <h2 class="section-title">Delivery Zones</h2>
+
+        <div class="zones-grid">
+          <div class="zone-card">
+            <h3 class="zone-title">Zone 1 - South India</h3>
+            <p class="zone-description">Tamil Nadu, Kerala, Karnataka, Andhra Pradesh, Telangana</p>
+            <div class="zone-details">
+              <div class="detail-row">
+                <span>Standard</span>
+                <span>3-5 days</span>
+              </div>
+              <div class="detail-row">
+                <span>Express</span>
+                <span>1-2 days</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-card">
+            <h3 class="zone-title">Zone 2 - West & North India</h3>
+            <p class="zone-description">Maharashtra, Gujarat, Rajasthan, Delhi, Punjab, Haryana</p>
+            <div class="zone-details">
+              <div class="detail-row">
+                <span>Standard</span>
+                <span>5-7 days</span>
+              </div>
+              <div class="detail-row">
+                <span>Express</span>
+                <span>2-3 days</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-card">
+            <h3 class="zone-title">Zone 3 - East & Northeast India</h3>
+            <p class="zone-description">West Bengal, Odisha, Assam, Other Northeast States</p>
+            <div class="zone-details">
+              <div class="detail-row">
+                <span>Standard</span>
+                <span>6-8 days</span>
+              </div>
+              <div class="detail-row">
+                <span>Express</span>
+                <span>3-4 days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shipping Policies -->
+    <section class="content-section">
+      <div class="container">
+        <h2 class="section-title">Shipping Policies</h2>
+
+        <div class="policies-list">
+          <div class="policy-item">
+            <h3 class="policy-title">Temperature Control</h3>
+            <p class="policy-description">All chocolates are shipped in temperature-controlled packaging to maintain quality and prevent melting during transit.</p>
+          </div>
+
+          <div class="policy-item">
+            <h3 class="policy-title">Secure Packaging</h3>
+            <p class="policy-description">Each order is carefully packed with protective materials to ensure your chocolates arrive in perfect condition.</p>
+          </div>
+
+          <div class="policy-item">
+            <h3 class="policy-title">Order Processing</h3>
+            <p class="policy-description">Orders placed before 2 PM are processed the same day. Weekend orders are processed on the next business day.</p>
+          </div>
+
+          <div class="policy-item">
+            <h3 class="policy-title">Delivery Guarantee</h3>
+            <p class="policy-description">If your order doesn't arrive within the promised timeframe, we'll provide a full refund or replacement at no extra cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <h2 class="contact-title">Need Help?</h2>
+          <p class="contact-description">Contact us for any delivery questions or concerns.</p>
+          <div class="contact-actions">
+            <a href="/contact" class="contact-btn">Contact Us</a>
+            <a href="tel:+919876543210" class="contact-btn">Call: +91 98765 43210</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* Base Styles */
+  .page-container {
+    background: white;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: #6b5b4f;
+    margin: 0;
+  }
+
+  /* Content Sections */
+  .content-section {
+    padding: 4rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .content-section:last-child {
+    border-bottom: none;
+  }
+
+  .section-title {
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 2rem 0;
+    text-align: center;
+  }
+
+  /* Options Grid */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .option-card {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .option-card.featured {
+    border-color: #2c1810;
+    background: #fafafa;
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -0.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2c1810;
+    color: white;
+    padding: 0.25rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .option-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1.5rem 0;
+  }
+
+  .option-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-row span:first-child {
+    color: #6b5b4f;
+    font-size: 0.875rem;
+  }
+
+  .detail-row span:last-child {
+    color: #2c1810;
+    font-weight: 500;
+  }
+
+  /* Zones Grid */
+  .zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .zone-card {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .zone-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .zone-description {
+    color: #6b5b4f;
+    margin: 0 0 1.5rem 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .zone-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Policies List */
+  .policies-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .policy-item {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    padding: 2rem;
+  }
+
+  .policy-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .policy-description {
+    color: #6b5b4f;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 4rem 0;
+    background: #fafafa;
+  }
+
+  .contact-card {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .contact-description {
+    color: #6b5b4f;
+    margin: 0 0 2rem 0;
+    line-height: 1.6;
+  }
+
+  .contact-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .contact-btn {
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #2c1810;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    color: #2c1810;
+    background: white;
+    transition: all 0.2s ease;
+  }
+
+  .contact-btn:hover {
+    background: #2c1810;
+    color: white;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .options-grid,
+    .zones-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-header {
+      padding: 6rem 0 3rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .option-card,
+    .zone-card,
+    .policy-item {
+      padding: 1.5rem;
+    }
+  }
+</style>

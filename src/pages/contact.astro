@@ -1,0 +1,305 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Contact Us | Entice Chocolates"
+  description="Get in touch with Entice Chocolates. We're here to help with your questions about our premium handcrafted chocolates."
+>
+  <div class="page-container">
+    <!-- Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">Get in touch with any questions about our chocolates</p>
+      </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-section">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- Contact Form -->
+          <div class="form-container">
+            <h2 class="section-title">Send Message</h2>
+
+            <form class="contact-form" action="#" method="POST">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="firstName" class="form-label">First Name</label>
+                  <input type="text" id="firstName" name="firstName" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" id="lastName" name="lastName" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" name="email" class="form-input" required>
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject</label>
+                <select id="subject" name="subject" class="form-input" required>
+                  <option value="">Select topic</option>
+                  <option value="product">Product Inquiry</option>
+                  <option value="order">Order Support</option>
+                  <option value="wholesale">Wholesale</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" name="message" rows="4" class="form-input" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="info-container">
+            <h2 class="section-title">Contact Information</h2>
+
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">hello@enticechocolates.com</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">Phone</div>
+                <div class="info-value">+91 98765 43210</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">Location</div>
+                <div class="info-value">South India</div>
+              </div>
+            </div>
+
+            <div class="hours-section">
+              <h3 class="subsection-title">Business Hours</h3>
+              <div class="hours-list">
+                <div class="hours-item">
+                  <span>Monday - Friday</span>
+                  <span>9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Saturday</span>
+                  <span>10:00 AM - 4:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Sunday</span>
+                  <span>Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* Base Styles */
+  .page-container {
+    background: white;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: #6b5b4f;
+    margin: 0;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 4rem 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 2rem 0;
+  }
+
+  /* Form Styles */
+  .form-container {
+    padding: 2rem;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 500;
+    color: #2c1810;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    font-size: 1rem;
+    color: #2c1810;
+    background: white;
+    transition: border-color 0.2s ease;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: #2c1810;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 0.875rem;
+    background: #2c1810;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .submit-btn:hover {
+    background: #1a0f0a;
+  }
+
+  /* Info Styles */
+  .info-container {
+    padding: 2rem;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+  }
+
+  .info-list {
+    margin-bottom: 2rem;
+  }
+
+  .info-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .info-item:last-child {
+    border-bottom: none;
+  }
+
+  .info-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #6b5b4f;
+    margin-bottom: 0.25rem;
+  }
+
+  .info-value {
+    color: #2c1810;
+    font-weight: 500;
+  }
+
+  .subsection-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hours-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    color: #2c1810;
+  }
+
+  .hours-item span:first-child {
+    font-weight: 500;
+  }
+
+  .hours-item span:last-child {
+    color: #6b5b4f;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .page-header {
+      padding: 6rem 0 3rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .form-container,
+    .info-container {
+      padding: 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,249 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Terms & Conditions | Entice Chocolates"
+  description="Terms and conditions for using Entice Chocolates website and services. Read our user agreements and policies."
+>
+  <div class="page-container">
+    <!-- Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Terms & Conditions</h1>
+        <p class="page-subtitle">Last updated: {new Date().toLocaleDateString()}</p>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="content-section">
+      <div class="container">
+        <div class="content-wrapper">
+
+          <h2 class="section-title">Agreement to Terms</h2>
+          <p class="section-text">
+            By accessing and using the Entice Chocolates website and services, you accept and agree to be
+            bound by the terms and provision of this agreement.
+          </p>
+
+          <h2 class="section-title">Use License</h2>
+          <p class="section-text">
+            Permission is granted to temporarily download one copy of the materials on Entice Chocolates'
+            website for personal, non-commercial transitory viewing only.
+          </p>
+
+          <h2 class="section-title">Product Information & Orders</h2>
+          <div class="subsection">
+            <h3 class="subsection-title">Product Descriptions</h3>
+            <p class="section-text">
+              We strive to provide accurate product descriptions, images, and pricing. However, we do not
+              warrant that product descriptions or other content is accurate, complete, reliable, current, or error-free.
+            </p>
+
+            <h3 class="subsection-title">Order Acceptance</h3>
+            <p class="section-text">
+              All orders are subject to acceptance and availability. We reserve the right to refuse or cancel
+              any order for any reason.
+            </p>
+
+            <h3 class="subsection-title">Pricing & Payment</h3>
+            <ul class="terms-list">
+              <li>All prices are listed in Indian Rupees (INR) and include applicable taxes</li>
+              <li>Prices are subject to change without notice</li>
+              <li>Payment must be received before order processing</li>
+              <li>We accept major credit cards, debit cards, and digital payment methods</li>
+            </ul>
+          </div>
+
+          <h2 class="section-title">Shipping & Delivery</h2>
+          <div class="subsection">
+            <h3 class="subsection-title">Delivery Terms</h3>
+            <ul class="terms-list">
+              <li>Delivery times are estimates and not guaranteed</li>
+              <li>Risk of loss and title pass to you upon delivery to the carrier</li>
+              <li>We are not responsible for delays caused by shipping carriers</li>
+              <li>Additional charges may apply for remote or difficult-to-reach locations</li>
+            </ul>
+
+            <h3 class="subsection-title">Product Care</h3>
+            <p class="section-text">
+              Chocolates are perishable items sensitive to temperature and humidity. While we use appropriate
+              packaging, we cannot guarantee product condition if packages are left unattended or exposed to
+              extreme temperatures after delivery.
+            </p>
+          </div>
+
+          <h2 class="section-title">Returns & Refunds</h2>
+          <div class="subsection">
+            <h3 class="subsection-title">Return Policy</h3>
+            <p class="section-text">
+              Due to the perishable nature of our products, we generally do not accept returns. However,
+              if you receive damaged or defective products, please contact us within 48 hours of delivery.
+            </p>
+
+            <h3 class="subsection-title">Refund Conditions</h3>
+            <ul class="terms-list">
+              <li>Refunds are processed for damaged or defective products only</li>
+              <li>Photo evidence of damage may be required</li>
+              <li>Refunds are processed within 7-10 business days</li>
+              <li>Original shipping charges are non-refundable unless the error was ours</li>
+            </ul>
+          </div>
+
+          <h2 class="section-title">Privacy & Data Protection</h2>
+          <p class="section-text">
+            Your privacy is important to us. Our Privacy Policy explains how we collect, use, and protect
+            your information when you use our service.
+          </p>
+
+          <h2 class="section-title">Limitation of Liability</h2>
+          <p class="section-text">
+            In no event shall Entice Chocolates or its suppliers be liable for any damages arising out of
+            the use or inability to use the materials on our website.
+          </p>
+
+          <h2 class="section-title">Governing Law</h2>
+          <p class="section-text">
+            These terms and conditions are governed by and construed in accordance with the laws of India.
+          </p>
+
+          <h2 class="section-title">Contact Information</h2>
+          <p class="section-text">
+            If you have any questions about these Terms & Conditions, please contact us:
+          </p>
+          <div class="contact-info">
+            <p>
+              <strong>Email:</strong> legal@enticechocolates.com<br>
+              <strong>Phone:</strong> +91 98765 43210<br>
+              <strong>Address:</strong> Entice Chocolates, South India
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* Base Styles */
+  .page-container {
+    background: white;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+    color: #6b5b4f;
+    margin: 0;
+  }
+
+  /* Content Section */
+  .content-section {
+    padding: 4rem 0;
+  }
+
+  .content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 3rem 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .section-title:first-child {
+    margin-top: 0;
+  }
+
+  .subsection-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 2rem 0 1rem 0;
+  }
+
+  .section-text {
+    color: #6b5b4f;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .subsection {
+    margin-bottom: 2rem;
+  }
+
+  .terms-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .terms-list li {
+    color: #6b5b4f;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-info {
+    background: #fafafa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    margin-top: 1rem;
+  }
+
+  .contact-info p {
+    color: #2c1810;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 6rem 0 3rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .content-wrapper {
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+    }
+
+    .contact-info {
+      padding: 1rem;
+    }
+  }
+</style>

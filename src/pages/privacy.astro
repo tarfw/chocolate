@@ -2,97 +2,89 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout 
+<Layout
   title="Privacy Policy | Entice Chocolates"
   description="Privacy policy for Entice Chocolates - Learn how we protect your data and use cookies."
 >
-  <div class="min-h-screen" style="background-color: var(--entice-cream);">
-    <!-- Hero Section -->
-    <section class="pt-20 pb-12">
-      <div class="container-custom">
-        <div class="max-w-4xl mx-auto">
-          <h1 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--chocolate-dark);">
-            Privacy Policy
-          </h1>
-          <p class="text-lg" style="color: var(--chocolate-light);">
-            Last updated: {new Date().toLocaleDateString()}
-          </p>
-        </div>
+  <div class="page-container">
+    <!-- Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="page-subtitle">Last updated: {new Date().toLocaleDateString()}</p>
       </div>
     </section>
 
-    <!-- Content Section -->
-    <section class="pb-20">
-      <div class="container-custom">
-        <div class="max-w-4xl mx-auto prose prose-lg">
-          <div class="bg-white rounded-lg p-8 shadow-sm">
-            
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Information We Collect</h2>
-            <p class="mb-6" style="color: var(--chocolate-dark);">
-              We collect information you provide directly to us, such as when you create an account, 
-              make a purchase, or contact us for support.
+    <!-- Content -->
+    <section class="content-section">
+      <div class="container">
+        <div class="content-wrapper">
+
+          <h2 class="section-title">Information We Collect</h2>
+          <p class="section-text">
+            We collect information you provide directly to us, such as when you create an account,
+            make a purchase, or contact us for support.
+          </p>
+
+          <h2 class="section-title">How We Use Cookies</h2>
+          <p class="section-text">
+            We use cookies and similar technologies to:
+          </p>
+          <ul class="privacy-list">
+            <li>Remember your preferences and settings</li>
+            <li>Analyze site traffic and usage patterns</li>
+            <li>Improve our website functionality</li>
+            <li>Provide personalized content and recommendations</li>
+          </ul>
+
+          <h2 class="section-title">Types of Cookies We Use</h2>
+          <div class="subsection">
+            <h3 class="subsection-title">Essential Cookies</h3>
+            <p class="section-text">
+              These cookies are necessary for the website to function and cannot be switched off.
             </p>
 
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">How We Use Cookies</h2>
-            <p class="mb-4" style="color: var(--chocolate-dark);">
-              We use cookies and similar technologies to:
-            </p>
-            <ul class="list-disc pl-6 mb-6" style="color: var(--chocolate-dark);">
-              <li>Remember your preferences and settings</li>
-              <li>Analyze site traffic and usage patterns</li>
-              <li>Improve our website functionality</li>
-              <li>Provide personalized content and recommendations</li>
-            </ul>
-
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Types of Cookies We Use</h2>
-            <div class="mb-6">
-              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Essential Cookies</h3>
-              <p class="mb-4" style="color: var(--chocolate-light);">
-                These cookies are necessary for the website to function and cannot be switched off.
-              </p>
-
-              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Analytics Cookies</h3>
-              <p class="mb-4" style="color: var(--chocolate-light);">
-                These cookies help us understand how visitors interact with our website.
-              </p>
-
-              <h3 class="text-lg font-medium mb-2" style="color: var(--chocolate-dark);">Marketing Cookies</h3>
-              <p class="mb-4" style="color: var(--chocolate-light);">
-                These cookies are used to deliver relevant advertisements and track campaign performance.
-              </p>
-            </div>
-
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Your Choices</h2>
-            <p class="mb-4" style="color: var(--chocolate-dark);">
-              You can control cookies through your browser settings. However, disabling certain cookies 
-              may affect the functionality of our website.
+            <h3 class="subsection-title">Analytics Cookies</h3>
+            <p class="section-text">
+              These cookies help us understand how visitors interact with our website.
             </p>
 
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Data Security</h2>
-            <p class="mb-6" style="color: var(--chocolate-dark);">
-              We implement appropriate security measures to protect your personal information against 
-              unauthorized access, alteration, disclosure, or destruction.
+            <h3 class="subsection-title">Marketing Cookies</h3>
+            <p class="section-text">
+              These cookies are used to deliver relevant advertisements and track campaign performance.
             </p>
-
-            <h2 class="text-2xl font-semibold mb-4" style="color: var(--entice-green);">Contact Us</h2>
-            <p class="mb-4" style="color: var(--chocolate-dark);">
-              If you have any questions about this Privacy Policy, please contact us at:
-            </p>
-            <div class="bg-gray-50 p-4 rounded-lg">
-              <p style="color: var(--chocolate-dark);">
-                <strong>Email:</strong> privacy@enticechocolates.com<br>
-                <strong>Address:</strong> Entice Chocolates, South India
-              </p>
-            </div>
-
-            <div class="mt-8 pt-6 border-t border-gray-200">
-              <p class="text-sm" style="color: var(--chocolate-light);">
-                This privacy policy may be updated from time to time. We will notify you of any 
-                significant changes by posting the new policy on this page.
-              </p>
-            </div>
-
           </div>
+
+          <h2 class="section-title">Your Choices</h2>
+          <p class="section-text">
+            You can control cookies through your browser settings. However, disabling certain cookies
+            may affect the functionality of our website.
+          </p>
+
+          <h2 class="section-title">Data Security</h2>
+          <p class="section-text">
+            We implement appropriate security measures to protect your personal information against
+            unauthorized access, alteration, disclosure, or destruction.
+          </p>
+
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-text">
+            If you have any questions about this Privacy Policy, please contact us at:
+          </p>
+          <div class="contact-info">
+            <p>
+              <strong>Email:</strong> privacy@enticechocolates.com<br>
+              <strong>Address:</strong> Entice Chocolates, South India
+            </p>
+          </div>
+
+          <div class="footer-note">
+            <p>
+              This privacy policy may be updated from time to time. We will notify you of any
+              significant changes by posting the new policy on this page.
+            </p>
+          </div>
+
         </div>
       </div>
     </section>
@@ -100,21 +92,137 @@ import Layout from '../layouts/Layout.astro';
 </Layout>
 
 <style>
-  .prose h2 {
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+  /* Base Styles */
+  .page-container {
+    background: white;
+    min-height: 100vh;
   }
 
-  .prose p {
-    margin-bottom: 1rem;
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 1rem;
+    color: #6b5b4f;
+    margin: 0;
+  }
+
+  /* Content Section */
+  .content-section {
+    padding: 4rem 0;
+  }
+
+  .content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 3rem 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .section-title:first-child {
+    margin-top: 0;
+  }
+
+  .subsection-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 2rem 0 1rem 0;
+  }
+
+  .section-text {
+    color: #6b5b4f;
     line-height: 1.6;
-  }
-
-  .prose ul {
     margin-bottom: 1.5rem;
   }
 
-  .prose li {
+  .subsection {
+    margin-bottom: 2rem;
+  }
+
+  .privacy-list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .privacy-list li {
+    color: #6b5b4f;
+    line-height: 1.6;
     margin-bottom: 0.5rem;
+  }
+
+  .contact-info {
+    background: #fafafa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    margin-top: 1rem;
+  }
+
+  .contact-info p {
+    color: #2c1810;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .footer-note {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  .footer-note p {
+    color: #6b5b4f;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 6rem 0 3rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .content-wrapper {
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+    }
+
+    .contact-info {
+      padding: 1rem;
+    }
   }
 </style>

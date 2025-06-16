@@ -1,0 +1,496 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Frequently Asked Questions | Entice Chocolates"
+  description="Find answers to common questions about Entice Chocolates, our products, ordering, delivery, and more."
+>
+  <div class="page-container">
+    <!-- Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Frequently Asked Questions</h1>
+        <p class="page-subtitle">Common questions about our chocolates and services</p>
+      </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-section">
+      <div class="container">
+
+        <!-- Products Category -->
+        <div class="faq-category">
+          <h2 class="category-title">About Our Products</h2>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What makes Entice Chocolates different from other brands?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Our chocolates are made using traditional bean-to-bar methods with premium cocoa beans sourced directly from farmers in South India. We focus on minimal processing, natural ingredients, and sustainable practices to create exceptional chocolate experiences.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Where do you source your cocoa beans?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We source our premium cocoa beans from three distinct regions in South India: Pollachi (nutty/coconut notes), Idukki (fruity notes), and Malabar (spicy notes). Each region contributes unique flavor profiles to our chocolates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What types of chocolates do you offer?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We offer two main categories: Hot Chocolates (Classic, Extra Dark, Mild, Mocha) and Baking Chocolates with specific varieties (Dark 55%, Dark 65%, Dark 80%, Milk 40%, White 33%). All are crafted with premium ingredients and traditional methods.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How long do your chocolates stay fresh?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Our chocolates have a shelf life of 12-18 months when stored properly in a cool, dry place away from direct sunlight. For best taste, we recommend consuming within 6 months of purchase.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Are your chocolates organic or fair trade?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We work directly with farmers in South India and follow sustainable practices. While we don't have formal organic certification, our beans are grown using traditional methods without harmful chemicals, and we ensure fair compensation to our partner farmers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordering Category -->
+        <div class="faq-category">
+          <h2 class="category-title">Ordering & Payment</h2>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How can I place an order?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>You can place orders directly through our website by browsing our products, adding items to your cart, and proceeding to checkout. We also accept orders via phone or email for bulk purchases.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What payment methods do you accept?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We accept all major credit cards, debit cards, UPI payments, net banking, and digital wallets. All transactions are processed securely through our encrypted payment gateway.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Is there a minimum order amount?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>There's no minimum order amount for regular purchases. However, free shipping is available for orders above ₹999 (standard delivery) and ₹1,999 (express delivery).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I modify or cancel my order?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Orders can be modified or cancelled within 2 hours of placement. After this time, orders enter our processing queue and cannot be changed. Please contact us immediately if you need to make changes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you offer gift wrapping?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, we offer elegant gift wrapping for special occasions. You can select gift wrapping options during checkout for an additional fee. We also include personalized gift messages upon request.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shipping Category -->
+        <div class="faq-category">
+          <h2 class="category-title">Shipping & Delivery</h2>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How long does delivery take?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Delivery times vary by location: South India (3-5 days standard, 1-2 days express), West & North India (5-7 days standard, 2-3 days express), East & Northeast India (6-8 days standard, 3-4 days express).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you ship internationally?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Currently, we only ship within India. We're working on expanding our international shipping capabilities and will update our customers when this service becomes available.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How do you ensure chocolates don't melt during shipping?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We use temperature-controlled packaging with insulated materials and cooling packs to maintain optimal temperature during transit. All packages are designed to protect chocolates from heat and humidity.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>What are your shipping costs?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Standard delivery costs ₹99 (free for orders above ₹999) and Express delivery costs ₹199 (free for orders above ₹1,999). Local pickup from our facility is always free.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I track my order?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Once your order ships, you'll receive a tracking number via email and SMS. You can use this number to track your package on our website or the courier's tracking portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- General Category -->
+        <div class="faq-category">
+          <h2 class="category-title">General Questions</h2>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you offer wholesale or bulk orders?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, we offer wholesale pricing for bulk orders, corporate gifts, and retail partnerships. Please contact us directly to discuss your requirements and receive a custom quote.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Can I visit your facility or store?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We offer local pickup from our facility in South India during business hours (Mon-Sat 9AM-6PM). Please contact us in advance to schedule your visit and ensure product availability.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you have a return policy?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>Due to the perishable nature of our products, we generally do not accept returns. However, if you receive damaged or defective products, please contact us within 48 hours of delivery for a replacement or refund.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>How can I contact customer service?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>You can reach our customer service team via email at hello@enticechocolates.com, phone at +91 98765 43210, or through our contact form. We respond to all inquiries within 24 hours.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              <span>Do you offer chocolate making workshops?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9l6 6 6-6"/>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p>We occasionally host chocolate making workshops and factory tours. Follow us on social media or subscribe to our newsletter to stay updated about upcoming events and workshop schedules.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section">
+          <h2 class="contact-title">Need More Help?</h2>
+          <p class="contact-description">Contact our customer service team for detailed answers to your questions.</p>
+          <a href="/contact" class="contact-btn">Contact Us</a>
+        </div>
+
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  /* Base Styles */
+  .page-container {
+    background: white;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Page Header */
+  .page-header {
+    padding: 8rem 0 4rem 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .page-subtitle {
+    font-size: 1.125rem;
+    color: #6b5b4f;
+    margin: 0;
+  }
+
+  /* FAQ Section */
+  .faq-section {
+    padding: 4rem 0;
+  }
+
+  .faq-category {
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .faq-category:last-child {
+    border-bottom: none;
+  }
+
+  .category-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 2rem 0;
+    text-align: center;
+  }
+
+  .faq-item {
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #2c1810;
+    transition: all 0.2s ease;
+  }
+
+  .faq-question:hover {
+    background: #fafafa;
+  }
+
+  .faq-question span {
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  .faq-icon {
+    color: #6b5b4f;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item.active .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    background: #fafafa;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 200px;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+  }
+
+  .faq-answer p {
+    color: #6b5b4f;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: #fafafa;
+    border-radius: 8px;
+    margin-top: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #2c1810;
+    margin: 0 0 1rem 0;
+  }
+
+  .contact-description {
+    color: #6b5b4f;
+    margin: 0 0 2rem 0;
+    line-height: 1.6;
+  }
+
+  .contact-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: #2c1810;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .contact-btn:hover {
+    background: #1a0f0a;
+    transform: translateY(-1px);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .page-header {
+      padding: 6rem 0 3rem 0;
+    }
+
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .question-item {
+      padding: 1rem;
+    }
+
+    .contact-section {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  function toggleFAQ(button) {
+    const faqItem = button.parentElement;
+    const isActive = faqItem.classList.contains('active');
+
+    // Close all other FAQ items
+    const allFaqItems = document.querySelectorAll('.faq-item');
+    allFaqItems.forEach(item => {
+      if (item !== faqItem) {
+        item.classList.remove('active');
+      }
+    });
+
+    // Toggle current FAQ item
+    if (isActive) {
+      faqItem.classList.remove('active');
+    } else {
+      faqItem.classList.add('active');
+    }
+  }
+
+  // Make function globally available
+  window.toggleFAQ = toggleFAQ;
+</script>
