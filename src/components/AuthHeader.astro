@@ -1,0 +1,286 @@
+---
+// Enhanced Header component with authentication
+import OfferBar from './OfferBar.astro';
+import { getAuthContext } from '../lib/auth';
+
+// Get authentication context on the server side
+const authContext = await getAuthContext(Astro.request);
+---
+
+<!-- Offer Bar -->
+<OfferBar />
+
+<header class="fixed top-10 left-0 right-0 z-[100] transition-all duration-300" style="background-color: var(--entice-cream); border-bottom: 1px solid var(--entice-gold);">
+
+  <div class="container-custom">
+    <nav class="flex items-center justify-between h-10 gap-4" role="navigation" aria-label="Main navigation">
+      <!-- Logo -->
+      <a href="/" class="flex items-center text-base font-bold no-underline transition-opacity duration-200 hover:opacity-80" aria-label="Entice Chocolates - Home" style="color: var(--chocolate-dark);">
+        <span>Entice Chocolates</span>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-4 text-xs">
+        <a href="/ourstory" class="nav-link">Our Story</a>
+        <a href="/ourprocess" class="nav-link">Our Process</a>
+        <a href="/products" class="nav-link">Shop</a>
+        {authContext.isAuthenticated && (
+          <a href="/account" class="nav-link">Account</a>
+        )}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Search Button -->
+        <button class="action-btn" aria-label="Search" onclick="openSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+
+        <!-- Authentication Action -->
+        {authContext.isAuthenticated ? (
+          <!-- Authenticated User Menu -->
+          <div class="relative auth-menu-container">
+            <button class="action-btn auth-btn flex items-center gap-1" aria-label="User menu" onclick="toggleUserMenu()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span class="hidden sm:block text-xs font-medium" style="color: var(--chocolate-medium);">
+                {authContext.user?.name || authContext.user?.email?.split('@')[0]}
+              </span>
+            </button>
+            
+            <!-- User Dropdown Menu -->
+            <div class="user-menu absolute right-0 top-full mt-2 bg-white border border-gray-200 rounded-lg shadow-lg min-w-[160px] hidden z-50">
+              <div class="p-2">
+                <div class="px-3 py-2 text-xs text-gray-500 border-b border-gray-100">
+                  {authContext.user?.email}
+                </div>
+                <a href="/account" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Account</a>
+                <a href="/orders" class="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Orders</a>
+                <button onclick="logout()" class="w-full text-left px-3 py-2 text-sm text-red-600 hover:bg-gray-50 rounded">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <!-- Sign In Button -->
+          <a href="/auth-demo" class="action-btn auth-btn flex items-center gap-1" aria-label="Sign in">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+              <polyline points="10,17 15,12 10,7"></polyline>
+              <line x1="15" y1="12" x2="3" y2="12"></line>
+            </svg>
+            <span class="hidden sm:block text-xs font-medium" style="color: var(--chocolate-medium);">Sign In</span>
+          </a>
+        )}
+
+        <!-- Cart/Chat Button -->
+        <button class="action-btn cart-btn relative" aria-label="Open cart and account" onclick="openChatDrawer()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 22C9.55228 22 10 21.5523 10 21C10 20.4477 9.55228 20 9 20C8.44772 20 8 20.4477 8 21C8 21.5523 8.44772 22 9 22Z"></path>
+            <path d="M20 22C20.5523 22 21 21.5523 21 21C21 20.4477 20.5523 20 20 20C19.4477 20 19 20.4477 19 21C19 21.5523 19.4477 22 20 22Z"></path>
+            <path d="M1 1H5L7.68 14.39C7.77144 14.8504 8.02191 15.264 8.38755 15.5583C8.75318 15.8526 9.2107 16.009 9.68 16H19.4C19.8693 16.009 20.3268 15.8526 20.6925 15.5583C21.0581 15.264 21.3086 14.8504 21.4 14.39L23 6H6"></path>
+          </svg>
+          <span class="cart-count absolute -top-0.5 -right-0.5 text-white text-xs font-semibold px-1 py-0.5 rounded-full min-w-[14px] h-[14px] flex items-center justify-center hidden text-[10px]" style="background-color: var(--chocolate-dark);">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn md:hidden flex flex-col justify-center w-6 h-6 border-none bg-none cursor-pointer gap-0.5" aria-label="Toggle mobile menu" type="button">
+          <span class="hamburger-line w-3 h-0.5 bg-black transition-all duration-200"></span>
+          <span class="hamburger-line w-3 h-0.5 bg-black transition-all duration-200"></span>
+          <span class="hamburger-line w-3 h-0.5 bg-black transition-all duration-200"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav hidden absolute top-full left-0 right-0 shadow-sm" style="background-color: var(--entice-cream); border-bottom: 1px solid var(--entice-gold);">
+      <div class="p-4 flex flex-col gap-2">
+        <a href="/ourstory" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Our Story</a>
+        <a href="/ourprocess" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Our Process</a>
+        <a href="/products" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Shop</a>
+        
+        {authContext.isAuthenticated ? (
+          <>
+            <a href="/account" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Account</a>
+            <a href="/orders" class="mobile-nav-link text-sm font-medium text-gray-700 no-underline py-2 border-b border-gray-100 transition-colors hover:text-black">Orders</a>
+            <button onclick="logout()" class="mobile-nav-link text-sm font-medium text-red-600 no-underline py-2 text-left transition-colors hover:text-red-800">Sign Out</button>
+          </>
+        ) : (
+          <a href="/auth-demo" class="mobile-nav-link text-sm font-medium text-green-600 no-underline py-2 transition-colors hover:text-green-800">Sign In</a>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay fixed inset-0 bg-white/95 backdrop-blur-sm z-[200] hidden items-start justify-center pt-32">
+    <div class="w-full max-w-2xl px-6 relative">
+      <div class="flex items-center bg-white border border-gray-200 rounded-xl p-4">
+        <input type="text" placeholder="Search chocolates..." class="flex-1 border-none outline-none text-lg bg-transparent text-black placeholder:text-gray-500" />
+        <button class="search-submit border-none bg-transparent text-gray-600 cursor-pointer p-2 rounded-lg transition-colors hover:text-black" type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="search-close absolute -top-16 right-6 border-none bg-transparent text-gray-600 cursor-pointer p-2 rounded-lg transition-colors hover:text-black" aria-label="Close search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Include all the existing styles */
+  .nav-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--chocolate-medium);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-link:hover {
+    color: var(--chocolate-dark);
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -0.25rem;
+    left: 0;
+    width: 0;
+    height: 0.125rem;
+    background-color: var(--entice-green);
+    transition: all 0.2s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.25rem;
+    border: none;
+    background-color: transparent;
+    color: var(--chocolate-medium);
+    cursor: pointer;
+    border-radius: 0.25rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .action-btn:hover {
+    background-color: var(--entice-golden);
+    color: var(--chocolate-dark);
+  }
+
+  .action-btn:active {
+    background-color: var(--entice-yellow);
+  }
+
+  /* User menu styles */
+  .auth-menu-container {
+    position: relative;
+  }
+
+  .user-menu {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  .user-menu.active {
+    display: block;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Mobile menu and other existing styles */
+  .mobile-nav.active {
+    display: block;
+  }
+
+  .search-overlay.active {
+    display: flex;
+  }
+
+  .mobile-menu-btn.active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-menu-btn.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+  }
+
+  .cart-count:not(.hidden) {
+    display: flex;
+  }
+</style>
+
+<script>
+  // User menu functionality
+  function toggleUserMenu() {
+    const menu = document.querySelector('.user-menu');
+    if (menu) {
+      menu.classList.toggle('active');
+    }
+  }
+
+  // Close user menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const menu = document.querySelector('.user-menu');
+    const button = document.querySelector('.auth-btn');
+    const target = e.target as Node;
+    
+    if (menu && !menu.contains(target) && !button?.contains(target)) {
+      menu.classList.remove('active');
+    }
+  });
+
+  // Logout functionality
+  async function logout() {
+    try {
+      const response = await fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        window.location.reload();
+      } else {
+        console.error('Logout failed');
+      }
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
+  }
+</script>

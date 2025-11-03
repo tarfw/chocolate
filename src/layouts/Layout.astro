@@ -1,8 +1,9 @@
 ---
-import Header from '../components/Header.astro';
+import AuthHeader from '../components/AuthHeader.astro';
 import Footer from '../components/Footer.astro';
 import ChatDrawer from '../components/ChatDrawer.astro';
 import CookiesConsent from '../components/CookiesConsent.astro';
+import '../styles/global.css';
 
 export interface Props {
   title?: string;
@@ -56,9 +57,6 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     
-    <!-- Import Global Styles -->
-    <link rel="stylesheet" href="/src/styles/global.css" />
-    
     <!-- Critical CSS for above-the-fold content -->
     <style>
       /* Critical CSS for immediate rendering */
@@ -103,8 +101,8 @@ const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astr
       Skip to main content
     </a>
 
-    <!-- Header (includes offer bar) -->
-    <Header />
+    <!-- Header (includes offer bar and authentication) -->
+    <AuthHeader />
 
     <!-- Main Content -->
     <main id="main-content">

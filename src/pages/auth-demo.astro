@@ -1,0 +1,131 @@
+---
+// Auth demo page to test InstantDB integration
+import AuthComponent from '../components/AuthComponent.tsx';
+const title = "InstantDB Auth Demo";
+---
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center text-gray-900 mb-8">
+            InstantDB Magic Code Authentication
+        </h1>
+        
+        <div class="max-w-2xl mx-auto space-y-8">
+            <!-- Authentication Component -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Authentication</h2>
+                <AuthComponent client:load />
+            </div>
+
+            <!-- Products Display -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Products (from InstantDB)</h2>
+                <div id="products-container">
+                    <button 
+                        id="load-products" 
+                        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition duration-200"
+                    >
+                        Load Products
+                    </button>
+                    <div id="products-list" class="mt-4"></div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="bg-amber-50 border border-amber-200 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-amber-800 mb-2">How to use:</h3>
+                <ol class="list-decimal list-inside space-y-2 text-amber-700">
+                    <li>Enter your email address and click "Send Magic Code"</li>
+                    <li>Check the browser console or alert for the magic code (in production, this would be sent via email)</li>
+                    <li>Enter any 6-digit number to authenticate (demo mode)</li>
+                    <li>Once authenticated, you can load products from InstantDB</li>
+                    <li>The system uses magic code authentication instead of passwords</li>
+                </ol>
+            </div>
+
+            <!-- Setup Instructions -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+                <h3 class="text-lg font-semibold text-blue-800 mb-2">Setup Required:</h3>
+                <p class="text-blue-700 mb-2">To complete the InstantDB setup:</p>
+                <ol class="list-decimal list-inside space-y-1 text-blue-700">
+                    <li>Visit <a href="https://instantdb.com/dash" class="underline" target="_blank">InstantDB Dashboard</a></li>
+                    <li>Create a new app and get your App ID</li>
+                    <li>Add <code class="bg-blue-100 px-1 rounded">INSTANT_APP_ID=your_app_id</code> to your environment variables</li>
+                    <li>Add some products data to test the integration</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Products loading functionality
+        const loadButton = document.getElementById('load-products');
+        if (loadButton) {
+            loadButton.addEventListener('click', async () => {
+                const button = document.getElementById('load-products') as HTMLButtonElement;
+                const container = document.getElementById('products-list');
+                
+                if (!button || !container) return;
+                
+                button.textContent = 'Loading...';
+                button.disabled = true;
+
+                try {
+                    const response = await fetch('/api/products');
+                    const data = await response.json();
+
+                    if (data.success && data.products) {
+                        if (data.products.length === 0) {
+                            container.innerHTML = `
+                                <div class="text-gray-500 text-center py-4">
+                                    <p>No products found. Add some products to your InstantDB to see them here.</p>
+                                </div>
+                            `;
+                        } else {
+                            container.innerHTML = `
+                                <div class="grid gap-4 md:grid-cols-2">
+                                    ${data.products.map((product: any) => `
+                                        <div class="border border-gray-200 rounded-lg p-4">
+                                            <h4 class="font-semibold text-gray-900">${product.name || 'Unnamed Product'}</h4>
+                                            <p class="text-gray-600 text-sm mt-1">${product.description || 'No description'}</p>
+                                            <p class="text-lg font-bold text-amber-600 mt-2">$${product.price || '0.00'}</p>
+                                            <p class="text-xs text-gray-400 mt-1">Status: ${product.publish || 'unknown'}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="mt-4 text-sm text-gray-500">
+                                    Total products: ${data.pagination?.total || data.products.length}
+                                </div>
+                            `;
+                        }
+                    } else {
+                        container.innerHTML = `
+                            <div class="text-red-500 text-center py-4">
+                                <p>Error loading products: ${data.error || 'Unknown error'}</p>
+                                <p class="text-sm mt-2">This is demo mode with sample data.</p>
+                            </div>
+                        `;
+                    }
+                } catch (error) {
+                    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+                    container.innerHTML = `
+                        <div class="text-red-500 text-center py-4">
+                            <p>Failed to load products: ${errorMessage}</p>
+                        </div>
+                    `;
+                } finally {
+                    button.textContent = 'Load Products';
+                    button.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

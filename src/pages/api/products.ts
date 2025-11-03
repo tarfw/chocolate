@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { executeQuery } from '../../lib/turso';
+import { getProducts, getProductCount } from '../../lib/instant';
 
 export const GET: APIRoute = async ({ url }) => {
   try {
@@ -7,21 +7,15 @@ export const GET: APIRoute = async ({ url }) => {
     const limit = parseInt(searchParams.get('limit') || '50');
     const offset = parseInt(searchParams.get('offset') || '0');
 
-    // Fetch products with pagination
-    const productsResult = await executeQuery(`
-      SELECT * FROM products
-      WHERE publish = 'published'
-      ORDER BY pos, id
-      LIMIT ? OFFSET ?
-    `, [limit, offset]);
+    // Fetch products with pagination using InstantDB
+    const products = await getProducts(limit, offset);
 
     // Get total count for pagination
-    const countResult = await executeQuery("SELECT COUNT(*) as total FROM products WHERE publish = 'published'");
-    const totalCount = countResult.rows[0]?.total || 0;
+    const totalCount = await getProductCount();
     
     return new Response(JSON.stringify({
       success: true,
-      products: productsResult.rows,
+      products: products,
       pagination: {
         total: totalCount,
         limit: limit,
